@@ -1,0 +1,80 @@
+# 04 — DECISION LOG
+
+**Version:** 1.0.0  
+**Purpose:** Record material product and technical decisions so no agent silently changes the direction.
+
+## Decision entries
+
+### DR-001 — Working project identity
+- **Date:** 2026-12-10
+- **Decision:** Use **Wildlife Rescue Park** as the working title.
+- **Status:** APPROVED as working title only.
+- **Not decided:** Final public title, logo, and brand identity.
+
+### DR-002 — Target market
+- **Date:** 2026-12-10
+- **Decision:** Target global and Indonesian players from the beginning.
+- **Implication:** Plan English and Bahasa Indonesia localization from the start.
+- **Status:** APPROVED.
+
+### DR-003 — Product genre and scale
+- **Date:** 2026-12-10
+- **Decision:** Simulation is the primary genre, supported by habitat building/tycoon, collection, exploration, and social multiplayer elements.
+- **Development approach:** Start with a small vertical slice and expand based on testing.
+- **Status:** APPROVED.
+
+### DR-004 — Ecological organization
+- **Date:** 2026-12-10
+- **Decision:** Organize ecosystems using terrestrial, aquatic, and transitional/wetland groupings, with nested subhabitats and overlapping species associations.
+- **Important distinction:** Endemic status is geographic, not an ecosystem or habitat category.
+- **Status:** APPROVED.
+
+### DR-005 — Habitat compatibility
+- **Date:** 2026-12-10
+- **Decision:** Animals cannot be placed arbitrarily. Species-specific habitat compatibility and environmental requirements must be checked.
+- **Status:** APPROVED.
+
+### DR-006 — Player exploration
+- **Date:** 2026-12-10
+- **Decision:** Players should be able to explore the sanctuary they build. Exploration methods must suit the environment; a canoe/river route is a first-slice candidate.
+- **Status:** APPROVED.
+
+### DR-007 — Animal individual and lifecycle systems
+- **Date:** 2026-12-10
+- **Decision:** Design animals as individuals with sex/lifecycle information, unique identity, family relationships, and species-specific behavior. Conservation breeding and population management are desired long-term systems.
+- **Status:** APPROVED DIRECTION; detailed implementation is deferred.
+
+### DR-008 — Species-specific behavior
+- **Date:** 2026-12-10
+- **Decision:** Animal movement, daily routines, feeding, resting, social behavior, parenting, and environmental responses should vary by species.
+- **Status:** APPROVED DIRECTION; detailed behavior profiles require research and specification.
+
+### DR-009 — First-region candidate
+- **Date:** 2026-12-10
+- **Decision:** Begin development planning around Borneo rainforest and connected river/wetland environments.
+- **Status:** APPROVED AS INITIAL DIRECTION; exact map and subhabitats remain open.
+
+### DR-010 — Monetization philosophy
+- **Date:** 2026-12-10
+- **Decision:** Free-to-play with optional, fair monetization. Core habitat compatibility and normal gameplay should not be paywalled; do not sell endangered animals or guaranteed rare offspring.
+- **Status:** APPROVED DIRECTION; product catalog and pricing remain open.
+
+## Change-log template
+
+For future entries, use:
+
+```text
+### DR-XXX — Short decision title
+- Date:
+- Request / context:
+- Options considered:
+- Decision:
+- Rationale:
+- Impacted documents / systems:
+- Status:
+- Approved by:
+```
+
+## Current unresolved decisions
+
+See section 12 of `03_INITIAL_PRODUCT_BASELINE.md`. Do not treat unresolved items as finalized by assumption.
