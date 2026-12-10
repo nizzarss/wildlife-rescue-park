@@ -3,11 +3,11 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/PROJECT_DOCUMENTATION_WORKFLOW.md` |
-| Versi | 0.3.0 |
-| Status | PROPOSED |
+| Versi | 1.0.0 |
+| Status | APPROVED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
-| Persetujuan | Belum ada. Direview ChatGPT sesuai mandat DR-011 |
+| Persetujuan | ChatGPT sebagai Product Director (DR-011): keputusan menyetujui di [review PR #4](https://github.com/nizzarss/wildlife-rescue-park/pull/4#pullrequestreview-6274893518) setelah penyesuaian final, dicatat sebagai [DR-015](project-bible/04_DECISION_LOG.md). Berlaku saat PR revisi ini disetujui dan di-merge ChatGPT |
 | Terkait | [`AGENT_RESPONSIBILITY_MATRIX.md`](AGENT_RESPONSIBILITY_MATRIX.md), [`CHANGE_MANAGEMENT.md`](CHANGE_MANAGEMENT.md), [`../reports/PROJECT_STATUS.md`](../reports/PROJECT_STATUS.md) |
 
 Dokumen ini mengusulkan cara mendokumentasikan pekerjaan Wildlife Rescue Park di GitHub: struktur folder, aturan dokumen, alur branch dan pull request, serah terima ke ChatGPT, dan keamanan data. Isinya usulan. Aturan resmi tetap Project Bible v1.0 sampai dokumen ini disetujui ChatGPT sesuai mandat [DR-011](project-bible/04_DECISION_LOG.md).
@@ -47,7 +47,7 @@ Label status di file lama belum memakai kosakata status pada bagian 6. Usulan pe
 
 ## 3. Struktur target
 
-Struktur ini diminta Project Owner pada 2026-12-10 untuk dipakai bertahap. Struktur ini menjadi aturan resmi setelah dokumen ini disetujui.
+Struktur ini diminta Project Owner pada 2026-12-10 untuk dipakai bertahap. Struktur ini menjadi aturan resmi sejak dokumen ini disetujui ChatGPT sebagai Product Director ([DR-015](project-bible/04_DECISION_LOG.md)).
 
 ```text
 wildlife-rescue-park/
@@ -95,11 +95,11 @@ Folder kosong tidak dibuat lebih dulu. Folder baru muncul saat file pertamanya m
 |---|---|---|---|
 | Project Bible README | `Wildlife_Rescue_Park_Project_Bible_v1.0/README.md` | `docs/project-bible/README.md` | 1 |
 | Project Bible 00–05 | `Wildlife_Rescue_Park_Project_Bible_v1.0/docs/0x_….md` | `docs/project-bible/0x_….md` | 1 |
-| Onboarding Report | Artifact Claude milik Project Owner (belum di repo) | `reports/onboarding/` | 2 |
-| Technical Discovery Report v0.3 | Artifact Claude (belum di repo) | `reports/discovery/` | 2 |
-| Product Decision Pack v0.3 | Artifact Claude (belum di repo) | `docs/product-decisions/` | 2 |
-| Stage A Feature Registry v0.3 | Sheet Claude (belum di repo) | `docs/product-decisions/` sebagai XLSX + CSV | 2 |
-| Biological Research Report v0.3 | Artifact Claude (belum di repo) | `docs/research/` | 2 |
+| Onboarding Report | Artifact Claude milik Project Owner (masuk lewat PR #5) | `reports/onboarding/` | 2 |
+| Technical Discovery Report v0.3 | Artifact Claude (masuk lewat PR #5) | `reports/discovery/` | 2 |
+| Product Decision Pack v0.3 | Artifact Claude (masuk lewat PR #5) | `docs/product-decisions/` | 2 |
+| Stage A Feature Registry v0.3 | Sheet Claude (masuk lewat PR #5) | `docs/product-decisions/` sebagai XLSX + CSV | 2 |
+| Biological Research Report v0.3 | Artifact Claude (masuk lewat PR #5) | `docs/research/` | 2 |
 | Profil data spesies | Belum ada | `docs/animal-database/` dan `data/species/` | 3 |
 | Kode game | Belum ada | `src/` | 4 |
 
@@ -107,7 +107,7 @@ Folder kosong tidak dibuat lebih dulu. Folder baru muncul saat file pertamanya m
 
 **Fase 0 — pull request ini.** Menambah `README.md` di root sebagai peta, empat dokumen workflow, dan laporan status. Tidak ada file lama yang dipindah, diubah, atau dihapus.
 
-**Fase 1 — memindahkan Project Bible (butuh persetujuan PO, PR terpisah).**
+**Fase 1 — memindahkan Project Bible (selesai lewat PR #2, disetujui PO sebelum DR-011).**
 
 1. `git mv` folder lama ke `docs/project-bible/`, sehingga riwayat file tetap tersambung.
 2. Memperbaiki referensi path di dalam Project Bible pada PR yang sama. Yang sudah ditemukan:
@@ -193,6 +193,8 @@ Status APPROVED dan VERIFIED tidak boleh diubah tanpa persetujuan dan bukti yang
 
 `UNDER_REVIEW` ditetapkan lewat [DR-012](project-bible/04_DECISION_LOG.md) dan tercantum di [01 §2](project-bible/01_PROJECT_BIBLE_AND_RULES.md). Status ini hanya untuk dokumen dan pull request yang sedang direview; status fitur tetap mengikuti tabel 01 §2.
 
+Saat review selesai, dokumen kembali ke status persetujuan isinya: PROPOSED, kecuali ChatGPT menyetujui isinya (APPROVED). Assistant Manager menuliskan status itu dalam commit terakhir sebelum merge, sehingga tidak ada dokumen di `main` yang berstatus `UNDER_REVIEW`. Masuk ke repo tidak sama dengan disetujui ([DR-015](project-bible/04_DECISION_LOG.md)).
+
 ### ID
 
 | Jenis | Pola | Contoh | Sumber aturan |
@@ -217,11 +219,11 @@ Setiap laporan riset mencantumkan untuk tiap klaim: sumber, tanggal akses, dan s
 4. **Pemeriksaan Assistant Manager.** Cek tautan, header, changelog, status, dan tidak adanya data rahasia.
 5. **Pull request ke `main`.** Deskripsi PR memuat daftar di bagian 8.
 6. **Evaluasi.** ChatGPT mengevaluasi perubahan produk, dokumentasi, dan teknis. PR yang menyentuh hal yang dikecualikan di matriks bagian 2 juga butuh persetujuan PO.
-7. **Merge oleh ChatGPT** setelah PR lolos review dan persetujuannya tercatat di PR (DR-011). Cara eksekusi merge di GitHub masih menunggu keputusan PO.
+7. **Merge oleh ChatGPT** setelah PR lolos review dan persetujuannya tercatat di PR. ChatGPT menjalankan merge sendiri lewat tindakan GitHub-nya; PO tidak perlu menekan tombol merge untuk pekerjaan rutin ([DR-014](project-bible/04_DECISION_LOG.md)). Review yang meminta revisi berarti PR belum boleh di-merge.
 
 Larangan: force push, menghapus atau mengganti nama `main`, merge otomatis, dan mengubah dokumen resmi tanpa pull request.
 
-Rekomendasi untuk PO: aktifkan branch protection pada `main` (wajib lewat PR, larang force push). Pengaturan ini hanya bisa diubah pemilik repo dan belum dilakukan.
+ChatGPT merekomendasikan branch protection pada `main` (wajib lewat PR, larang force push). Keputusan dan pengaturannya ada di tangan pemilik repo (PO), dan belum dilakukan.
 
 ## 8. Serah terima ke ChatGPT
 
@@ -254,6 +256,7 @@ Kebutuhan rahasia nanti disimpan di GitHub Actions secrets atau konfigurasi loka
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 1.0.0 | Header, bagian 3, 5, 6, 7 | Status APPROVED (DR-015). Merge dijalankan ChatGPT sendiri (DR-014) dan kalimat yang bertentangan dihapus; aturan kembalinya dokumen dari UNDER_REVIEW sebelum merge; status Fase 1 dan sumber dokumen Fase 2 diperbarui; rekomendasi branch protection dari ChatGPT | Review Product Director pada PR #4 |
 | 2026-12-10 | 0.3.0 | Header, bagian 1, 5, 6, 7, 8 | UNDER_REVIEW ditetapkan (DR-012); pemetaan status Bible dicatat (DR-013); pengecualian header untuk file penunjuk lokasi lama. Mandat DR-011: persetujuan status dan merge oleh ChatGPT, kecuali hal yang dikecualikan; keputusan terbuka di dokumen ini dialihkan ke ChatGPT | DR-011 |
 | 2026-12-10 | 0.2.1 | Header, bagian 2, 4, dan 6 | Editorial: tautan Project Bible diarahkan ke `docs/project-bible/`; bagian 2 diberi keterangan sebagai kondisi sebelum migrasi; kolom "Lokasi sekarang" di bagian 4 menjadi "Lokasi awal" | Migrasi Fase 1 |
 | 2026-12-10 | 0.2.0 | Bagian 6, Header wajib | Pengecualian README navigasi dari kewajiban header versi/status dan changelog, dengan syarat dan pencatatan lewat commit dan pull request | Review ChatGPT atas PR #1 |

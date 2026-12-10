@@ -3,11 +3,11 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/CHANGE_MANAGEMENT.md` |
-| Versi | 0.2.0 |
-| Status | PROPOSED |
+| Versi | 1.0.0 |
+| Status | APPROVED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
-| Persetujuan | Belum ada. Direview ChatGPT sesuai mandat DR-011 |
+| Persetujuan | ChatGPT sebagai Product Director (DR-011): keputusan menyetujui di [review PR #4](https://github.com/nizzarss/wildlife-rescue-park/pull/4#pullrequestreview-6274893518) setelah penyesuaian final, dicatat sebagai [DR-015](project-bible/04_DECISION_LOG.md). Berlaku saat PR revisi ini disetujui dan di-merge ChatGPT |
 | Terkait | [04 DR-011](project-bible/04_DECISION_LOG.md), [01 §3 dan §11](project-bible/01_PROJECT_BIBLE_AND_RULES.md), [02 §5](project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md), [04 Decision Log](project-bible/04_DECISION_LOG.md), [`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md) |
 
 Dokumen ini mengatur bagaimana perubahan pada dokumen, keputusan, dan status dicatat dan disetujui, supaya tidak ada perubahan arah yang terjadi diam-diam. Dokumen ini melengkapi aturan yang sudah ada di 01 §3, 01 §11, dan 02 §5, bukan menggantikannya.
@@ -31,7 +31,7 @@ Bila ragu antara dua jenis, pakai jenis yang lebih ketat.
 4. **Perbarui changelog** di setiap file yang berubah.
 5. **Buka PR** dengan template di bagian 9.
 6. **Review** oleh ChatGPT dan Assistant Manager sesuai jenis perubahan.
-7. **Persetujuan dan merge** oleh ChatGPT sesuai DR-011, atau oleh Project Owner untuk hal yang dikecualikan di matriks bagian 2. Persetujuan ditulis di PR sebelum merge.
+7. **Persetujuan dan merge.** ChatGPT menyetujui sesuai DR-011; hal yang dikecualikan di matriks bagian 2 juga butuh persetujuan PO. Persetujuan ditulis di PR sebelum merge, lalu ChatGPT menjalankan merge sendiri ([DR-014](project-bible/04_DECISION_LOG.md)).
 8. **Catat keputusan** di decision log bila jenisnya Keputusan, lewat PR yang sama atau PR lanjutan yang dirujuk.
 
 Bila agen menemukan pendekatan teknis yang mengubah perilaku pemain atau asumsi desain, agen berhenti dan mengikuti 02 §5: jelaskan konfliknya, beri alternatif, sebut biaya dan akibatnya, lalu tunggu keputusan ChatGPT, atau PO bila hal itu dikecualikan dari mandat DR-011.
@@ -45,6 +45,7 @@ Setiap dokumen ditutup dengan bagian **Changelog**, kecuali README navigasi ([`P
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 1.0.0 | Header, bagian 2 | Status APPROVED (DR-015). Langkah 7: merge dijalankan ChatGPT setelah persetujuan tercatat (DR-014); PO hanya menyetujui hal yang dikecualikan | Review Product Director pada PR #4 |
 | YYYY-MM-DD | x.y.z | Bagian yang berubah | Apa yang berubah | Mengapa, dan rujukan PR, DR, atau review |
 ```
 

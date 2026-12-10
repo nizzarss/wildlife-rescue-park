@@ -18,7 +18,7 @@ Repository resmi dokumentasi dan pengembangan **Wildlife Rescue Park** (judul ke
 | [04 Decision Log](docs/project-bible/04_DECISION_LOG.md) | Keputusan DR-001 sampai DR-010 |
 | [05 First Handoff to Claude](docs/project-bible/05_FIRST_HANDOFF_TO_CLAUDE.md) | Arsip brief onboarding tim Claude (DEPRECATED, tidak dipakai untuk pekerjaan baru) |
 
-**Aturan kerja proyek — usulan, status PROPOSED**
+**Aturan kerja proyek — status APPROVED (DR-015)**
 
 | File | Isi |
 |---|---|
