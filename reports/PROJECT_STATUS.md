@@ -19,17 +19,17 @@ Wildlife Rescue Park masih di tahap persiapan. Project Bible v1.0 sudah ada di r
 | Hal | Kondisi per 2026-12-10 |
 |---|---|
 | Visibilitas | Publik |
-| Commit terakhir di `main` | `d484ddf` (merge PR #1, workflow dokumentasi Fase 0, 2026-12-10 12:46 WIB) |
+| Commit terakhir di `main` | `04f4289` (merge PR #2, migrasi Fase 1, 2026-12-10 12:51 WIB) |
 | Branch protection `main` | Belum aktif |
-| Pull request | PR #1 (Fase 0) sudah di-merge oleh Project Owner; PR Fase 1 terbuka untuk review |
-| Struktur | Project Bible berada di `docs/project-bible/` sejak PR Fase 1; folder lama hanya berisi penunjuk `MOVED.md`. Rencana migrasi ada di [`PROJECT_DOCUMENTATION_WORKFLOW.md`](../docs/PROJECT_DOCUMENTATION_WORKFLOW.md) |
+| Pull request | PR #1 (Fase 0) dan PR #2 (Fase 1) sudah di-merge oleh Project Owner; PR #3 (DR-011) terbuka untuk review |
+| Struktur | Project Bible berada di `docs/project-bible/` sejak PR #2; folder lama hanya berisi penunjuk `MOVED.md`. Rencana migrasi ada di [`PROJECT_DOCUMENTATION_WORKFLOW.md`](../docs/PROJECT_DOCUMENTATION_WORKFLOW.md) |
 
 ### Status migrasi dokumentasi
 
 | Fase | Isi | Status |
 |---|---|---|
 | 0 | README root, dokumen workflow, laporan status | Selesai (PR #1 di-merge) |
-| 1 | Memindahkan Project Bible ke `docs/project-bible/`, memperbaiki path, penunjuk di lokasi lama | PR terbuka, menunggu review |
+| 1 | Memindahkan Project Bible ke `docs/project-bible/`, memperbaiki path, penunjuk di lokasi lama | Selesai (PR #2 di-merge) |
 | 2 | Memasukkan dokumen kerja Claude v0.3 ke repo | Menunggu izin PO |
 | 3 | Data terstruktur di `data/` | Belum dimulai |
 | 4 | Kode di `src/` | Belum dimulai |
@@ -100,7 +100,7 @@ Sejak [DR-011](../docs/project-bible/04_DECISION_LOG.md), sebagian besar keputus
 
 **Untuk ChatGPT (mandat DR-011)**
 
-1. Review dan merge PR #2 (Fase 1) dan PR DR-011.
+1. Review dan merge PR #3 (DR-011).
 2. PR #1 sudah di-merge. Apakah keempat dokumen workflow kini APPROVED? Statusnya tetap PROPOSED sampai dinyatakan eksplisit.
 3. Apakah status `UNDER_REVIEW` ditambahkan ke aturan status lewat entri decision log baru?
 4. Apakah teks 01 §1 dan 02 §1–§2 diperbarui agar sejalan dengan DR-011?
@@ -134,16 +134,16 @@ Sejak [DR-011](../docs/project-bible/04_DECISION_LOG.md), sebagian besar keputus
 
 ## 10. Langkah berikutnya
 
-1. ChatGPT mereview PR #2 (Fase 1), lalu PR DR-011.
+1. ChatGPT mereview PR #3 (DR-011).
 2. PO menetapkan cara eksekusi merge (bagian 8 no. 14).
 3. ChatGPT menjawab keputusan di bagian 8 no. 2–11; PO menjawab no. 12–16.
-4. Setelah PR Fase 1 di-merge: siapkan PR Fase 2 bila diizinkan ChatGPT.
+4. Siapkan PR Fase 2 bila diizinkan ChatGPT.
 5. Setelah izin spike: jalankan DISC-D4, D5, D6, D8 di place uji dan laporkan hasilnya ke `reports/discovery/`.
 
 ## Changelog
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
-| 2026-12-10 | 0.3.0 | Bagian 1, 8, 9, 10 | Mandat DR-011: keputusan yang ditunggu dibagi antara ChatGPT dan PO; risiko akses tulis ChatGPT ke repo | DR-011 |
+| 2026-12-10 | 0.3.0 | Bagian 1, 8, 9, 10 | Mandat DR-011: keputusan yang ditunggu dibagi antara ChatGPT dan PO; risiko akses tulis ChatGPT ke repo. `main` = `04f4289` setelah PR #2 di-merge; Fase 1 selesai | DR-011; merge PR #2 |
 | 2026-12-10 | 0.2.0 | Bagian 2, 3, 8, 9, 10 | Status setelah PR #1 di-merge (`d484ddf`) dan PR Fase 1 dibuka; tabel status migrasi; tautan Project Bible ke `docs/project-bible/`; pertanyaan Fase 1 (15–16). Frasa di 05 baris 3 diubah sesuai instruksi PO, jadi tidak lagi menjadi pertanyaan | Migrasi Fase 1 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Laporan status pertama | Instruksi Project Owner: laporan status di `reports/` |
