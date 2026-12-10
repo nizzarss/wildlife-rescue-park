@@ -1,11 +1,11 @@
 # 01 — PROJECT BIBLE, DESIGN RULES & TERMINOLOGY
 
-**Version:** 1.0.0  
-**Status:** APPROVED BASELINE  
+**Version:** 2.0.0  
+**Status:** APPROVED  
 
 ## 1. Authority and source of truth
 
-The Project Owner has final approval authority. ChatGPT acts as the product-design partner and maintains product intent/specifications through the documented workflow. Claude agents act as the analysis and engineering team.
+The Project Owner holds the highest decision authority and may change or revoke the Product Director mandate at any time. Under DR-011, ChatGPT acts as Product Director: it makes operational, product design, documentation, and technical decisions, and reviews, approves, and merges pull requests that pass review, within the limits of that mandate. Changing the core vision, incurring costs, changing ownership, or taking a major action that cannot be undone requires Project Owner approval. Claude agents act as the analysis and engineering team.
 
 The latest approved files in the project repository are the source of truth. Chat history is useful context, but it does not override an approved specification or decision log.
 
@@ -19,6 +19,8 @@ The latest approved files in the project repository are the source of truth. Cha
 | IMPLEMENTED | Work has been produced | Test; do not assume accepted |
 | VERIFIED | Tested against acceptance criteria and approved | May be treated as complete |
 | DEPRECATED | Replaced or removed | Do not use for new work |
+
+**Review status for documents and pull requests (DR-012).** `UNDER_REVIEW` marks a document or change that is in an open pull request awaiting review. It applies only to documents and pull requests and is never used as a feature status. Feature statuses are only those in the table above.
 
 Every meaningful feature must have an ID and status. Suggested ID prefixes: `CORE`, `WORLD`, `HAB`, `SPEC`, `AI`, `ANIM`, `LIFE`, `BREED`, `EXP`, `BUILD`, `ECON`, `MON`, `UI`, `TECH`, `LIVE`.
 
@@ -126,3 +128,10 @@ For each material update, include:
 - Reason for change.
 - Dependencies and affected systems.
 - Decision-log entry ID.
+
+## Changelog
+
+| Date | Version | Section | Change | Reason |
+|---|---|---|---|---|
+| 2026-12-10 | 2.0.0 | Header; §1; §2 | Status label set to APPROVED. §1 states the Product Director mandate and its limits. §2 adds `UNDER_REVIEW` as a review status for documents and pull requests only. | DR-011, DR-012, DR-013 |
+| 2026-12-10 | 1.0.0 | All | Initial baseline | — |

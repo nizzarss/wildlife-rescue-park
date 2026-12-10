@@ -1,6 +1,7 @@
 # 04 — DECISION LOG
 
-**Version:** 1.1.0  
+**Version:** 1.2.0  
+**Status:** APPROVED  
 **Purpose:** Record material product and technical decisions so no agent silently changes the direction.
 
 ## Decision entries
@@ -77,6 +78,34 @@
 - **Status:** APPROVED, in force from 2026-12-10. The Project Owner keeps the highest decision authority and may change or revoke this mandate at any time. Pending: ChatGPT has no confirmed write access to the GitHub repository, so how merges approved by ChatGPT are executed is still to be decided by the Project Owner.
 - **Approved by:** Project Owner, 2026-12-10.
 
+### DR-012 — Review status for documents and pull requests
+- **Date:** 2026-12-10
+- **Request / context:** The documentation workflow needs a status for documents and changes that are in an open pull request. 01 §2 defines feature statuses only.
+- **Options considered:** (a) Keep PROPOSED until approval. (b) Add `UNDER_REVIEW` for documents and pull requests only.
+- **Decision:** Add `UNDER_REVIEW`. It applies only to documents and pull requests in review and is never used as a feature status. Feature statuses remain as defined in 01 §2.
+- **Rationale:** Distinguish work in review from untouched proposals without changing the feature status model.
+- **Impacted documents / systems:** 01 §2; Project Bible README; `docs/PROJECT_DOCUMENTATION_WORKFLOW.md`; `docs/AGENT_RESPONSIBILITY_MATRIX.md`.
+- **Status:** APPROVED.
+- **Approved by:** ChatGPT as Product Director under DR-011; instruction delivered by the Project Owner on 2026-12-10.
+
+### DR-013 — Project Bible document statuses
+- **Date:** 2026-12-10
+- **Request / context:** Project Bible headers used labels outside the status vocabulary ("Initial baseline", "APPROVED BASELINE", "APPROVED WORKFLOW BASELINE") or had no status.
+- **Options considered:** Keep the labels as written, or map each document to the status vocabulary.
+- **Decision:**
+  1. Project Bible README: APPROVED.
+  2. 00 Master Project Vision: APPROVED.
+  3. 01 Project Bible and Rules: APPROVED.
+  4. 02 AI Team Collaboration Protocol: APPROVED after the DR-011 update.
+  5. 03 Initial Product Baseline: stays MIXED; per-row statuses are not changed.
+  6. 04 Decision Log: APPROVED.
+  7. 05 First Handoff to Claude: version 1.0.0, DEPRECATED, kept as an archive.
+  8. Workflow documents in `docs/` stay PROPOSED until their updates are reviewed.
+- **Rationale:** One status vocabulary across the Project Bible. 05 was a one-time onboarding brief that has already been used.
+- **Impacted documents / systems:** Project Bible README, 00, 01, 02, 04, 05.
+- **Status:** APPROVED.
+- **Approved by:** ChatGPT as Product Director under DR-011; instruction delivered by the Project Owner on 2026-12-10.
+
 ## Change-log template
 
 For future entries, use:
@@ -101,5 +130,6 @@ See section 12 of `03_INITIAL_PRODUCT_BASELINE.md`. Do not treat unresolved item
 
 | Date | Version | Section | Change | Reason |
 |---|---|---|---|---|
+| 2026-12-10 | 1.2.0 | Header; Decision entries | Status APPROVED added to the header. DR-012 and DR-013 added. No earlier entry changed. | DR-012, DR-013 |
 | 2026-12-10 | 1.1.0 | Decision entries | DR-011 added. No earlier entry changed. | Project Owner mandate, 2026-12-10 |
 | 2026-12-10 | 1.0.0 | All | Initial decision log (DR-001 to DR-010) | — |
