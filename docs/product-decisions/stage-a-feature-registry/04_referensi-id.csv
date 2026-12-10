@@ -1,0 +1,57 @@
+Kode,Jenis,Deskripsi,Sumber,Status
+CORE-001,Arah produk,Audiens global dan Indonesia; bahasa awal Inggris dan Indonesia,"docs/project-bible/03_INITIAL_PRODUCT_BASELINE.md §1, baris 12",APPROVED
+CORE-002,Arah produk,Mulai kecil lalu diperluas; vertical slice dulu,"03 §1, baris 13",APPROVED
+CORE-003,Arah produk,Genre utama simulasi,"03 §1, baris 14",APPROVED
+WORLD-001,Arah produk,"Pengelompokan terrestrial, aquatic, transitional/wetland yang boleh tumpang tindih","03 §1, baris 15",APPROVED
+HAB-001,Arah produk,Satwa tidak boleh ditempatkan di habitat yang tidak kompatibel; cek kompatibilitas per spesies,"03 §1, baris 16",APPROVED
+HAB-002,Arah produk,"Pemain membangun habitat menarik dan menjelajah taman sendiri, dengan rute, area observasi, dan transportasi yang sesuai","03 §1, baris 17",APPROVED
+SPEC-001,Arah produk,Setiap spesies punya profil individual dan asosiasi habitat yang benar; status endemik terpisah dari tipe habitat,"03 §1, baris 18",APPROVED
+AI-001,Arah produk,Gerak dan perilaku spesifik spesies; framework AI bersama dengan profil perilaku berbeda,"03 §1, baris 19",APPROVED
+LIFE-001,Arah produk,"Identitas individu, data jenis kelamin/lifecycle, dan relasi keluarga; field detail belum dispesifikasi","03 §1, baris 20",APPROVED DIRECTION
+BREED-001,Arah produk,Breeding konservasi dan manajemen populasi; implementasi penuh ditunda setelah prototipe,"03 §1, baris 21",APPROVED DIRECTION
+EXP-001,Arah produk,Metode eksplorasi sesuai ekosistem; slice pertama mengutamakan jalan kaki dan perahu sungai sederhana,"03 §1, baris 22",APPROVED
+ECON-001,Arah produk,Monetisasi Robux opsional dan adil; produk dan harga belum disetujui,"03 §1, baris 23",APPROVED DIRECTION
+DR-001,Decision log,Judul kerja Wildlife Rescue Park,docs/project-bible/04_DECISION_LOG.md,APPROVED (judul kerja)
+DR-002,Decision log,Target pemain global dan Indonesia sejak awal,docs/project-bible/04_DECISION_LOG.md,APPROVED
+DR-003,Decision log,Genre simulasi; mulai dari vertical slice kecil,docs/project-bible/04_DECISION_LOG.md,APPROVED
+DR-004,Decision log,Organisasi ekosistem tiga kelompok; endemik bersifat geografis,docs/project-bible/04_DECISION_LOG.md,APPROVED
+DR-005,Decision log,Kompatibilitas habitat per spesies wajib dicek,docs/project-bible/04_DECISION_LOG.md,APPROVED
+DR-006,Decision log,Pemain menjelajah suaka buatan sendiri; kano kandidat slice pertama,docs/project-bible/04_DECISION_LOG.md,APPROVED
+DR-007,Decision log,Satwa sebagai individu dengan data lifecycle dan relasi keluarga,docs/project-bible/04_DECISION_LOG.md,APPROVED DIRECTION
+DR-008,Decision log,Perilaku bervariasi per spesies,docs/project-bible/04_DECISION_LOG.md,APPROVED DIRECTION
+DR-009,Decision log,Region awal Borneo: hutan hujan + sungai/lahan basah,docs/project-bible/04_DECISION_LOG.md,APPROVED AS INITIAL DIRECTION
+DR-010,Decision log,Free-to-play dengan monetisasi opsional dan adil,docs/project-bible/04_DECISION_LOG.md,APPROVED DIRECTION
+OD-01,Open decision,Judul final dan identitas brand,03 §12 no. 1,TERBUKA
+OD-02,Open decision,Model dunia pemain,03 §12 no. 2,TERBUKA (rekomendasi di DOC-B v0.3)
+OD-03,Open decision,Batas peta pertama dan subhabitat yang masuk,03 §12 no. 3,TERBUKA
+OD-04,Open decision,Empat spesies MVP,03 §12 no. 4,TERBUKA
+OD-05,Open decision,"Cara satwa didapat (misi, transfer, penemuan, kombinasi)",03 §12 no. 5,TERBUKA (rekomendasi di DOC-B v0.3)
+OD-06,Open decision,Model penempatan bangunan,03 §12 no. 6,TERBUKA (rekomendasi di DOC-B v0.3)
+OD-07,Open decision,Kapasitas server dan model persistensi,03 §12 no. 7,TERBUKA
+OD-08,Open decision,"Ekonomi, kurva progresi, katalog monetisasi",03 §12 no. 8,TERBUKA
+OD-09,Open decision,"Workflow teknis: native Studio, Rojo + Git, atau hybrid",03 §12 no. 9,TERBUKA (rekomendasi di DOC-B v0.3)
+OD-10,Open decision,Pipeline animasi dan standar rig,03 §12 no. 10,TERBUKA (rekomendasi di DOC-B v0.3)
+ONB-Q5,Pertanyaan onboarding,"Apakah prototipe perlu multiplayer, atau cukup satu pemain per server?",reports/onboarding/ONBOARDING_REPORT.md §10 no. 5,Arah review 10 Des: satu pemain per server di Stage A; menunggu persetujuan OD-02
+ONB-Q6,Pertanyaan onboarding,"Apakah teks prototipe wajib dua bahasa, atau cukup kunci lokalisasi?",reports/onboarding/ONBOARDING_REPORT.md §10 no. 6,MENUNGGU CHATGPT (DR-011)
+ONB-Q7,Pertanyaan onboarding,Bagaimana siklus siang-malam dan skala waktu dalam game ditentukan?,reports/onboarding/ONBOARDING_REPORT.md §10 no. 7,MENUNGGU CHATGPT (DR-011)
+REG-Q1,Pertanyaan registry,Subspesies orangutan mana yang digambarkan?,Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q2,Pertanyaan registry,Struktur dan ukuran kelompok bekantan untuk Stage A,Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q3,Pertanyaan registry,Jumlah satwa maksimum di Stage A,Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q4,Pertanyaan registry,Jumlah state perilaku minimum per spesies,Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q5,Pertanyaan registry,Apakah identitas individu minimal (LIFE-002) masuk Stage A?,Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q6,Pertanyaan registry,"Bentuk interaksi observasi (jurnal, foto, atau keduanya) dan apakah penemuan disimpan antarsesi",Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q7,Pertanyaan registry,Experience dipublikasi atas nama akun pribadi atau grup (pemilik aset animasi),Registry v0.2,"MENUNGGU PO (kepemilikan, dikecualikan dari DR-011); harus diputuskan sebelum produksi final animasi dan publikasi aset (DOC-B OD-10)"
+DISC-D1,Investigasi discovery,Organisasi proyek dan alur repo ke Studio,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Riset selesai; spike menunggu OD-09
+DISC-D2,Investigasi discovery,Model konfigurasi data spesies dan habitat,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Draf skema selesai
+DISC-D3,Investigasi discovery,Validator penempatan server-authoritative,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Alur dirancang; spike menunggu OD-06
+DISC-D4,Investigasi discovery,AI satwa dan beban server,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Riset selesai; spike belum dijalankan
+DISC-D5,Investigasi discovery,"Navigasi darat, arboreal, tepi sungai",reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Riset selesai; spike belum dijalankan
+DISC-D6,Investigasi discovery,Persistensi,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Riset selesai; spike belum dijalankan
+DISC-D7,Investigasi discovery,Performa mobile,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Riset selesai; menunggu perangkat baseline
+DISC-D8,Investigasi discovery,Kano,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Riset selesai; spike belum dijalankan
+DOC-B,Dokumen,Product Decision Pack (v0.3; di repo 0.3.2),docs/product-decisions/PRODUCT_DECISION_PACK.md,Menunggu final review
+DOC-C,Dokumen,Biological Research Report (v0.3; di repo 0.3.2),docs/research/BIOLOGICAL_RESEARCH_REPORT.md,Menunggu final review
+REG-Q8,Pertanyaan registry,"Model kawasan Stage A: satu kawasan dengan dua subzona (Forest Canopy Zone dan Riverbank Habitat Zone), atau dua zona terpisah yang mengubah 03 §10","Registry v0.3, tab Kawasan dan zona",MENUNGGU CHATGPT (DR-011)
+REG-Q9,Pertanyaan registry,Bila OD-05 memilih transfer: apakah alur penerimaan satwa menjadi fitur sendiri (usulan ID INTAKE-001) atau bagian dari HAB-003?,Registry v0.3; DOC-B OD-05,MENUNGGU CHATGPT (DR-011)
+00–05 §x,Singkatan path,Angka 00–05 merujuk ke file docs/project-bible/00_MASTER_PROJECT_VISION.md sampai docs/project-bible/05_FIRST_HANDOFF_TO_CLAUDE.md. README.md ada di root repo; Project Bible ada di docs/project-bible/.,"Struktur repo setelah Fase 1 (PR #2, merge 04f4289)",Berlaku
+DR-011,Decision log,"Mandat Product Director: ChatGPT memutuskan hal operasional, desain produk, dokumentasi, dan teknis; visi utama, biaya, kepemilikan, dan tindakan besar yang tidak bisa dipulihkan tetap di Project Owner",docs/project-bible/04_DECISION_LOG.md,APPROVED
