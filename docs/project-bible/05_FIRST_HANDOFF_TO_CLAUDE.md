@@ -1,6 +1,6 @@
 # 05 — FIRST HANDOFF TO CLAUDE ASSISTANT MANAGER
 
-Copy this message to the Claude Assistant Manager after adding this Project Bible folder to the project repository.
+Copy this message to the Claude Assistant Manager after adding this Project Bible directory ("docs/project-bible/") to the project repository.
 
 ---
 
@@ -88,3 +88,9 @@ CONFIRMATION:
 - Do not treat the estimated 11–12 week schedule discussed earlier as a guaranteed delivery date. Re-estimate after technical discovery and prototype scope.
 
 Return the onboarding report to the Project Owner for review before implementation begins.
+
+## Changelog
+
+| Date | Version | Section | Change | Reason |
+|---|---|---|---|---|
+| 2026-12-10 | Not yet assigned (this file has no version header; pending Project Owner decision) | Introduction, line 3 | Editorial only: "this Project Bible folder" changed to "this Project Bible directory ("docs/project-bible/")". No instruction or decision changed. | Documentation migration Phase 1, requested by the Project Owner |

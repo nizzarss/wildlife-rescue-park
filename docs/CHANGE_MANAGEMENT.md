@@ -3,12 +3,12 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/CHANGE_MANAGEMENT.md` |
-| Versi | 0.1.1 |
+| Versi | 0.1.2 |
 | Status | PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
 | Persetujuan | Belum ada. Menunggu Project Owner, setelah evaluasi ChatGPT |
-| Terkait | [01 §3 dan §11](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/01_PROJECT_BIBLE_AND_RULES.md), [02 §5](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/02_AI_TEAM_COLLABORATION_PROTOCOL.md), [04 Decision Log](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/04_DECISION_LOG.md), [`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md) |
+| Terkait | [01 §3 dan §11](project-bible/01_PROJECT_BIBLE_AND_RULES.md), [02 §5](project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md), [04 Decision Log](project-bible/04_DECISION_LOG.md), [`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md) |
 
 Dokumen ini mengatur bagaimana perubahan pada dokumen, keputusan, dan status dicatat dan disetujui, supaya tidak ada perubahan arah yang terjadi diam-diam. Dokumen ini melengkapi aturan yang sudah ada di 01 §3, 01 §11, dan 02 §5, bukan menggantikannya.
 
@@ -52,7 +52,7 @@ Deskripsi PR untuk perubahan material juga memuat semua isi wajib 01 §11: judul
 
 ## 4. Decision log
 
-- Decision log di [04](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/04_DECISION_LOG.md) bersifat **tambah saja**. Entri lama tidak dihapus dan tidak ditulis ulang.
+- Decision log di [04](project-bible/04_DECISION_LOG.md) bersifat **tambah saja**. Entri lama tidak dihapus dan tidak ditulis ulang.
 - Keputusan yang diganti tetap tercatat. Entri baru menyebut `Menggantikan: DR-xxx`, dan entri lama diberi catatan `Digantikan oleh: DR-yyy` tanpa mengubah isinya.
 - Nomor DR berlanjut dari entri terakhir (saat ini DR-010).
 - Open decision (OD-xx di 03 §12) menjadi DR hanya setelah Project Owner memutuskan. Rekomendasi tim tidak pernah ditulis sebagai DR.
@@ -141,5 +141,6 @@ Feature ID: ...  Decision ID: ...
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 0.1.2 | Header dan bagian 4 | Editorial: tautan Project Bible diarahkan ke `docs/project-bible/` | Migrasi Fase 1 |
 | 2026-12-10 | 0.1.1 | Bagian 3 | Rujukan ke pengecualian README navigasi | Konsistensi dengan PROJECT_DOCUMENTATION_WORKFLOW.md 0.2.0 (review ChatGPT atas PR #1) |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Dokumen dibuat | Instruksi Project Owner: changelog dan kontrol perubahan untuk semua dokumen |

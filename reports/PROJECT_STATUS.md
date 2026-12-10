@@ -3,12 +3,12 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `reports/PROJECT_STATUS.md` |
-| Versi | 0.1.0 |
+| Versi | 0.2.0 |
 | Status | PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
 | Persetujuan | Laporan status; tidak memerlukan persetujuan isi, tetapi direview Project Owner |
-| Terkait | [`../docs/PROJECT_DOCUMENTATION_WORKFLOW.md`](../docs/PROJECT_DOCUMENTATION_WORKFLOW.md), [Project Bible 03 §10–§12](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/03_INITIAL_PRODUCT_BASELINE.md) |
+| Terkait | [`../docs/PROJECT_DOCUMENTATION_WORKFLOW.md`](../docs/PROJECT_DOCUMENTATION_WORKFLOW.md), [Project Bible 03 §10–§12](../docs/project-bible/03_INITIAL_PRODUCT_BASELINE.md) |
 
 ## 1. Ringkasan
 
@@ -19,10 +19,20 @@ Wildlife Rescue Park masih di tahap persiapan. Project Bible v1.0 sudah ada di r
 | Hal | Kondisi per 2026-12-10 |
 |---|---|
 | Visibilitas | Publik |
-| Commit terakhir di `main` | `a40c0bb` (Project Bible v1.0) |
+| Commit terakhir di `main` | `d484ddf` (merge PR #1, workflow dokumentasi Fase 0, 2026-12-10 12:46 WIB) |
 | Branch protection `main` | Belum aktif |
-| Pull request | PR workflow dokumentasi ini adalah PR pertama |
-| Struktur | Masih folder `Wildlife_Rescue_Park_Project_Bible_v1.0/`; struktur target dan rencana migrasi ada di [`PROJECT_DOCUMENTATION_WORKFLOW.md`](../docs/PROJECT_DOCUMENTATION_WORKFLOW.md) |
+| Pull request | PR #1 (Fase 0) sudah di-merge oleh Project Owner; PR Fase 1 terbuka untuk review |
+| Struktur | Project Bible berada di `docs/project-bible/` sejak PR Fase 1; folder lama hanya berisi penunjuk `MOVED.md`. Rencana migrasi ada di [`PROJECT_DOCUMENTATION_WORKFLOW.md`](../docs/PROJECT_DOCUMENTATION_WORKFLOW.md) |
+
+### Status migrasi dokumentasi
+
+| Fase | Isi | Status |
+|---|---|---|
+| 0 | README root, dokumen workflow, laporan status | Selesai (PR #1 di-merge) |
+| 1 | Memindahkan Project Bible ke `docs/project-bible/`, memperbaiki path, penunjuk di lokasi lama | PR terbuka, menunggu review |
+| 2 | Memasukkan dokumen kerja Claude v0.3 ke repo | Menunggu izin PO |
+| 3 | Data terstruktur di `data/` | Belum dimulai |
+| 4 | Kode di `src/` | Belum dimulai |
 
 ## 3. Dokumen
 
@@ -30,7 +40,7 @@ Wildlife Rescue Park masih di tahap persiapan. Project Bible v1.0 sudah ada di r
 
 | Dokumen | Versi | Status tertulis |
 |---|---|---|
-| Project Bible README | 1.0.0 | Initial baseline |
+| Project Bible README | 1.0.1 | Initial baseline |
 | 00 Master Project Vision | 1.0.0 | APPROVED BASELINE |
 | 01 Project Bible and Rules | 1.0.0 | APPROVED BASELINE |
 | 02 AI Team Collaboration Protocol | 1.0.0 | APPROVED WORKFLOW BASELINE |
@@ -88,12 +98,12 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Ini mengubah
 
 **Workflow dan repo**
 
-1. Apakah empat dokumen workflow di PR ini disetujui?
+1. PR #1 sudah di-merge. Apakah keempat dokumen workflow kini APPROVED? Statusnya tetap PROPOSED sampai PO menyatakannya secara eksplisit.
 2. Apakah status `UNDER_REVIEW` ditambahkan ke aturan status lewat entri decision log baru?
 3. Apakah peran ChatGPT di 02 §1 diperbarui sesuai instruksi 2026-12-10?
 4. Apakah prefix `RESCUE` ditambahkan ke daftar prefix Feature ID, atau ID RESCUE-001 diganti?
 5. Apakah branch protection pada `main` diaktifkan?
-6. Apakah Fase 1 (memindahkan Project Bible ke `docs/project-bible/`) boleh disiapkan sebagai PR terpisah?
+6. Apakah PR Fase 1 disetujui? Penyelarasan label status Project Bible belum dikerjakan dan menunggu keputusan PO (pertanyaan 15).
 7. Apakah Fase 2 (memasukkan dokumen kerja v0.3 ke repo) boleh disiapkan?
 
 **Produk** (rinciannya di Product Decision Pack v0.3 dan Registry v0.3)
@@ -106,6 +116,11 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Ini mengubah
 13. Perangkat Android apa yang menjadi baseline uji mobile?
 14. Apakah spike DISC-D4, D5, D6, dan D8 boleh dijalankan di place uji terpisah?
 
+**Fase 1**
+
+15. Label status Project Bible belum memakai kosakata status workflow. Usulan pemetaan, belum diterapkan: README (Initial baseline), 00 dan 01 (APPROVED BASELINE), serta 02 (APPROVED WORKFLOW BASELINE) menjadi APPROVED; 03 (MIXED) menjadi APPROVED dengan status per baris tetap di tabelnya; 04 diberi status APPROVED; 05 diberi versi 1.0.0 dan status APPROVED, atau DEPRECATED karena brief onboarding sudah dipakai. Mana yang disetujui?
+16. Tautan langsung ke file lama (misalnya `…/Wildlife_Rescue_Park_Project_Bible_v1.0/docs/03_….md`) sekarang tidak menemukan file; yang tersedia hanya penunjuk di folder lama. Perlukah file penunjuk terpisah untuk setiap file lama?
+
 ## 9. Risiko
 
 | Risiko | Dampak | Mitigasi |
@@ -113,19 +128,20 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Ini mengubah
 | Dokumen kerja hanya ada di artifact pribadi | ChatGPT dan agen lain bisa memakai versi berbeda | Fase 2: masukkan ke repo sebagai Markdown dan XLSX + CSV |
 | Repo publik | Dokumen desain terbaca umum; kebocoran bila rahasia ter-commit | Aturan keamanan di workflow bagian 9; review setiap PR |
 | `main` tanpa proteksi | Commit langsung atau force push bisa terjadi tanpa review | PO mengaktifkan branch protection |
-| Label status Project Bible belum seragam | Agen salah membaca status dokumen | Penyelarasan di Fase 1 |
+| Label status Project Bible belum seragam | Agen salah membaca status dokumen | Usulan pemetaan menunggu keputusan PO (pertanyaan 15) |
 | Belum ada spike | Asumsi teknis belum terbukti | Jalankan spike setelah izin PO |
 | Scope Stage A bertambah (RESCUE-001, subzona) | Vertical slice melebar | Semua tambahan tetap PROPOSED sampai PO memutuskan |
 
 ## 10. Langkah berikutnya
 
-1. PO dan ChatGPT mereview PR workflow dokumentasi.
-2. PO menjawab pertanyaan di bagian 8.
-3. Setelah disetujui: siapkan PR Fase 1, lalu PR Fase 2.
+1. PO dan ChatGPT mereview PR Fase 1.
+2. PO menjawab pertanyaan di bagian 8, terutama nomor 1, 15, dan 16.
+3. Setelah PR Fase 1 di-merge: siapkan PR Fase 2 bila diizinkan.
 4. Setelah izin spike: jalankan DISC-D4, D5, D6, D8 di place uji dan laporkan hasilnya ke `reports/discovery/`.
 
 ## Changelog
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 0.2.0 | Bagian 2, 3, 8, 9, 10 | Status setelah PR #1 di-merge (`d484ddf`) dan PR Fase 1 dibuka; tabel status migrasi; tautan Project Bible ke `docs/project-bible/`; pertanyaan Fase 1 (15–16). Frasa di 05 baris 3 diubah sesuai instruksi PO, jadi tidak lagi menjadi pertanyaan | Migrasi Fase 1 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Laporan status pertama | Instruksi Project Owner: laporan status di `reports/` |

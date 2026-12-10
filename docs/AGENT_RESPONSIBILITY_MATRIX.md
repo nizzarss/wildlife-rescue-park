@@ -3,14 +3,14 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/AGENT_RESPONSIBILITY_MATRIX.md` |
-| Versi | 0.1.0 |
+| Versi | 0.1.1 |
 | Status | PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
 | Persetujuan | Belum ada. Menunggu Project Owner, setelah evaluasi ChatGPT |
-| Terkait | [02 AI Team Collaboration Protocol](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/02_AI_TEAM_COLLABORATION_PROTOCOL.md), [`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md), [`CHANGE_MANAGEMENT.md`](CHANGE_MANAGEMENT.md) |
+| Terkait | [02 AI Team Collaboration Protocol](project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md), [`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md), [`CHANGE_MANAGEMENT.md`](CHANGE_MANAGEMENT.md) |
 
-Dokumen ini menjabarkan siapa mengerjakan apa, siapa yang memutuskan, dan siapa yang boleh mengubah status. Pembagian peran berasal dari instruksi Project Owner pada 2026-12-10 dan dibaca bersama [02 §1](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/02_AI_TEAM_COLLABORATION_PROTOCOL.md).
+Dokumen ini menjabarkan siapa mengerjakan apa, siapa yang memutuskan, dan siapa yang boleh mengubah status. Pembagian peran berasal dari instruksi Project Owner pada 2026-12-10 dan dibaca bersama [02 §1](project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md).
 
 ## 1. Peran
 
@@ -70,7 +70,7 @@ Status APPROVED dan VERIFIED tidak boleh diubah tanpa persetujuan PO dan bukti y
 ## 4. Aturan batas peran
 
 1. Idea Analyst boleh menantang desain dengan bukti dan alternatif, tetapi rekomendasinya selalu diberi label REKOMENDASI dan tidak menjadi keputusan resmi.
-2. Idea Manager menjaga backlog dan decision log. Entri decision log baru ditulis setelah PO memutuskan, memakai template di [04](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/04_DECISION_LOG.md).
+2. Idea Manager menjaga backlog dan decision log. Entri decision log baru ditulis setelah PO memutuskan, memakai template di [04](project-bible/04_DECISION_LOG.md).
 3. Builder Agents hanya mengerjakan fitur berstatus SPECIFIED yang sudah ditugaskan. Spike eksperimen boleh dikerjakan sebelum itu bila PO mengizinkan, di place terpisah, dan hasilnya tidak pernah berstatus VERIFIED.
 4. Bila agen menemukan pendekatan teknis yang mengubah perilaku pemain atau asumsi desain, agen berhenti dan mengikuti change control di 02 §5.
 5. Assistant Manager menggabungkan hasil semua agen ke satu laporan berisi: tujuan, hasil, dokumen atau kode yang berubah, sumber, risiko, status, dan langkah berikutnya.
@@ -95,4 +95,5 @@ Matriks ini tidak mengubah 02. Sampai PO memutuskan, 02 §1 tetap berlaku bila a
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 0.1.1 | Header, bagian 1, 4, dan 6 | Editorial: tautan Project Bible diarahkan ke `docs/project-bible/` | Migrasi Fase 1 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Dokumen dibuat | Instruksi Project Owner: pembagian peran dan workflow GitHub |
