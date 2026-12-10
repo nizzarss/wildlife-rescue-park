@@ -1,0 +1,9 @@
+No,Perubahan dari v0.1,Alasan
+1,"Kolom dependensi dipecah menjadi empat: fitur, keputusan atau pertanyaan PO, arah APPROVED induk, serta discovery dan dokumen.","Dependensi v0.1 mencampur fitur, keputusan, dan dokumen dalam satu kolom."
+2,"Semua referensi memakai kode yang dijelaskan di tab Referensi ID (OD, ONB-Q, REG-Q, DISC, DOC).",Permintaan PO: setiap dependency harus punya referensi ID yang jelas.
+3,"SPEC-001, AI-001, HAB-001, HAB-002, EXP-001, dan LIFE-001 diverifikasi ada di 03_INITIAL_PRODUCT_BASELINE.md §1 baris 16–22. Semuanya arah produk (APPROVED atau APPROVED DIRECTION), bukan fitur. Kolomnya diganti nama menjadi ""Arah APPROVED induk"".","ID ini tidak tercantum di 04_DECISION_LOG.md, yang memakai kode DR, sehingga mudah dikira tidak ada."
+4,"Relasi LIFE-002 ke LIFE-001 diubah dari dependensi menjadi arah induk, dengan catatan batas subset minimal.","LIFE-001 adalah arah produk, bukan fitur yang bisa ""selesai""; LIFE-002 tidak boleh mendahului spesifikasi penuh LIFE-001."
+5,"Dependensi baru: WORLD-002, AI-002, ANIM-001, ANIM-002, TECH-002, dan UI-001 → TECH-001; AI-003 dan AI-004 → WORLD-002; EXP-004 → SPEC-002 dan SPEC-003; UI-001 → HAB-003.",Pemeriksaan ulang ke-17 fitur menemukan ketergantungan yang belum tercatat.
+6,"Acceptance criteria ditulis ulang: setiap kriteria punya cara uji dan ambang terukur; ambang usulan ditandai [draf]. Kata yang tidak terukur seperti ""nyaman"", ""layak"", dan ""benar"" dihapus.",Permintaan PO: acceptance criteria harus dapat diuji.
+7,Pertanyaan PO yang baru diberi kode REG-Q1 sampai REG-Q7.,Supaya pertanyaan bisa dilacak dan dijawab per kode.
+8,Status semua fitur tetap PROPOSED.,Belum ada persetujuan PO.

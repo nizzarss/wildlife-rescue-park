@@ -1,0 +1,19 @@
+Pemeriksaan ulang semua ambang [draf] · v0.3 · semua angka tetap usulan sampai disetujui PO dan dikonfirmasi lewat spike atau playtest,,,,,
+,,,,,
+Fitur,Kriteria,Ambang v0.2,Ambang v0.3,Dasar,Dikonfirmasi lewat
+WORLD-002,1 (titik observasi),minimal 2 [draf],tetap minimal 2 [draf],03 §6 menyebut beberapa titik observasi; 2 adalah batas bawah agar tiap subzona punya satu sudut pandang,Keputusan OD-03 (batas peta)
+WORLD-002,2 (performa mobile),FPS rata-rata minimal 30 [draf],FPS rata-rata minimal 30 dan frame di atas 50 ms paling banyak 5% [draf],"Target 60 FPS setara 16,67 ms per frame (dokumentasi MicroProfiler); 30 FPS adalah batas bawah usulan untuk perangkat kelas bawah. Rata-rata saja bisa menyembunyikan patah-patah, jadi ditambah batas frame lambat",Spike DISC-D7 di perangkat baseline
+BUILD-001,2 (lereng),—,35° [draf],Baru di v0.3 karena model permukaan alami. Belum ada data; dipilih agar vegetasi tidak tampak melayang di lereng curam,Spike DISC-D3 dengan terrain peta uji
+BUILD-001,4 (waktu penempatan),siklus maksimal 10 detik [draf],"respons server maksimal 0,5 detik pada latensi 200 ms [draf]; penguji baru maksimal 10 detik [draf]","v0.2 mencampur waktu manusia dan waktu sistem, jadi dipisah agar masing-masing bisa diuji. 200 ms adalah asumsi latensi mobile yang tinggi, belum diukur",Spike DISC-D3; playtest
+BUILD-001,6 (kesan grid),—,0 dari 3 penguji menyebut pola baris atau kotak [draf],Baru di v0.3 untuk menguji permintaan review bahwa vegetasi tidak tampak seperti grid,Playtest visual
+AI-002,2 (jumlah individu),5 [draf],tetap 5 [draf],Jumlah kecil yang cukup untuk melihat state yang serentak; disesuaikan bila REG-Q3 menetapkan jumlah satwa Stage A lebih kecil,REG-Q3
+AI-002,3 (waktu ke area menyendiri),maksimal 30 detik [draf],"maksimal 1,5 × (panjang jalur ÷ kecepatan gerak spesies) [draf]",Angka tetap 30 detik bergantung pada ukuran peta yang belum diputuskan (OD-03); rumus relatif berlaku untuk ukuran peta apa pun,Spike DISC-D5
+"ANIM-001, ANIM-002",3 (replikasi),—,"maksimal 0,5 detik [draf]",Baru di v0.3. Kira-kira satu kali bolak-balik jaringan yang lambat ditambah beberapa frame; belum diukur,Spike DISC-D4
+"ANIM-001, ANIM-002",4 (streaming dan pemain baru masuk),—,maksimal 1 detik [draf],Baru di v0.3. Pose diam lebih dari 1 detik mudah terlihat pemain,Spike DISC-D4 dengan StreamingEnabled
+"ANIM-001, ANIM-002",6 (jumlah satwa),10 individu [draf],jumlah maksimum Stage A dari REG-Q3 (sementara 10 [draf]),Ambang performa harus memakai jumlah satwa yang sebenarnya,REG-Q3; MicroProfiler
+"AI-003, AI-004",4 (tersangkut),diam lebih dari 30 detik [draf],deteksi: berpindah kurang dari 1 stud dalam 8 detik; pulih maksimal 10 detik [draf]; 0 kejadian tidak pulih,Humanoid:MoveTo habis waktu setelah 8 detik (dokumentasi Humanoid); jendela yang sama dipakai untuk navigasi kustom. Diam 30 detik terlalu mudah terlihat pemain,Spike DISC-D5
+AI-003,1 (waktu di tanah),nilai profil SPEC-002,"tetap, ditambah label populasi","Nilai saat ini dari Sabangau (0–4%), satu populasi; tidak boleh dianggap angka spesies",SPEC-002; DOC-C
+AI-004,1 (kohesi kelompok),"20 stud, 90% waktu [draf]","tetap 20 stud, 90% waktu [draf]","Ambang keterbacaan gameplay, bukan angka biologis: DOC-C tidak punya data jarak antaranggota kelompok",Playtest
+AI-004,2 (proporsi istirahat),sesuai profil SPEC-003,"tetap, ditambah label populasi","Pola istirahat 76,4% berasal dari satu kelompok di Menanggul",SPEC-003; DOC-C
+EXP-003,4 (sinkron kano),3 stud pada latensi 200 ms [draf],tidak berlaku di Stage A; angka disimpan untuk Stage B,Rincian OD-02 opsi C: satu pemain per server di Stage A,Spesifikasi Stage B
+TECH-002,5 (ukuran data),di bawah 10% batas per key [draf],"tetap di bawah 10% [draf], sekitar 419 ribu karakter",Batas 4.194.304 karakter per key (dokumentasi DataStore); 10% menyisakan ruang untuk Stage B tanpa memecah key,Spike DISC-D6
