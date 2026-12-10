@@ -1,7 +1,7 @@
 # WILDLIFE RESCUE PARK — Project Bible v1.0
 
 **Document status:** APPROVED  
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Project type:** Roblox experience  
 **Working title:** Wildlife Rescue Park (not yet a final public brand name)  
 **Product owner:** User / Project Owner  
@@ -34,7 +34,7 @@ Not every idea discussed during brainstorming is an approved feature. Every requ
 
 `UNDER_REVIEW` marks a document or pull request in review. It is never a feature status (DR-012).
 
-When a document conflicts with another, prefer the latest approved entry in `04_DECISION_LOG.md`. If the conflict is unclear, stop and ask the Project Owner rather than silently choosing.
+When a document conflicts with another, prefer the latest approved entry in `04_DECISION_LOG.md`. If the conflict is unclear, stop and ask ChatGPT as Product Director (DR-011), or the Project Owner for matters reserved in DR-011, rather than silently choosing.
 
 ## How to use this package
 
@@ -52,6 +52,7 @@ This is a **foundation package**, not a complete production specification. It ca
 
 | Date | Version | Section | Change | Reason |
 |---|---|---|---|---|
+| 2026-12-10 | 1.2.0 | How to use this package | Unclear conflicts go to ChatGPT as Product Director, or to the Project Owner for matters reserved in DR-011. No other rule changed. | DR-011; Product Director review comment on PR #4 |
 | 2026-12-10 | 1.1.0 | Header; Important status rule | Document status set to APPROVED. Note added that `UNDER_REVIEW` applies only to documents and pull requests. | DR-012, DR-013 |
 | 2026-12-10 | 1.0.1 | Start here; How to use this package | Editorial only: file paths updated after the move to `docs/project-bible/`, and the storage-location note now states the actual location. No rule, status, or decision changed. | Documentation migration Phase 1 (`docs/PROJECT_DOCUMENTATION_WORKFLOW.md` section 5) |
 | 2026-12-10 | 1.0.0 | All | Initial baseline | — |
