@@ -3,7 +3,7 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/CHANGE_MANAGEMENT.md` |
-| Versi | 0.1.0 |
+| Versi | 0.1.1 |
 | Status | PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
@@ -38,7 +38,7 @@ Bila agen menemukan pendekatan teknis yang mengubah perilaku pemain atau asumsi 
 
 ## 3. Format changelog
 
-Setiap dokumen ditutup dengan bagian **Changelog**. Entri terbaru di atas.
+Setiap dokumen ditutup dengan bagian **Changelog**, kecuali README navigasi ([`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md) bagian 6), yang riwayatnya tercatat di commit dan deskripsi pull request. Entri terbaru di atas.
 
 ```markdown
 ## Changelog
@@ -141,4 +141,5 @@ Feature ID: ...  Decision ID: ...
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 0.1.1 | Bagian 3 | Rujukan ke pengecualian README navigasi | Konsistensi dengan PROJECT_DOCUMENTATION_WORKFLOW.md 0.2.0 (review ChatGPT atas PR #1) |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Dokumen dibuat | Instruksi Project Owner: changelog dan kontrol perubahan untuk semua dokumen |

@@ -3,7 +3,7 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/PROJECT_DOCUMENTATION_WORKFLOW.md` |
-| Versi | 0.1.0 |
+| Versi | 0.2.0 |
 | Status | PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
@@ -153,6 +153,16 @@ Setiap dokumen baru dibuka dengan tabel ini:
 
 Setiap dokumen ditutup dengan bagian **Changelog** (format di [`CHANGE_MANAGEMENT.md`](CHANGE_MANAGEMENT.md)).
 
+### Pengecualian: README navigasi
+
+`README.md` yang hanya berfungsi sebagai peta dokumen **tidak wajib** memakai tabel header versi dan status, dan **tidak wajib** punya bagian Changelog. Saat ini yang termasuk README navigasi hanya `README.md` di root repo. Syaratnya:
+
+1. Isinya hanya peta dokumen dan ringkasan aturan yang sudah tertulis di dokumen lain, masing-masing dengan tautan ke sumbernya.
+2. README navigasi tidak boleh memuat aturan, keputusan, atau status baru. Bila suatu saat memuatnya, pengecualian ini gugur dan README itu wajib memakai header dan changelog.
+3. Setiap perubahan README tetap lewat branch, commit, dan pull request seperti dokumen lain. Riwayat perubahannya tercatat di pesan commit dan deskripsi pull request, bukan di dalam file.
+
+Pengecualian ini tidak berlaku untuk README Project Bible (`Wildlife_Rescue_Park_Project_Bible_v1.0/README.md`), karena file itu memuat versi, status, dan aturan status sendiri.
+
 ### Versi
 
 `MAJOR.MINOR.PATCH`, mengikuti Project Bible (1.0.0):
@@ -240,4 +250,5 @@ Kebutuhan rahasia nanti disimpan di GitHub Actions secrets atau konfigurasi loka
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 0.2.0 | Bagian 6, Header wajib | Pengecualian README navigasi dari kewajiban header versi/status dan changelog, dengan syarat dan pencatatan lewat commit dan pull request | Review ChatGPT atas PR #1 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Dokumen dibuat | Instruksi Project Owner: GitHub sebagai pusat dokumentasi |

@@ -34,7 +34,13 @@ Repository resmi dokumentasi dan pengembangan **Wildlife Rescue Park** (judul ke
 
 ## Aturan singkat
 
-- Project Owner memegang keputusan akhir. Project Bible v1.0 tetap berlaku sampai diganti lewat decision log.
-- Semua perubahan lewat branch dan pull request ke `main`; merge hanya oleh Project Owner.
-- Setiap fitur punya Feature ID dan status. Fitur PROPOSED tidak dibangun.
-- Repo ini **publik**. Jangan commit API key, token, password, kredensial, atau data pribadi.
+Ringkasan ini tidak menambah aturan baru; sumber tiap aturan ada di tautannya.
+
+- Project Owner memegang keputusan akhir. Project Bible v1.0 tetap berlaku sampai diganti lewat decision log ([01 §1](Wildlife_Rescue_Park_Project_Bible_v1.0/docs/01_PROJECT_BIBLE_AND_RULES.md)).
+- Semua perubahan lewat branch dan pull request ke `main`; merge hanya oleh Project Owner ([workflow bagian 7](docs/PROJECT_DOCUMENTATION_WORKFLOW.md), usulan).
+- Setiap fitur punya Feature ID dan status. Fitur PROPOSED tidak dibangun ([01 §2](Wildlife_Rescue_Park_Project_Bible_v1.0/docs/01_PROJECT_BIBLE_AND_RULES.md)).
+- Repo ini **publik**. Jangan commit API key, token, password, kredensial, atau data pribadi ([workflow bagian 9](docs/PROJECT_DOCUMENTATION_WORKFLOW.md)).
+
+## Tentang README ini
+
+README ini adalah README navigasi: tanpa header versi dan tanpa changelog di dalam file. Riwayat perubahannya ada di commit dan pull request ([workflow bagian 6](docs/PROJECT_DOCUMENTATION_WORKFLOW.md)).
