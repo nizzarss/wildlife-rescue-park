@@ -1,7 +1,7 @@
 # 00 — MASTER PROJECT VISION
 
-**Version:** 1.0.0  
-**Status:** APPROVED BASELINE  
+**Version:** 1.0.1  
+**Status:** APPROVED  
 **Last updated:** 2026-12-10  
 **Working title:** Wildlife Rescue Park  
 
@@ -169,3 +169,10 @@ The first release is not intended to be:
 The first milestone is not a particular player-count promise. It is a stable, enjoyable vertical slice in which players can build a small compatible habitat, observe at least two species behaving distinctly, explore the space, save progress, and understand why they would return.
 
 After playtesting, evaluate onboarding completion, D1/D7 retention, session length, habitat completion, animal observation, crashes/errors, and player feedback before expanding scope.
+
+## Changelog
+
+| Date | Version | Section | Change | Reason |
+|---|---|---|---|---|
+| 2026-12-10 | 1.0.1 | Header | Status label "APPROVED BASELINE" normalized to APPROVED. Vision content unchanged. | DR-013 |
+| 2026-12-10 | 1.0.0 | All | Initial baseline | — |
