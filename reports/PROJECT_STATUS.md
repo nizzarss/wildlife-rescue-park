@@ -19,9 +19,9 @@ Wildlife Rescue Park masih di tahap persiapan. Project Bible v1.0 sudah ada di r
 | Hal | Kondisi per 2026-12-10 |
 |---|---|
 | Visibilitas | Publik |
-| Commit terakhir di `main` | `__MAIN_SHA__` (merge PR #1, workflow dokumentasi Fase 0) |
+| Commit terakhir di `main` | `d484ddf` (merge PR #1, workflow dokumentasi Fase 0, 2026-12-10 12:46 WIB) |
 | Branch protection `main` | Belum aktif |
-| Pull request | PR #1 (Fase 0) sudah di-merge; PR Fase 1 terbuka untuk review |
+| Pull request | PR #1 (Fase 0) sudah di-merge oleh Project Owner; PR Fase 1 terbuka untuk review |
 | Struktur | Project Bible berada di `docs/project-bible/` sejak PR Fase 1; folder lama hanya berisi penunjuk `MOVED.md`. Rencana migrasi ada di [`PROJECT_DOCUMENTATION_WORKFLOW.md`](../docs/PROJECT_DOCUMENTATION_WORKFLOW.md) |
 
 ### Status migrasi dokumentasi
@@ -120,7 +120,6 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Ini mengubah
 
 15. Label status Project Bible belum memakai kosakata status workflow. Usulan pemetaan, belum diterapkan: README (Initial baseline), 00 dan 01 (APPROVED BASELINE), serta 02 (APPROVED WORKFLOW BASELINE) menjadi APPROVED; 03 (MIXED) menjadi APPROVED dengan status per baris tetap di tabelnya; 04 diberi status APPROVED; 05 diberi versi 1.0.0 dan status APPROVED, atau DEPRECATED karena brief onboarding sudah dipakai. Mana yang disetujui?
 16. Tautan langsung ke file lama (misalnya `…/Wildlife_Rescue_Park_Project_Bible_v1.0/docs/03_….md`) sekarang tidak menemukan file; yang tersedia hanya penunjuk di folder lama. Perlukah file penunjuk terpisah untuk setiap file lama?
-17. `05_FIRST_HANDOFF_TO_CLAUDE.md` baris 3 masih menyebut "this Project Bible folder". Kalimat itu tidak merusak path dan dibiarkan. Perlu disesuaikan?
 
 ## 9. Risiko
 
@@ -144,5 +143,5 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Ini mengubah
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
-| 2026-12-10 | 0.2.0 | Bagian 2, 3, 8, 9, 10 | Status setelah PR #1 di-merge dan PR Fase 1 dibuka; tabel status migrasi; tautan Project Bible ke `docs/project-bible/`; pertanyaan Fase 1 (15–17) | Migrasi Fase 1 |
+| 2026-12-10 | 0.2.0 | Bagian 2, 3, 8, 9, 10 | Status setelah PR #1 di-merge (`d484ddf`) dan PR Fase 1 dibuka; tabel status migrasi; tautan Project Bible ke `docs/project-bible/`; pertanyaan Fase 1 (15–16). Frasa di 05 baris 3 diubah sesuai instruksi PO, jadi tidak lagi menjadi pertanyaan | Migrasi Fase 1 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Laporan status pertama | Instruksi Project Owner: laporan status di `reports/` |
