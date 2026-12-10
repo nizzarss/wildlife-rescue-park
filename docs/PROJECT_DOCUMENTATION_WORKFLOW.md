@@ -1,0 +1,254 @@
+# Project Documentation Workflow — Wildlife Rescue Park
+
+| Field | Isi |
+|---|---|
+| Dokumen | `docs/PROJECT_DOCUMENTATION_WORKFLOW.md` |
+| Versi | 0.2.0 |
+| Status | PROPOSED |
+| Tanggal | 2026-12-10 |
+| Penanggung jawab | Claude Assistant Manager |
+| Persetujuan | Belum ada. Menunggu Project Owner, setelah evaluasi ChatGPT |
+| Terkait | [`AGENT_RESPONSIBILITY_MATRIX.md`](AGENT_RESPONSIBILITY_MATRIX.md), [`CHANGE_MANAGEMENT.md`](CHANGE_MANAGEMENT.md), [`../reports/PROJECT_STATUS.md`](../reports/PROJECT_STATUS.md) |
+
+Dokumen ini mengusulkan cara mendokumentasikan pekerjaan Wildlife Rescue Park di GitHub: struktur folder, aturan dokumen, alur branch dan pull request, serah terima ke ChatGPT, dan keamanan data. Isinya usulan. Aturan resmi tetap Project Bible v1.0 sampai Project Owner menyetujui dokumen ini.
+
+## 1. Prinsip
+
+1. **Project Owner pemegang keputusan akhir.** Dokumen ini tidak memberi agen mana pun hak memutuskan arah produk.
+2. **Project Bible v1.0 tetap sumber kebenaran** sampai diganti lewat keputusan yang tercatat di decision log ([01 §1](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/01_PROJECT_BIBLE_AND_RULES.md)). Percakapan, termasuk instruksi terbaru di chat, tidak otomatis menggantikan keputusan resmi.
+3. **GitHub adalah tempat resmi semua dokumen proyek.** Hasil kerja yang hanya ada di chat atau di artifact pribadi belum dianggap terdokumentasi.
+4. **Semua perubahan lewat branch dan pull request.** Tidak ada commit langsung ke `main`, tidak ada force push, dan tidak ada merge otomatis.
+5. **Migrasi bertahap tanpa kehilangan jejak.** File lama tidak dihapus; pemindahan memakai `git mv` dan referensi path diperbaiki di pull request yang sama.
+
+## 2. Kondisi repository saat ini
+
+Diperiksa pada 2026-12-10 lewat GitHub API dan clone lokal.
+
+| Hal | Kondisi |
+|---|---|
+| Repository | `nizzarss/wildlife-rescue-park` |
+| Visibilitas | **Publik** (`visibility: public`) |
+| Branch | Hanya `main`; tidak ada branch protection |
+| Commit terakhir di `main` | `a40c0bbea6ccbc39a88b0a6f09a86cb168193212` ("Add files via upload", 2026-12-10 00:54 WIB) |
+| Pull request | Belum ada sebelum PR workflow ini |
+| Isi | Satu folder `Wildlife_Rescue_Park_Project_Bible_v1.0/` berisi `README.md` dan `docs/00`–`05` |
+
+| File lama | Versi | Status tertulis di file |
+|---|---|---|
+| [`Wildlife_Rescue_Park_Project_Bible_v1.0/README.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/README.md) | 1.0.0 | Initial baseline |
+| [`…/docs/00_MASTER_PROJECT_VISION.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/00_MASTER_PROJECT_VISION.md) | 1.0.0 | APPROVED BASELINE |
+| [`…/docs/01_PROJECT_BIBLE_AND_RULES.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/01_PROJECT_BIBLE_AND_RULES.md) | 1.0.0 | APPROVED BASELINE |
+| [`…/docs/02_AI_TEAM_COLLABORATION_PROTOCOL.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/02_AI_TEAM_COLLABORATION_PROTOCOL.md) | 1.0.0 | APPROVED WORKFLOW BASELINE |
+| [`…/docs/03_INITIAL_PRODUCT_BASELINE.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/03_INITIAL_PRODUCT_BASELINE.md) | 1.0.0 | MIXED (arah APPROVED dan detail PROPOSED diberi label per baris) |
+| [`…/docs/04_DECISION_LOG.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/04_DECISION_LOG.md) | 1.0.0 | Tidak tertulis (berisi DR-001 sampai DR-010) |
+| [`…/docs/05_FIRST_HANDOFF_TO_CLAUDE.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/05_FIRST_HANDOFF_TO_CLAUDE.md) | Tidak tertulis | Tidak tertulis |
+
+Label status di file lama belum memakai kosakata status pada bagian 6. Usulan penyelarasannya ada di bagian 5 (Fase 1) dan tidak dikerjakan di PR ini.
+
+## 3. Struktur target
+
+Struktur ini diminta Project Owner pada 2026-12-10 untuk dipakai bertahap. Struktur ini menjadi aturan resmi setelah dokumen ini disetujui.
+
+```text
+wildlife-rescue-park/
+├── README.md
+├── docs/
+│   ├── project-bible/
+│   ├── research/
+│   ├── product-decisions/
+│   ├── animal-database/
+│   └── technical-specifications/
+├── reports/
+│   ├── onboarding/
+│   ├── discovery/
+│   └── reviews/
+├── data/
+│   ├── species/
+│   └── habitats/
+└── src/
+    ├── Server/
+    ├── Client/
+    └── Shared/
+```
+
+| Lokasi | Isi | Format | Penulis utama |
+|---|---|---|---|
+| `README.md` | Pintu masuk dan peta dokumen | Markdown | Claude Assistant Manager |
+| `docs/` (akar) | Aturan kerja proyek: workflow, matriks tanggung jawab, manajemen perubahan | Markdown | Claude Assistant Manager |
+| `docs/project-bible/` | Project Bible: visi, aturan, protokol, baseline, decision log | Markdown | ChatGPT dan Project Owner |
+| `docs/research/` | Laporan riset bersumber (biologi, platform Roblox) | Markdown | Claude Idea Analyst |
+| `docs/product-decisions/` | Product Decision Pack, feature registry, rekomendasi open decision | Markdown; registry XLSX + CSV | Claude Idea Manager dan Idea Analyst |
+| `docs/animal-database/` | Profil spesies yang mudah dibaca manusia, dengan sumber per field | Markdown | ChatGPT dan Claude Idea Analyst |
+| `docs/technical-specifications/` | Spesifikasi teknis fitur berstatus SPECIFIED | Markdown | ChatGPT, dibantu Claude |
+| `reports/onboarding/` | Laporan onboarding agen | Markdown | Claude Assistant Manager |
+| `reports/discovery/` | Laporan technical discovery dan hasil spike | Markdown | Claude Idea Analyst dan Builder |
+| `reports/reviews/` | Catatan review ChatGPT dan Project Owner | Markdown | Pengirim review, disalin Assistant Manager |
+| `reports/PROJECT_STATUS.md` | Status proyek terkini | Markdown | Claude Assistant Manager |
+| `data/species/`, `data/habitats/` | Data terstruktur yang dibaca game | JSON | Claude Idea Manager, setelah skema disetujui |
+| `src/Server`, `src/Client`, `src/Shared` | Kode game (Rojo) | Luau | Claude Builder Agents |
+
+Folder kosong tidak dibuat lebih dulu. Folder baru muncul saat file pertamanya masuk lewat pull request.
+
+## 4. Peta lokasi lama ke lokasi target
+
+| Dokumen | Lokasi sekarang | Lokasi target | Fase |
+|---|---|---|---|
+| Project Bible README | `Wildlife_Rescue_Park_Project_Bible_v1.0/README.md` | `docs/project-bible/README.md` | 1 |
+| Project Bible 00–05 | `Wildlife_Rescue_Park_Project_Bible_v1.0/docs/0x_….md` | `docs/project-bible/0x_….md` | 1 |
+| Onboarding Report | Artifact Claude milik Project Owner (belum di repo) | `reports/onboarding/` | 2 |
+| Technical Discovery Report v0.3 | Artifact Claude (belum di repo) | `reports/discovery/` | 2 |
+| Product Decision Pack v0.3 | Artifact Claude (belum di repo) | `docs/product-decisions/` | 2 |
+| Stage A Feature Registry v0.3 | Sheet Claude (belum di repo) | `docs/product-decisions/` sebagai XLSX + CSV | 2 |
+| Biological Research Report v0.3 | Artifact Claude (belum di repo) | `docs/research/` | 2 |
+| Profil data spesies | Belum ada | `docs/animal-database/` dan `data/species/` | 3 |
+| Kode game | Belum ada | `src/` | 4 |
+
+## 5. Rencana migrasi bertahap
+
+**Fase 0 — pull request ini.** Menambah `README.md` di root sebagai peta, empat dokumen workflow, dan laporan status. Tidak ada file lama yang dipindah, diubah, atau dihapus.
+
+**Fase 1 — memindahkan Project Bible (butuh persetujuan PO, PR terpisah).**
+
+1. `git mv` folder lama ke `docs/project-bible/`, sehingga riwayat file tetap tersambung.
+2. Memperbaiki referensi path di dalam Project Bible pada PR yang sama. Yang sudah ditemukan:
+   - `README.md` baris 17–22 menulis `docs/00_…`; setelah file diratakan ke `docs/project-bible/`, path ini menjadi `00_…`.
+   - `README.md` baris 39 menyarankan `/docs/project-bible/`; kalimat ini berubah dari saran menjadi keterangan lokasi.
+   - `README.md` baris 15 dan `05_FIRST_HANDOFF_TO_CLAUDE.md` baris 3 menyebut "this folder"; perlu disesuaikan.
+   - Nama file tanpa path di `01` baris 33, `04` baris 80, dan `05` baris 15–19 tetap benar karena semua file berada di folder yang sama.
+3. Menyelaraskan header versi dan status file Bible dengan kosakata di bagian 6, misalnya `APPROVED BASELINE` menjadi `APPROVED`, dan menambah header di `04` dan `05`.
+4. Menaikkan versi Project Bible secara editorial (usulan 1.0.0 → 1.0.1) dan mencatatnya di changelog.
+5. Menambah file penunjuk di lokasi lama (`Wildlife_Rescue_Park_Project_Bible_v1.0/MOVED.md`) supaya tautan lama tetap mengarah ke lokasi baru.
+6. Memperbarui peta di `README.md` root.
+
+**Fase 2 — memasukkan laporan Claude ke repo (butuh persetujuan PO).** Laporan yang sekarang tersimpan sebagai artifact Claude diekspor ke Markdown, registry ke XLSX + CSV, masing-masing dengan header versi dan status. Rujukan "singkatan 00–05 §x" di laporan disesuaikan dengan lokasi Fase 1.
+
+**Fase 3 — data terstruktur.** `data/species/` dan `data/habitats/` diisi JSON setelah skema DISC-D2 dan profil SPEC-002/SPEC-003 disetujui.
+
+**Fase 4 — kode.** `src/` baru dipakai setelah OD-09 (workflow teknis) diputuskan dan ada fitur berstatus SPECIFIED yang ditugaskan. Spike eksperimen tidak masuk `src/`.
+
+## 6. Aturan dokumen
+
+### Format
+
+- Dokumen utama: Markdown (`.md`).
+- Data terstruktur: JSON.
+- Spreadsheet: XLSX, disertai CSV bila memungkinkan supaya isinya bisa dibaca di diff.
+- Nama file: huruf, angka, `_`, `-`, dan `.`; tanpa spasi.
+
+### Header wajib
+
+Setiap dokumen baru dibuka dengan tabel ini:
+
+```markdown
+| Field | Isi |
+|---|---|
+| Dokumen | path/ke/file.md |
+| Versi | 0.1.0 |
+| Status | PROPOSED |
+| Tanggal | YYYY-MM-DD |
+| Penanggung jawab | Peran (bukan nama pribadi) |
+| Persetujuan | Siapa dan kapan, atau "Belum ada" |
+| Terkait | Feature ID, Decision ID, dokumen lain |
+```
+
+Setiap dokumen ditutup dengan bagian **Changelog** (format di [`CHANGE_MANAGEMENT.md`](CHANGE_MANAGEMENT.md)).
+
+### Pengecualian: README navigasi
+
+`README.md` yang hanya berfungsi sebagai peta dokumen **tidak wajib** memakai tabel header versi dan status, dan **tidak wajib** punya bagian Changelog. Saat ini yang termasuk README navigasi hanya `README.md` di root repo. Syaratnya:
+
+1. Isinya hanya peta dokumen dan ringkasan aturan yang sudah tertulis di dokumen lain, masing-masing dengan tautan ke sumbernya.
+2. README navigasi tidak boleh memuat aturan, keputusan, atau status baru. Bila suatu saat memuatnya, pengecualian ini gugur dan README itu wajib memakai header dan changelog.
+3. Setiap perubahan README tetap lewat branch, commit, dan pull request seperti dokumen lain. Riwayat perubahannya tercatat di pesan commit dan deskripsi pull request, bukan di dalam file.
+
+Pengecualian ini tidak berlaku untuk README Project Bible (`Wildlife_Rescue_Park_Project_Bible_v1.0/README.md`), karena file itu memuat versi, status, dan aturan status sendiri.
+
+### Versi
+
+`MAJOR.MINOR.PATCH`, mengikuti Project Bible (1.0.0):
+
+- **PATCH:** perbaikan editorial (salah ketik, path, format) tanpa mengubah makna.
+- **MINOR:** isi bertambah atau berubah tanpa mengubah keputusan yang sudah APPROVED.
+- **MAJOR:** perubahan arah atau aturan yang sudah APPROVED; wajib ada entri decision log.
+
+Dokumen kerja yang belum disetujui memakai versi `0.x`.
+
+### Status dokumen
+
+| Status | Arti | Siapa yang memasang |
+|---|---|---|
+| PROPOSED | Usulan; belum direview | Penulis dokumen |
+| UNDER_REVIEW | Sedang direview lewat pull request terbuka | Claude Assistant Manager saat PR dibuka |
+| APPROVED | Disetujui Project Owner | Project Owner |
+| SPECIFIED | Persyaratan dan acceptance criteria lengkap; boleh direncanakan untuk implementasi | Project Owner, atas spesifikasi ChatGPT |
+| IMPLEMENTED | Sudah dibuat; belum dianggap diterima | Builder, setelah review Assistant Manager |
+| VERIFIED | Diuji di Roblox Studio terhadap acceptance criteria dan diterima | Project Owner |
+| DEPRECATED | Diganti atau dihapus dari arah produk; catatannya tetap disimpan | Project Owner |
+
+Status APPROVED dan VERIFIED tidak boleh diubah tanpa persetujuan Project Owner dan bukti yang sesuai.
+
+**Perlu keputusan PO:** `UNDER_REVIEW` belum ada di definisi status [01 §2](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/01_PROJECT_BIBLE_AND_RULES.md). Usulan: `UNDER_REVIEW` dipakai untuk dokumen dan perubahan yang sedang ada di pull request, sementara status fitur tetap mengikuti 01 §2. Penambahan ini sebaiknya dicatat sebagai entri baru di decision log sebelum dipakai resmi.
+
+### ID
+
+| Jenis | Pola | Contoh | Sumber aturan |
+|---|---|---|---|
+| Feature ID | `PREFIX-NNN` dengan prefix 01 §2: CORE, WORLD, HAB, SPEC, AI, ANIM, LIFE, BREED, EXP, BUILD, ECON, MON, UI, TECH, LIVE | `HAB-003` | 01 §2 |
+| Keputusan final | `DR-NNN` | `DR-010` | 04 |
+| Keputusan terbuka | `OD-NN` (nomor urut di 03 §12) | `OD-05` | 03 §12 |
+| Pertanyaan untuk PO | `ONB-Qn` (onboarding), `REG-Qn` (registry) | `REG-Q8` | Registry v0.3 |
+| Investigasi teknis | `DISC-Dn` | `DISC-D6` | Technical Discovery Report |
+
+**Perlu keputusan PO:** fitur draf `RESCUE-001` di Registry v0.3 memakai prefix `RESCUE`, yang tidak ada di daftar 01 §2. Pilihannya: menambah prefix itu lewat decision log, atau mengganti ID ke prefix yang ada.
+
+### Riset
+
+Setiap laporan riset mencantumkan untuk tiap klaim: sumber, tanggal akses, dan status validasi. Label status validasi mengikuti Biological Research Report: `FAKTA` (dengan tingkat keyakinan tinggi, sedang, atau rendah), `RESEARCH NEEDED`, dan `SIMPLIFIKASI`. Data dari satu populasi atau dari penangkaran ditulis bersama lokasinya dan tidak dijadikan aturan spesies.
+
+## 7. Alur kerja GitHub
+
+1. **Branch khusus.** Setiap pekerjaan dimulai dari branch baru dari `main`. Pola nama: `docs/…`, `research/…`, `spec/…`, `report/…`, `spike/…`, `feature/<FEATURE-ID>-…`.
+2. **Kerjakan di branch.** Agen membuat atau memperbarui file hanya di branch tersebut.
+3. **Commit yang menjelaskan pekerjaan.** Format: `<jenis>(<area>): <ringkasan>`, misalnya `docs(workflow): add change management rules`. Sebut Feature ID atau Decision ID bila ada.
+4. **Pemeriksaan Assistant Manager.** Cek tautan, header, changelog, status, dan tidak adanya data rahasia.
+5. **Pull request ke `main`.** Deskripsi PR memuat daftar di bagian 8.
+6. **Evaluasi.** Project Owner dan ChatGPT mengevaluasi perubahan produk dan dokumentasi.
+7. **Merge hanya oleh Project Owner** setelah persetujuan yang diperlukan.
+
+Larangan: force push, menghapus atau mengganti nama `main`, merge otomatis, dan mengubah dokumen resmi tanpa pull request.
+
+Rekomendasi untuk PO: aktifkan branch protection pada `main` (wajib lewat PR, larang force push). Pengaturan ini hanya bisa diubah pemilik repo dan belum dilakukan.
+
+## 8. Serah terima ke ChatGPT
+
+ChatGPT dan Claude tidak berbagi memori ([02 §6](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/02_AI_TEAM_COLLABORATION_PROTOCOL.md)). Project Owner meneruskan tautan PR atau isi file. Setiap dokumen yang selesai disertai:
+
+- Nama dan lokasi file.
+- Versi.
+- Ringkasan perubahan.
+- Feature ID atau Decision ID terkait.
+- Commit SHA atau tautan pull request.
+- Bagian yang membutuhkan evaluasi ChatGPT.
+- Pertanyaan yang membutuhkan keputusan Project Owner.
+
+Revisi dari ChatGPT diproses sesuai [`CHANGE_MANAGEMENT.md`](CHANGE_MANAGEMENT.md) bagian 6.
+
+## 9. Keamanan data
+
+Repository ini **publik**: siapa pun bisa membaca seluruh isi dan riwayat commit-nya. Sesuatu yang sudah ter-commit tetap ada di riwayat walaupun filenya dihapus kemudian.
+
+Dilarang di-commit:
+
+- API key, access token, password, dan kredensial apa pun, termasuk Roblox Open Cloud API key dan cookie akun.
+- Data pribadi: nama lengkap, email, nomor telepon, alamat, atau akun media sosial anggota tim. Dokumen menyebut peran, bukan identitas pribadi.
+- File konfigurasi rahasia (`.env`, file kredensial).
+- Tautan artifact pribadi atau dokumen yang hanya bisa dibuka pemiliknya.
+
+Kebutuhan rahasia nanti disimpan di GitHub Actions secrets atau konfigurasi lokal yang tidak di-commit. Bila rahasia terlanjur ter-commit, anggap sudah bocor: cabut dan ganti kredensialnya terlebih dulu, lalu bersihkan riwayat.
+
+## Changelog
+
+| Tanggal | Versi | Bagian | Perubahan | Alasan |
+|---|---|---|---|---|
+| 2026-12-10 | 0.2.0 | Bagian 6, Header wajib | Pengecualian README navigasi dari kewajiban header versi/status dan changelog, dengan syarat dan pencatatan lewat commit dan pull request | Review ChatGPT atas PR #1 |
+| 2026-12-10 | 0.1.0 | Seluruh dokumen | Dokumen dibuat | Instruksi Project Owner: GitHub sebagai pusat dokumentasi |
