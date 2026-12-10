@@ -32,15 +32,15 @@ OD-08,Open decision,"Ekonomi, kurva progresi, katalog monetisasi",03 §12 no. 8,
 OD-09,Open decision,"Workflow teknis: native Studio, Rojo + Git, atau hybrid",03 §12 no. 9,TERBUKA (rekomendasi di DOC-B v0.3)
 OD-10,Open decision,Pipeline animasi dan standar rig,03 §12 no. 10,TERBUKA (rekomendasi di DOC-B v0.3)
 ONB-Q5,Pertanyaan onboarding,"Apakah prototipe perlu multiplayer, atau cukup satu pemain per server?",reports/onboarding/ONBOARDING_REPORT.md §10 no. 5,Arah review 10 Des: satu pemain per server di Stage A; menunggu persetujuan OD-02
-ONB-Q6,Pertanyaan onboarding,"Apakah teks prototipe wajib dua bahasa, atau cukup kunci lokalisasi?",reports/onboarding/ONBOARDING_REPORT.md §10 no. 6,MENUNGGU PO
-ONB-Q7,Pertanyaan onboarding,Bagaimana siklus siang-malam dan skala waktu dalam game ditentukan?,reports/onboarding/ONBOARDING_REPORT.md §10 no. 7,MENUNGGU PO
-REG-Q1,Pertanyaan registry,Subspesies orangutan mana yang digambarkan?,Registry v0.2,MENUNGGU PO
-REG-Q2,Pertanyaan registry,Struktur dan ukuran kelompok bekantan untuk Stage A,Registry v0.2,MENUNGGU PO
-REG-Q3,Pertanyaan registry,Jumlah satwa maksimum di Stage A,Registry v0.2,MENUNGGU PO
-REG-Q4,Pertanyaan registry,Jumlah state perilaku minimum per spesies,Registry v0.2,MENUNGGU PO
-REG-Q5,Pertanyaan registry,Apakah identitas individu minimal (LIFE-002) masuk Stage A?,Registry v0.2,MENUNGGU PO
-REG-Q6,Pertanyaan registry,"Bentuk interaksi observasi (jurnal, foto, atau keduanya) dan apakah penemuan disimpan antarsesi",Registry v0.2,MENUNGGU PO
-REG-Q7,Pertanyaan registry,Experience dipublikasi atas nama akun pribadi atau grup (pemilik aset animasi),Registry v0.2,MENUNGGU PO; harus diputuskan sebelum produksi final animasi dan publikasi aset (DOC-B OD-10)
+ONB-Q6,Pertanyaan onboarding,"Apakah teks prototipe wajib dua bahasa, atau cukup kunci lokalisasi?",reports/onboarding/ONBOARDING_REPORT.md §10 no. 6,MENUNGGU CHATGPT (DR-011)
+ONB-Q7,Pertanyaan onboarding,Bagaimana siklus siang-malam dan skala waktu dalam game ditentukan?,reports/onboarding/ONBOARDING_REPORT.md §10 no. 7,MENUNGGU CHATGPT (DR-011)
+REG-Q1,Pertanyaan registry,Subspesies orangutan mana yang digambarkan?,Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q2,Pertanyaan registry,Struktur dan ukuran kelompok bekantan untuk Stage A,Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q3,Pertanyaan registry,Jumlah satwa maksimum di Stage A,Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q4,Pertanyaan registry,Jumlah state perilaku minimum per spesies,Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q5,Pertanyaan registry,Apakah identitas individu minimal (LIFE-002) masuk Stage A?,Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q6,Pertanyaan registry,"Bentuk interaksi observasi (jurnal, foto, atau keduanya) dan apakah penemuan disimpan antarsesi",Registry v0.2,MENUNGGU CHATGPT (DR-011)
+REG-Q7,Pertanyaan registry,Experience dipublikasi atas nama akun pribadi atau grup (pemilik aset animasi),Registry v0.2,"MENUNGGU PO (kepemilikan, dikecualikan dari DR-011); harus diputuskan sebelum produksi final animasi dan publikasi aset (DOC-B OD-10)"
 DISC-D1,Investigasi discovery,Organisasi proyek dan alur repo ke Studio,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Riset selesai; spike menunggu OD-09
 DISC-D2,Investigasi discovery,Model konfigurasi data spesies dan habitat,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Draf skema selesai
 DISC-D3,Investigasi discovery,Validator penempatan server-authoritative,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Alur dirancang; spike menunggu OD-06
@@ -49,8 +49,9 @@ DISC-D5,Investigasi discovery,"Navigasi darat, arboreal, tepi sungai",reports/di
 DISC-D6,Investigasi discovery,Persistensi,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Riset selesai; spike belum dijalankan
 DISC-D7,Investigasi discovery,Performa mobile,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Riset selesai; menunggu perangkat baseline
 DISC-D8,Investigasi discovery,Kano,reports/discovery/TECHNICAL_DISCOVERY_REPORT.md,Riset selesai; spike belum dijalankan
-DOC-B,Dokumen,Product Decision Pack (v0.3; di repo 0.3.1),docs/product-decisions/PRODUCT_DECISION_PACK.md,Menunggu final review
-DOC-C,Dokumen,Biological Research Report (v0.3; di repo 0.3.1),docs/research/BIOLOGICAL_RESEARCH_REPORT.md,Menunggu final review
-REG-Q8,Pertanyaan registry,"Model kawasan Stage A: satu kawasan dengan dua subzona (Forest Canopy Zone dan Riverbank Habitat Zone), atau dua zona terpisah yang mengubah 03 §10","Registry v0.3, tab Kawasan dan zona",MENUNGGU PO
-REG-Q9,Pertanyaan registry,Bila OD-05 memilih transfer: apakah alur penerimaan satwa menjadi fitur sendiri (usulan ID INTAKE-001) atau bagian dari HAB-003?,Registry v0.3; DOC-B OD-05,MENUNGGU PO
+DOC-B,Dokumen,Product Decision Pack (v0.3; di repo 0.3.2),docs/product-decisions/PRODUCT_DECISION_PACK.md,Menunggu final review
+DOC-C,Dokumen,Biological Research Report (v0.3; di repo 0.3.2),docs/research/BIOLOGICAL_RESEARCH_REPORT.md,Menunggu final review
+REG-Q8,Pertanyaan registry,"Model kawasan Stage A: satu kawasan dengan dua subzona (Forest Canopy Zone dan Riverbank Habitat Zone), atau dua zona terpisah yang mengubah 03 §10","Registry v0.3, tab Kawasan dan zona",MENUNGGU CHATGPT (DR-011)
+REG-Q9,Pertanyaan registry,Bila OD-05 memilih transfer: apakah alur penerimaan satwa menjadi fitur sendiri (usulan ID INTAKE-001) atau bagian dari HAB-003?,Registry v0.3; DOC-B OD-05,MENUNGGU CHATGPT (DR-011)
 00–05 §x,Singkatan path,Angka 00–05 merujuk ke file docs/project-bible/00_MASTER_PROJECT_VISION.md sampai docs/project-bible/05_FIRST_HANDOFF_TO_CLAUDE.md. README.md ada di root repo; Project Bible ada di docs/project-bible/.,"Struktur repo setelah Fase 1 (PR #2, merge 04f4289)",Berlaku
+DR-011,Decision log,"Mandat Product Director: ChatGPT memutuskan hal operasional, desain produk, dokumentasi, dan teknis; visi utama, biaya, kepemilikan, dan tindakan besar yang tidak bisa dipulihkan tetap di Project Owner",docs/project-bible/04_DECISION_LOG.md,APPROVED
