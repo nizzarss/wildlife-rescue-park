@@ -74,14 +74,15 @@ Catatan: "C (akses Studio)" berarti spike dan pembangunan butuh Roblox Studio ya
 | Dari → ke | Diusulkan oleh | Disetujui oleh | Bukti wajib |
 |---|---|---|---|
 | (baru) → PROPOSED | Siapa pun | Tidak perlu | Punya ID dan masuk registry atau dokumen |
-| PROPOSED → UNDER_REVIEW | Claude Assistant Manager | Tidak perlu | Tautan PR yang terbuka |
-| UNDER_REVIEW → APPROVED | Assistant Manager | **ChatGPT** (PO bila menyentuh bagian 2) | Persetujuan tercatat di PR; entri decision log bila keputusannya material |
+| PROPOSED → UNDER_REVIEW (dokumen dan PR saja) | Claude Assistant Manager | Tidak perlu | Tautan PR yang terbuka |
+| UNDER_REVIEW → APPROVED (dokumen) | Assistant Manager | **ChatGPT** (PO bila menyentuh bagian 2) | Persetujuan tercatat di PR; entri decision log bila keputusannya material |
+| PROPOSED → APPROVED (fitur) | Idea Manager atau ChatGPT | **ChatGPT** (PO bila menyentuh bagian 2) | Persetujuan tercatat di PR atau decision log |
 | APPROVED → SPECIFIED | ChatGPT (menulis spesifikasi) | **ChatGPT** | Dokumen spesifikasi dengan acceptance criteria yang dapat diuji |
 | SPECIFIED → IMPLEMENTED | Builder yang ditugaskan | Assistant Manager | Laporan implementasi format 02 §4 dan tautan PR |
 | IMPLEMENTED → VERIFIED | Assistant Manager | **ChatGPT** | Hasil uji di Roblox Studio untuk setiap acceptance criteria |
 | Status apa pun → DEPRECATED | Siapa pun | **ChatGPT** (PO bila menyentuh bagian 2) | Alasan dan entri decision log; catatan lama tetap disimpan |
 
-Status APPROVED dan VERIFIED tidak boleh diubah tanpa persetujuan dan bukti yang sesuai. VERIFIED tetap mensyaratkan uji di Roblox Studio, bukan hanya review dokumen. Status `UNDER_REVIEW` masih usulan; lihat [`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md) bagian 6.
+Status APPROVED dan VERIFIED tidak boleh diubah tanpa persetujuan dan bukti yang sesuai. VERIFIED tetap mensyaratkan uji di Roblox Studio, bukan hanya review dokumen. Status `UNDER_REVIEW` hanya untuk dokumen dan PR, bukan untuk fitur ([DR-012](project-bible/04_DECISION_LOG.md)).
 
 ## 5. Aturan batas peran
 
@@ -102,17 +103,17 @@ Status APPROVED dan VERIFIED tidak boleh diubah tanpa persetujuan dan bukti yang
 
 | Hal | Project Bible | Keadaan sekarang |
 |---|---|---|
-| Wewenang persetujuan | 01 §1 dan 02 §1–§2: PO menyetujui | DR-011: ChatGPT menyetujui, kecuali bagian 2. DR-011 berlaku bila ada konflik |
+| Wewenang persetujuan | 01 §1 dan 02 §1–§2 versi 1.0.0: PO menyetujui | Diselaraskan di 01 dan 02 versi 2.0.0: ChatGPT menyetujui sesuai DR-011, kecuali bagian 2 |
 | Peran ChatGPT | 02 §1: Product Design Partner | Product Director dengan mandat DR-011 |
 | Riset | 02 §1: Idea Analyst mengevaluasi proposal | ChatGPT untuk riset desain, Idea Analyst untuk riset verifikasi bersumber |
-| Status dokumen | 01 §2 tanpa UNDER_REVIEW | Usulan menambah UNDER_REVIEW; lihat `PROJECT_DOCUMENTATION_WORKFLOW.md` bagian 6 |
+| Status dokumen | 01 §2 versi 1.0.0 tanpa UNDER_REVIEW | 01 §2 versi 2.0.0 memuat UNDER_REVIEW khusus dokumen dan PR (DR-012) |
 
-Teks 01 §1 dan 02 §1–§2 belum diubah. Pembaruan teksnya bisa diputuskan ChatGPT di PR terpisah.
+Teks 01 §1, 01 §2, dan 02 §1–§2 sudah diselaraskan di versi 2.0.0. Peran ChatGPT di 02 §1 kini Product Director (DR-011).
 
 ## Changelog
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
-| 2026-12-10 | 0.2.0 | Bagian 1–7 | Mandat DR-011: persetujuan berpindah ke ChatGPT; bagian baru tentang hal yang tetap butuh PO; aturan konflik; laporan untuk ChatGPT dan PO | DR-011 |
+| 2026-12-10 | 0.2.0 | Bagian 1–7 | UNDER_REVIEW khusus dokumen dan PR (DR-012); tabel perbedaan dengan Project Bible diperbarui setelah 01 dan 02 versi 2.0.0. Mandat DR-011: persetujuan berpindah ke ChatGPT; bagian baru tentang hal yang tetap butuh PO; aturan konflik; laporan untuk ChatGPT dan PO | DR-011 |
 | 2026-12-10 | 0.1.1 | Header, bagian 1, 4, dan 6 | Editorial: tautan Project Bible diarahkan ke `docs/project-bible/` | Migrasi Fase 1 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Dokumen dibuat | Instruksi Project Owner: pembagian peran dan workflow GitHub |

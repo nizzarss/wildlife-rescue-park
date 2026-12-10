@@ -2,7 +2,7 @@
 
 Repository resmi dokumentasi dan pengembangan **Wildlife Rescue Park** (judul kerja), game simulasi suaka satwa di Roblox. Visi lengkapnya ada di [Project Bible 00](docs/project-bible/00_MASTER_PROJECT_VISION.md).
 
-> **Status repo:** dokumentasi sedang dipindahkan secara bertahap ke struktur baru. Project Bible kini berada di `docs/project-bible/`; folder lama `Wildlife_Rescue_Park_Project_Bible_v1.0/` hanya berisi [penunjuk lokasi](Wildlife_Rescue_Park_Project_Bible_v1.0/MOVED.md). Tidak ada file yang dihapus. Rencananya ada di [`docs/PROJECT_DOCUMENTATION_WORKFLOW.md`](docs/PROJECT_DOCUMENTATION_WORKFLOW.md), dan status migrasinya ada di [`reports/PROJECT_STATUS.md`](reports/PROJECT_STATUS.md).
+> **Status repo:** dokumentasi sedang dipindahkan secara bertahap ke struktur baru. Project Bible kini berada di `docs/project-bible/`; folder lama `Wildlife_Rescue_Park_Project_Bible_v1.0/` hanya berisi [indeks penunjuk](Wildlife_Rescue_Park_Project_Bible_v1.0/MOVED.md) dan file penunjuk per path lama. Tidak ada file yang dihapus. Rencananya ada di [`docs/PROJECT_DOCUMENTATION_WORKFLOW.md`](docs/PROJECT_DOCUMENTATION_WORKFLOW.md), dan status migrasinya ada di [`reports/PROJECT_STATUS.md`](reports/PROJECT_STATUS.md).
 
 ## Mulai dari sini
 
@@ -16,7 +16,7 @@ Repository resmi dokumentasi dan pengembangan **Wildlife Rescue Park** (judul ke
 | [02 AI Team Collaboration Protocol](docs/project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md) | Peran dan alur kerja tim AI |
 | [03 Initial Product Baseline](docs/project-bible/03_INITIAL_PRODUCT_BASELINE.md) | Arah yang disetujui, scope Stage A, open decision |
 | [04 Decision Log](docs/project-bible/04_DECISION_LOG.md) | Keputusan DR-001 sampai DR-010 |
-| [05 First Handoff to Claude](docs/project-bible/05_FIRST_HANDOFF_TO_CLAUDE.md) | Brief onboarding untuk tim Claude |
+| [05 First Handoff to Claude](docs/project-bible/05_FIRST_HANDOFF_TO_CLAUDE.md) | Arsip brief onboarding tim Claude (DEPRECATED, tidak dipakai untuk pekerjaan baru) |
 
 **Aturan kerja proyek — usulan, status PROPOSED**
 

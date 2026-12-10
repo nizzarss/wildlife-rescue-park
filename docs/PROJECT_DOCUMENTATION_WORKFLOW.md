@@ -115,7 +115,7 @@ Folder kosong tidak dibuat lebih dulu. Folder baru muncul saat file pertamanya m
    - `README.md` baris 39 menyarankan `/docs/project-bible/`; kalimat ini berubah dari saran menjadi keterangan lokasi.
    - `README.md` baris 15 dan `05_FIRST_HANDOFF_TO_CLAUDE.md` baris 3 menyebut "this folder"; perlu disesuaikan.
    - Nama file tanpa path di `01` baris 33, `04` baris 80, dan `05` baris 15–19 tetap benar karena semua file berada di folder yang sama.
-3. Menyelaraskan header versi dan status file Bible dengan kosakata di bagian 6, misalnya `APPROVED BASELINE` menjadi `APPROVED`, dan menambah header di `04` dan `05`.
+3. Menyelaraskan header versi dan status file Bible dengan kosakata di bagian 6, misalnya `APPROVED BASELINE` menjadi `APPROVED`, dan menambah header di `04` dan `05`. Keputusan pemetaannya dicatat sebagai DR-013 dan diterapkan di PR governance setelah Fase 1.
 4. Menaikkan versi Project Bible secara editorial (usulan 1.0.0 → 1.0.1) dan mencatatnya di changelog.
 5. Menambah file penunjuk di lokasi lama (`Wildlife_Rescue_Park_Project_Bible_v1.0/MOVED.md`) supaya tautan lama tetap mengarah ke lokasi baru.
 6. Memperbarui peta di `README.md` root.
@@ -163,6 +163,10 @@ Setiap dokumen ditutup dengan bagian **Changelog** (format di [`CHANGE_MANAGEMEN
 
 Pengecualian ini tidak berlaku untuk README Project Bible (`docs/project-bible/README.md`), karena file itu memuat versi, status, dan aturan status sendiri.
 
+### Pengecualian: file penunjuk lokasi lama
+
+File penunjuk (stub) di lokasi lama, yaitu `README.md` dan `docs/0x_….md` di dalam `Wildlife_Rescue_Park_Project_Bible_v1.0/`, juga tidak memakai header dan changelog. Isinya hanya tautan ke lokasi baru dan ke indeks `MOVED.md`, dan tidak boleh memuat aturan atau keputusan. `MOVED.md` sendiri tetap memakai header dan changelog karena berfungsi sebagai indeks utama.
+
 ### Versi
 
 `MAJOR.MINOR.PATCH`, mengikuti Project Bible (1.0.0):
@@ -178,7 +182,7 @@ Dokumen kerja yang belum disetujui memakai versi `0.x`.
 | Status | Arti | Siapa yang memasang |
 |---|---|---|
 | PROPOSED | Usulan; belum direview | Penulis dokumen |
-| UNDER_REVIEW | Sedang direview lewat pull request terbuka | Claude Assistant Manager saat PR dibuka |
+| UNDER_REVIEW | Sedang direview lewat pull request terbuka. Hanya untuk dokumen dan PR, tidak pernah untuk fitur (DR-012) | Claude Assistant Manager saat PR dibuka |
 | APPROVED | Disetujui | ChatGPT (DR-011); PO untuk hal yang dikecualikan |
 | SPECIFIED | Persyaratan dan acceptance criteria lengkap; boleh direncanakan untuk implementasi | ChatGPT |
 | IMPLEMENTED | Sudah dibuat; belum dianggap diterima | Builder, setelah review Assistant Manager |
@@ -187,7 +191,7 @@ Dokumen kerja yang belum disetujui memakai versi `0.x`.
 
 Status APPROVED dan VERIFIED tidak boleh diubah tanpa persetujuan dan bukti yang sesuai. Siapa yang menyetujui diatur di [`AGENT_RESPONSIBILITY_MATRIX.md`](AGENT_RESPONSIBILITY_MATRIX.md) bagian 4.
 
-**Perlu keputusan ChatGPT (DR-011):** `UNDER_REVIEW` belum ada di definisi status [01 §2](project-bible/01_PROJECT_BIBLE_AND_RULES.md). Usulan: `UNDER_REVIEW` dipakai untuk dokumen dan perubahan yang sedang ada di pull request, sementara status fitur tetap mengikuti 01 §2. Penambahan ini sebaiknya dicatat sebagai entri baru di decision log sebelum dipakai resmi.
+`UNDER_REVIEW` ditetapkan lewat [DR-012](project-bible/04_DECISION_LOG.md) dan tercantum di [01 §2](project-bible/01_PROJECT_BIBLE_AND_RULES.md). Status ini hanya untuk dokumen dan pull request yang sedang direview; status fitur tetap mengikuti tabel 01 §2.
 
 ### ID
 
@@ -250,7 +254,7 @@ Kebutuhan rahasia nanti disimpan di GitHub Actions secrets atau konfigurasi loka
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
-| 2026-12-10 | 0.3.0 | Header, bagian 1, 5, 6, 7, 8 | Mandat DR-011: persetujuan status dan merge oleh ChatGPT, kecuali hal yang dikecualikan; keputusan terbuka di dokumen ini dialihkan ke ChatGPT | DR-011 |
+| 2026-12-10 | 0.3.0 | Header, bagian 1, 5, 6, 7, 8 | UNDER_REVIEW ditetapkan (DR-012); pemetaan status Bible dicatat (DR-013); pengecualian header untuk file penunjuk lokasi lama. Mandat DR-011: persetujuan status dan merge oleh ChatGPT, kecuali hal yang dikecualikan; keputusan terbuka di dokumen ini dialihkan ke ChatGPT | DR-011 |
 | 2026-12-10 | 0.2.1 | Header, bagian 2, 4, dan 6 | Editorial: tautan Project Bible diarahkan ke `docs/project-bible/`; bagian 2 diberi keterangan sebagai kondisi sebelum migrasi; kolom "Lokasi sekarang" di bagian 4 menjadi "Lokasi awal" | Migrasi Fase 1 |
 | 2026-12-10 | 0.2.0 | Bagian 6, Header wajib | Pengecualian README navigasi dari kewajiban header versi/status dan changelog, dengan syarat dan pencatatan lewat commit dan pull request | Review ChatGPT atas PR #1 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Dokumen dibuat | Instruksi Project Owner: GitHub sebagai pusat dokumentasi |
