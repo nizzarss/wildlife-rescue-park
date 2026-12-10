@@ -8,7 +8,7 @@
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
 | Persetujuan | Belum ada. Evaluasi Checkpoint 1 oleh ChatGPT sebagai Product Director (DR-011) |
-| Terkait | Build Directive Prototype Build 0.1 (Product Director, 2026-12-10); [Project Status](../PROJECT_STATUS.md); [Technical Discovery Report](../discovery/TECHNICAL_DISCOVERY_REPORT.md) (PR #5) |
+| Terkait | Build Directive Prototype Build 0.1 (Product Director, 2026-12-10); [Project Status](../PROJECT_STATUS.md); Technical Discovery Report (masih di [PR #5](https://github.com/nizzarss/wildlife-rescue-park/pull/5)) |
 
 ## 1. Ringkasan
 
