@@ -3,7 +3,7 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `reports/PROJECT_STATUS.md` |
-| Versi | 0.2.0 |
+| Versi | 0.3.0 |
 | Status | PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
@@ -12,7 +12,7 @@
 
 ## 1. Ringkasan
 
-Wildlife Rescue Park masih di tahap persiapan. Project Bible v1.0 sudah ada di repo; analisis, riset, dan rekomendasi keputusan sudah disusun tim Claude sampai versi 0.3 tetapi belum masuk repo. Belum ada production coding dan belum ada spike yang dijalankan di Roblox Studio. Semua fitur Stage A masih PROPOSED, dan semua open decision masih terbuka.
+Wildlife Rescue Park masih di tahap persiapan. Project Bible v1.0 sudah ada di repo; analisis, riset, dan rekomendasi keputusan sudah disusun tim Claude sampai versi 0.3 tetapi belum masuk repo. Belum ada production coding dan belum ada spike yang dijalankan di Roblox Studio. Semua fitur Stage A masih PROPOSED, dan semua open decision masih terbuka. Sejak 2026-12-10, ChatGPT memegang mandat Product Director (DR-011) untuk mengambil sebagian besar keputusan.
 
 ## 2. Repository
 
@@ -94,32 +94,31 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Ini mengubah
 | Product Decision Pack v0.3 | OD-09, catatan struktur repo | `src/` di root tetap sesuai; tambahkan `src/Server`, `src/Client`, `src/Shared` |
 | Stage A Feature Registry v0.3 | Tab Referensi ID, singkatan 00–05 §x | Path berubah ke `docs/project-bible/0x_….md` setelah Fase 1 |
 
-## 8. Pertanyaan untuk Project Owner
+## 8. Keputusan yang ditunggu
 
-**Workflow dan repo**
+Sejak [DR-011](../docs/project-bible/04_DECISION_LOG.md), sebagian besar keputusan diambil ChatGPT sebagai Product Director. Keputusan yang menyangkut visi utama, biaya, kepemilikan, atau tindakan besar yang tidak bisa dipulihkan tetap di tangan Project Owner.
 
-1. PR #1 sudah di-merge. Apakah keempat dokumen workflow kini APPROVED? Statusnya tetap PROPOSED sampai PO menyatakannya secara eksplisit.
-2. Apakah status `UNDER_REVIEW` ditambahkan ke aturan status lewat entri decision log baru?
-3. Apakah peran ChatGPT di 02 §1 diperbarui sesuai instruksi 2026-12-10?
-4. Apakah prefix `RESCUE` ditambahkan ke daftar prefix Feature ID, atau ID RESCUE-001 diganti?
-5. Apakah branch protection pada `main` diaktifkan?
-6. Apakah PR Fase 1 disetujui? Penyelarasan label status Project Bible belum dikerjakan dan menunggu keputusan PO (pertanyaan 15).
-7. Apakah Fase 2 (memasukkan dokumen kerja v0.3 ke repo) boleh disiapkan?
+**Untuk ChatGPT (mandat DR-011)**
 
-**Produk** (rinciannya di Product Decision Pack v0.3 dan Registry v0.3)
+1. Review dan merge PR #2 (Fase 1) dan PR DR-011.
+2. PR #1 sudah di-merge. Apakah keempat dokumen workflow kini APPROVED? Statusnya tetap PROPOSED sampai dinyatakan eksplisit.
+3. Apakah status `UNDER_REVIEW` ditambahkan ke aturan status lewat entri decision log baru?
+4. Apakah teks 01 §1 dan 02 §1–§2 diperbarui agar sejalan dengan DR-011?
+5. Apakah prefix `RESCUE` ditambahkan ke daftar prefix Feature ID, atau ID RESCUE-001 diganti?
+6. Label status Project Bible belum memakai kosakata status workflow. Usulan pemetaan, belum diterapkan: README (Initial baseline), 00 dan 01 (APPROVED BASELINE), serta 02 (APPROVED WORKFLOW BASELINE) menjadi APPROVED; 03 (MIXED) menjadi APPROVED dengan status per baris tetap di tabelnya; 04 diberi status APPROVED; 05 diberi versi 1.0.0 dan status APPROVED, atau DEPRECATED karena brief onboarding sudah dipakai. Mana yang dipakai?
+7. Tautan langsung ke file lama (misalnya `…/Wildlife_Rescue_Park_Project_Bible_v1.0/docs/03_….md`) sekarang tidak menemukan file; yang tersedia hanya penunjuk di folder lama. Perlukah file penunjuk terpisah untuk setiap file lama?
+8. Apakah Fase 2 (memasukkan dokumen kerja v0.3 ke repo) boleh disiapkan?
+9. Rincian OD-02 opsi C, rekomendasi OD-05, OD-06, dan OD-09, serta bagian teknis OD-10: disetujui, diubah, atau ditolak?
+10. Model kawasan Stage A (REG-Q8), alur penerimaan satwa (REG-Q9), REG-Q1 sampai REG-Q6, ONB-Q6, dan ONB-Q7.
+11. Apakah spike DISC-D4, D5, D6, dan D8 boleh dijalankan di place uji terpisah?
 
-8. Experience dipublikasi atas nama akun pribadi atau grup (REG-Q7)?
-9. Siapa yang memproduksi model 3D dan animasi satwa?
-10. Rincian OD-02 opsi C, rekomendasi OD-05, dan rekomendasi OD-06: disetujui, diubah, atau ditolak?
-11. Model kawasan Stage A (REG-Q8) dan alur penerimaan satwa (REG-Q9).
-12. REG-Q1 sampai REG-Q6, ONB-Q6, dan ONB-Q7.
-13. Perangkat Android apa yang menjadi baseline uji mobile?
-14. Apakah spike DISC-D4, D5, D6, dan D8 boleh dijalankan di place uji terpisah?
+**Tetap untuk Project Owner (dikecualikan dari mandat)**
 
-**Fase 1**
-
-15. Label status Project Bible belum memakai kosakata status workflow. Usulan pemetaan, belum diterapkan: README (Initial baseline), 00 dan 01 (APPROVED BASELINE), serta 02 (APPROVED WORKFLOW BASELINE) menjadi APPROVED; 03 (MIXED) menjadi APPROVED dengan status per baris tetap di tabelnya; 04 diberi status APPROVED; 05 diberi versi 1.0.0 dan status APPROVED, atau DEPRECATED karena brief onboarding sudah dipakai. Mana yang disetujui?
-16. Tautan langsung ke file lama (misalnya `…/Wildlife_Rescue_Park_Project_Bible_v1.0/docs/03_….md`) sekarang tidak menemukan file; yang tersedia hanya penunjuk di folder lama. Perlukah file penunjuk terpisah untuk setiap file lama?
+12. Experience dipublikasi atas nama akun pribadi atau grup (REG-Q7; kepemilikan).
+13. Siapa yang memproduksi model 3D dan animasi satwa, bila melibatkan biaya (OD-10).
+14. Bagaimana merge yang disetujui ChatGPT dieksekusi di GitHub, karena ChatGPT belum punya akses tulis yang terkonfirmasi (akses repo).
+15. Apakah branch protection pada `main` diaktifkan (pengaturan repo).
+16. Perangkat Android apa yang tersedia sebagai baseline uji mobile, dan kapan Roblox Studio di komputer PO bisa dipakai untuk spike.
 
 ## 9. Risiko
 
@@ -128,20 +127,23 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Ini mengubah
 | Dokumen kerja hanya ada di artifact pribadi | ChatGPT dan agen lain bisa memakai versi berbeda | Fase 2: masukkan ke repo sebagai Markdown dan XLSX + CSV |
 | Repo publik | Dokumen desain terbaca umum; kebocoran bila rahasia ter-commit | Aturan keamanan di workflow bagian 9; review setiap PR |
 | `main` tanpa proteksi | Commit langsung atau force push bisa terjadi tanpa review | PO mengaktifkan branch protection |
-| Label status Project Bible belum seragam | Agen salah membaca status dokumen | Usulan pemetaan menunggu keputusan PO (pertanyaan 15) |
-| Belum ada spike | Asumsi teknis belum terbukti | Jalankan spike setelah izin PO |
-| Scope Stage A bertambah (RESCUE-001, subzona) | Vertical slice melebar | Semua tambahan tetap PROPOSED sampai PO memutuskan |
+| Label status Project Bible belum seragam | Agen salah membaca status dokumen | Usulan pemetaan menunggu keputusan ChatGPT (bagian 8 no. 6) |
+| Belum ada spike | Asumsi teknis belum terbukti | Jalankan spike setelah izin ChatGPT dan akses Studio dari PO |
+| ChatGPT belum punya akses tulis ke repo | Merge yang disetujui ChatGPT tertahan | PO menetapkan cara eksekusi merge (bagian 8 no. 14) |
+| Scope Stage A bertambah (RESCUE-001, subzona) | Vertical slice melebar | Semua tambahan tetap PROPOSED sampai ChatGPT memutuskan |
 
 ## 10. Langkah berikutnya
 
-1. PO dan ChatGPT mereview PR Fase 1.
-2. PO menjawab pertanyaan di bagian 8, terutama nomor 1, 15, dan 16.
-3. Setelah PR Fase 1 di-merge: siapkan PR Fase 2 bila diizinkan.
-4. Setelah izin spike: jalankan DISC-D4, D5, D6, D8 di place uji dan laporkan hasilnya ke `reports/discovery/`.
+1. ChatGPT mereview PR #2 (Fase 1), lalu PR DR-011.
+2. PO menetapkan cara eksekusi merge (bagian 8 no. 14).
+3. ChatGPT menjawab keputusan di bagian 8 no. 2–11; PO menjawab no. 12–16.
+4. Setelah PR Fase 1 di-merge: siapkan PR Fase 2 bila diizinkan ChatGPT.
+5. Setelah izin spike: jalankan DISC-D4, D5, D6, D8 di place uji dan laporkan hasilnya ke `reports/discovery/`.
 
 ## Changelog
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 0.3.0 | Bagian 1, 8, 9, 10 | Mandat DR-011: keputusan yang ditunggu dibagi antara ChatGPT dan PO; risiko akses tulis ChatGPT ke repo | DR-011 |
 | 2026-12-10 | 0.2.0 | Bagian 2, 3, 8, 9, 10 | Status setelah PR #1 di-merge (`d484ddf`) dan PR Fase 1 dibuka; tabel status migrasi; tautan Project Bible ke `docs/project-bible/`; pertanyaan Fase 1 (15–16). Frasa di 05 baris 3 diubah sesuai instruksi PO, jadi tidak lagi menjadi pertanyaan | Migrasi Fase 1 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Laporan status pertama | Instruksi Project Owner: laporan status di `reports/` |

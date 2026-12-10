@@ -3,12 +3,12 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/CHANGE_MANAGEMENT.md` |
-| Versi | 0.1.2 |
+| Versi | 0.2.0 |
 | Status | PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
-| Persetujuan | Belum ada. Menunggu Project Owner, setelah evaluasi ChatGPT |
-| Terkait | [01 §3 dan §11](project-bible/01_PROJECT_BIBLE_AND_RULES.md), [02 §5](project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md), [04 Decision Log](project-bible/04_DECISION_LOG.md), [`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md) |
+| Persetujuan | Belum ada. Direview ChatGPT sesuai mandat DR-011 |
+| Terkait | [04 DR-011](project-bible/04_DECISION_LOG.md), [01 §3 dan §11](project-bible/01_PROJECT_BIBLE_AND_RULES.md), [02 §5](project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md), [04 Decision Log](project-bible/04_DECISION_LOG.md), [`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md) |
 
 Dokumen ini mengatur bagaimana perubahan pada dokumen, keputusan, dan status dicatat dan disetujui, supaya tidak ada perubahan arah yang terjadi diam-diam. Dokumen ini melengkapi aturan yang sudah ada di 01 §3, 01 §11, dan 02 §5, bukan menggantikannya.
 
@@ -16,25 +16,25 @@ Dokumen ini mengatur bagaimana perubahan pada dokumen, keputusan, dan status dic
 
 | Jenis | Contoh | Persetujuan | Versi | Entri decision log |
 |---|---|---|---|---|
-| Editorial | Salah ketik, path, format, tautan rusak | Review Assistant Manager; PO saat merge | PATCH | Tidak |
-| Substantif | Menambah riset, memperjelas rekomendasi, menambah acceptance criteria pada fitur PROPOSED | Review ChatGPT; PO saat merge | MINOR | Tidak, kecuali mengubah keputusan |
-| Keputusan | Menutup open decision, mengubah aturan atau fitur APPROVED, mengubah scope Stage A | **Project Owner** secara eksplisit | MAJOR untuk dokumen yang aturannya berubah | **Ya** |
-| Status | Menaikkan atau menurunkan status fitur atau dokumen | Sesuai tabel di [`AGENT_RESPONSIBILITY_MATRIX.md`](AGENT_RESPONSIBILITY_MATRIX.md) bagian 3 | Mengikuti perubahan isinya | Ya, untuk APPROVED, VERIFIED, dan DEPRECATED yang material |
+| Editorial | Salah ketik, path, format, tautan rusak | Review Assistant Manager; ChatGPT saat merge | PATCH | Tidak |
+| Substantif | Menambah riset, memperjelas rekomendasi, menambah acceptance criteria pada fitur PROPOSED | Review dan merge oleh ChatGPT | MINOR | Tidak, kecuali mengubah keputusan |
+| Keputusan | Menutup open decision, mengubah aturan atau fitur APPROVED, mengubah scope Stage A | **ChatGPT** secara eksplisit (DR-011); **Project Owner** untuk hal di [matriks bagian 2](AGENT_RESPONSIBILITY_MATRIX.md) | MAJOR untuk dokumen yang aturannya berubah | **Ya** |
+| Status | Menaikkan atau menurunkan status fitur atau dokumen | Sesuai tabel di [`AGENT_RESPONSIBILITY_MATRIX.md`](AGENT_RESPONSIBILITY_MATRIX.md) bagian 4 | Mengikuti perubahan isinya | Ya, untuk APPROVED, VERIFIED, dan DEPRECATED yang material |
 
 Bila ragu antara dua jenis, pakai jenis yang lebih ketat.
 
 ## 2. Alur perubahan
 
-1. **Catat permintaan.** Sumber permintaan (PO, review ChatGPT, temuan agen) ditulis di deskripsi PR.
+1. **Catat permintaan.** Sumber permintaan (PO, keputusan atau review ChatGPT, temuan agen) ditulis di deskripsi PR.
 2. **Analisis dampak.** Assistant Manager mendaftar file, Feature ID, Decision ID, dan dependensi yang terdampak.
 3. **Kerjakan di branch.** Satu PR untuk satu tujuan. Perubahan yang tidak berkaitan dipisah.
 4. **Perbarui changelog** di setiap file yang berubah.
 5. **Buka PR** dengan template di bagian 9.
 6. **Review** oleh ChatGPT dan Assistant Manager sesuai jenis perubahan.
-7. **Persetujuan dan merge** oleh Project Owner.
+7. **Persetujuan dan merge** oleh ChatGPT sesuai DR-011, atau oleh Project Owner untuk hal yang dikecualikan di matriks bagian 2. Persetujuan ditulis di PR sebelum merge.
 8. **Catat keputusan** di decision log bila jenisnya Keputusan, lewat PR yang sama atau PR lanjutan yang dirujuk.
 
-Bila agen menemukan pendekatan teknis yang mengubah perilaku pemain atau asumsi desain, agen berhenti dan mengikuti 02 §5: jelaskan konfliknya, beri alternatif, sebut biaya dan akibatnya, lalu tunggu persetujuan PO.
+Bila agen menemukan pendekatan teknis yang mengubah perilaku pemain atau asumsi desain, agen berhenti dan mengikuti 02 §5: jelaskan konfliknya, beri alternatif, sebut biaya dan akibatnya, lalu tunggu keputusan ChatGPT, atau PO bila hal itu dikecualikan dari mandat DR-011.
 
 ## 3. Format changelog
 
@@ -55,7 +55,7 @@ Deskripsi PR untuk perubahan material juga memuat semua isi wajib 01 §11: judul
 - Decision log di [04](project-bible/04_DECISION_LOG.md) bersifat **tambah saja**. Entri lama tidak dihapus dan tidak ditulis ulang.
 - Keputusan yang diganti tetap tercatat. Entri baru menyebut `Menggantikan: DR-xxx`, dan entri lama diberi catatan `Digantikan oleh: DR-yyy` tanpa mengubah isinya.
 - Nomor DR berlanjut dari entri terakhir (saat ini DR-010).
-- Open decision (OD-xx di 03 §12) menjadi DR hanya setelah Project Owner memutuskan. Rekomendasi tim tidak pernah ditulis sebagai DR.
+- Open decision (OD-xx di 03 §12) menjadi DR hanya setelah ChatGPT memutuskannya sesuai DR-011, atau PO untuk hal yang dikecualikan. Setiap DR memuat alasan, dampak, dan status. Rekomendasi tim tidak pernah ditulis sebagai DR.
 - Format entri memakai template yang sudah ada di 04:
 
 ```text
@@ -70,12 +70,12 @@ Deskripsi PR untuk perubahan material juga memuat semua isi wajib 01 §11: judul
 - Approved by:
 ```
 
-Bila dua dokumen bertentangan, entri decision log terbaru yang sudah disetujui yang berlaku. Bila tetap tidak jelas, tanyakan ke PO dan jangan memilih sendiri (README Project Bible).
+Bila dua dokumen bertentangan, entri decision log terbaru yang sudah disetujui yang berlaku. Bila tetap tidak jelas, tanyakan ke ChatGPT (atau PO untuk hal yang dikecualikan) dan jangan memilih sendiri (README Project Bible).
 
 ## 5. Perubahan status
 
-- Setiap perubahan status mengikuti tabel hak di [`AGENT_RESPONSIBILITY_MATRIX.md`](AGENT_RESPONSIBILITY_MATRIX.md) bagian 3.
-- APPROVED dan VERIFIED tidak boleh diturunkan, dinaikkan, atau diubah isinya tanpa persetujuan PO dan bukti.
+- Setiap perubahan status mengikuti tabel hak di [`AGENT_RESPONSIBILITY_MATRIX.md`](AGENT_RESPONSIBILITY_MATRIX.md) bagian 4.
+- APPROVED dan VERIFIED tidak boleh diturunkan, dinaikkan, atau diubah isinya tanpa persetujuan ChatGPT (atau PO untuk hal yang dikecualikan) dan bukti.
 - VERIFIED hanya diberikan setelah uji di Roblox Studio terhadap setiap acceptance criteria. Kode yang sudah dibuat belum berarti selesai (02 §8).
 - Hasil spike eksperimen selalu diberi label "EKSPERIMEN: bukan fitur, tidak VERIFIED".
 
@@ -85,11 +85,11 @@ Setiap kali ChatGPT memberi revisi, Assistant Manager:
 
 1. Mengevaluasi revisi itu terhadap Project Bible dan decision log yang berlaku.
 2. Mendaftar file yang terdampak, beserta Feature ID dan Decision ID-nya.
-3. Menandai bagian revisi yang mengubah keputusan APPROVED. Bagian itu butuh persetujuan PO secara eksplisit.
+3. Menandai bagian revisi yang mengubah keputusan APPROVED atau menyentuh hal yang dikecualikan di matriks bagian 2. Bagian yang menyentuh hal yang dikecualikan butuh persetujuan PO secara eksplisit.
 4. Mengusulkan pembaruan di branch baru. Keputusan lama yang masih berlaku tidak dihapus; yang diganti ditandai sebagai digantikan.
-5. Melaporkan kepada PO: apa yang diterapkan, apa yang ditunda, dan apa yang perlu diputuskan.
+5. Melaporkan kepada ChatGPT apa yang diterapkan, apa yang ditunda, dan apa yang perlu diputuskan, dan memasukkan ringkasannya ke laporan berkala untuk PO.
 
-Revisi ChatGPT yang bertentangan dengan keputusan APPROVED tidak diterapkan diam-diam, walaupun kelihatannya lebih baik.
+Revisi ChatGPT yang bertentangan dengan keputusan APPROVED tidak diterapkan diam-diam; perubahan itu dicatat sebagai DR baru. Bila instruksi agen bertentangan dengan keputusan ChatGPT, perubahan yang berkonflik dihentikan dan dilaporkan untuk diselesaikan (DR-011).
 
 ## 7. Memindahkan dan mengganti nama file
 
@@ -102,7 +102,7 @@ Revisi ChatGPT yang bertentangan dengan keputusan APPROVED tidak diterapkan diam
 
 - Perubahan yang sudah di-merge dibatalkan dengan `git revert` lewat PR baru, bukan dengan menulis ulang riwayat.
 - Dilarang force push, menghapus `main`, atau menghapus branch orang lain.
-- Data rahasia yang terlanjur ter-commit dianggap bocor: cabut dan ganti kredensialnya dulu, lalu bersihkan riwayat dengan persetujuan PO.
+- Data rahasia yang terlanjur ter-commit dianggap bocor: cabut dan ganti kredensialnya dulu, lalu bersihkan riwayat dengan persetujuan PO (menulis ulang riwayat adalah tindakan yang tidak bisa dipulihkan).
 
 ## 9. Template deskripsi pull request
 
@@ -126,8 +126,8 @@ Feature ID: ...  Decision ID: ...
 ## Perlu evaluasi ChatGPT
 <Bagian spesifik>
 
-## Perlu keputusan Project Owner
-<Pertanyaan bernomor>
+## Perlu keputusan
+<Pertanyaan bernomor untuk ChatGPT; tandai yang butuh Project Owner sesuai matriks bagian 2>
 
 ## Pemeriksaan
 - [ ] Tautan relatif sudah dicek
@@ -141,6 +141,7 @@ Feature ID: ...  Decision ID: ...
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 0.2.0 | Bagian 1, 2, 4, 5, 6, 8, 9 | Mandat DR-011: persetujuan dan merge oleh ChatGPT kecuali hal yang dikecualikan; aturan konflik; rujukan matriks bagian 4 | DR-011 |
 | 2026-12-10 | 0.1.2 | Header dan bagian 4 | Editorial: tautan Project Bible diarahkan ke `docs/project-bible/` | Migrasi Fase 1 |
 | 2026-12-10 | 0.1.1 | Bagian 3 | Rujukan ke pengecualian README navigasi | Konsistensi dengan PROJECT_DOCUMENTATION_WORKFLOW.md 0.2.0 (review ChatGPT atas PR #1) |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Dokumen dibuat | Instruksi Project Owner: changelog dan kontrol perubahan untuk semua dokumen |
