@@ -2,7 +2,7 @@
 
 Repository resmi dokumentasi dan pengembangan **Wildlife Rescue Park** (judul kerja), game simulasi suaka satwa di Roblox. Visi lengkapnya ada di [Project Bible 00](docs/project-bible/00_MASTER_PROJECT_VISION.md).
 
-> **Status repo:** dokumentasi sedang dipindahkan secara bertahap ke struktur baru. Project Bible kini berada di `docs/project-bible/`; folder lama `Wildlife_Rescue_Park_Project_Bible_v1.0/` hanya berisi [penunjuk lokasi](Wildlife_Rescue_Park_Project_Bible_v1.0/MOVED.md). Tidak ada file yang dihapus. Rencananya ada di [`docs/PROJECT_DOCUMENTATION_WORKFLOW.md`](docs/PROJECT_DOCUMENTATION_WORKFLOW.md), dan status migrasinya ada di [`reports/PROJECT_STATUS.md`](reports/PROJECT_STATUS.md).
+> **Status repo:** dokumentasi sedang dipindahkan secara bertahap ke struktur baru. Project Bible kini berada di `docs/project-bible/`; folder lama `Wildlife_Rescue_Park_Project_Bible_v1.0/` hanya berisi [indeks penunjuk](Wildlife_Rescue_Park_Project_Bible_v1.0/MOVED.md) dan file penunjuk per path lama. Tidak ada file yang dihapus. Rencananya ada di [`docs/PROJECT_DOCUMENTATION_WORKFLOW.md`](docs/PROJECT_DOCUMENTATION_WORKFLOW.md), dan status migrasinya ada di [`reports/PROJECT_STATUS.md`](reports/PROJECT_STATUS.md).
 
 ## Mulai dari sini
 
@@ -16,7 +16,7 @@ Repository resmi dokumentasi dan pengembangan **Wildlife Rescue Park** (judul ke
 | [02 AI Team Collaboration Protocol](docs/project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md) | Peran dan alur kerja tim AI |
 | [03 Initial Product Baseline](docs/project-bible/03_INITIAL_PRODUCT_BASELINE.md) | Arah yang disetujui, scope Stage A, open decision |
 | [04 Decision Log](docs/project-bible/04_DECISION_LOG.md) | Keputusan DR-001 sampai DR-010 |
-| [05 First Handoff to Claude](docs/project-bible/05_FIRST_HANDOFF_TO_CLAUDE.md) | Brief onboarding untuk tim Claude |
+| [05 First Handoff to Claude](docs/project-bible/05_FIRST_HANDOFF_TO_CLAUDE.md) | Arsip brief onboarding tim Claude (DEPRECATED, tidak dipakai untuk pekerjaan baru) |
 
 **Aturan kerja proyek — usulan, status PROPOSED**
 
@@ -40,14 +40,15 @@ Repository resmi dokumentasi dan pengembangan **Wildlife Rescue Park** (judul ke
 
 | File | Isi |
 |---|---|
-| [Project Status](reports/PROJECT_STATUS.md) | Status proyek, open decision, pertanyaan untuk Project Owner |
+| [Project Status](reports/PROJECT_STATUS.md) | Status proyek, open decision, pertanyaan untuk ChatGPT dan Project Owner |
 
 ## Aturan singkat
 
 Ringkasan ini tidak menambah aturan baru; sumber tiap aturan ada di tautannya.
 
-- Project Owner memegang keputusan akhir. Project Bible v1.0 tetap berlaku sampai diganti lewat decision log ([01 §1](docs/project-bible/01_PROJECT_BIBLE_AND_RULES.md)).
-- Semua perubahan lewat branch dan pull request ke `main`; merge hanya oleh Project Owner ([workflow bagian 7](docs/PROJECT_DOCUMENTATION_WORKFLOW.md), usulan).
+- Project Owner memegang keputusan tertinggi. ChatGPT memegang mandat Product Director untuk keputusan operasional, desain produk, dokumentasi, dan teknis; visi utama, biaya, kepemilikan, dan tindakan besar yang tidak bisa dipulihkan tetap butuh persetujuan Project Owner ([DR-011](docs/project-bible/04_DECISION_LOG.md)).
+- Project Bible v1.0 tetap berlaku sampai diganti lewat decision log ([01 §1](docs/project-bible/01_PROJECT_BIBLE_AND_RULES.md)).
+- Semua perubahan lewat branch dan pull request ke `main`; merge setelah PR lolos review dan disetujui ChatGPT ([DR-011](docs/project-bible/04_DECISION_LOG.md), [workflow bagian 7](docs/PROJECT_DOCUMENTATION_WORKFLOW.md)).
 - Setiap fitur punya Feature ID dan status. Fitur PROPOSED tidak dibangun ([01 §2](docs/project-bible/01_PROJECT_BIBLE_AND_RULES.md)).
 - Repo ini **publik**. Jangan commit API key, token, password, kredensial, atau data pribadi ([workflow bagian 9](docs/PROJECT_DOCUMENTATION_WORKFLOW.md)).
 

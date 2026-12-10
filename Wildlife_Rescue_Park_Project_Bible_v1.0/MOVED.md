@@ -3,7 +3,7 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `Wildlife_Rescue_Park_Project_Bible_v1.0/MOVED.md` |
-| Versi | 0.1.0 |
+| Versi | 0.2.0 |
 | Status | PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
@@ -12,7 +12,7 @@
 
 > The Project Bible has moved to [`docs/project-bible/`](../docs/project-bible/README.md). This file is only a pointer and is not a source of truth.
 
-Folder ini adalah lokasi awal Project Bible v1.0. Semua isinya sudah dipindahkan dengan `git mv`, sehingga riwayat setiap file tetap tersambung (`git log --follow`). File ini hanya penunjuk dan bukan sumber kebenaran.
+Folder ini adalah lokasi awal Project Bible v1.0. Semua isinya sudah dipindahkan dengan `git mv`, sehingga riwayat setiap file tetap tersambung (`git log --follow`). File ini adalah indeks utama penunjuk dan bukan sumber kebenaran. Setiap path lama juga berisi file penunjuk kecil yang mengarah ke file barunya, supaya tautan lama tetap menemukan sesuatu.
 
 | Lokasi lama | Lokasi baru |
 |---|---|
@@ -30,4 +30,5 @@ Versi sebelum pemindahan tetap bisa dibuka lewat commit `a40c0bb`, misalnya `htt
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 0.2.0 | Pembuka | Menyebut file penunjuk per path lama; file ini tetap indeks utama | Keputusan ChatGPT (DR-011): penunjuk per file |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Penunjuk dibuat | Migrasi Fase 1: penunjuk di lokasi lama |

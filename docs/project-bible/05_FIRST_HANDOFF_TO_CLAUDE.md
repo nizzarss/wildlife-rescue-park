@@ -1,5 +1,8 @@
 # 05 — FIRST HANDOFF TO CLAUDE ASSISTANT MANAGER
 
+**Version:** 1.0.0  
+**Status:** DEPRECATED — archived one-time onboarding brief, kept for history (DR-013). Do not use it as an instruction for new work.  
+
 Copy this message to the Claude Assistant Manager after adding this Project Bible directory ("docs/project-bible/") to the project repository.
 
 ---
@@ -93,4 +96,5 @@ Return the onboarding report to the Project Owner for review before implementati
 
 | Date | Version | Section | Change | Reason |
 |---|---|---|---|---|
+| 2026-12-10 | 1.0.0 | Header | Version 1.0.0 and status DEPRECATED assigned; file kept as an archive. | DR-013 |
 | 2026-12-10 | Not yet assigned (this file has no version header; pending Project Owner decision) | Introduction, line 3 | Editorial only: "this Project Bible folder" changed to "this Project Bible directory ("docs/project-bible/")". No instruction or decision changed. | Documentation migration Phase 1, requested by the Project Owner |
