@@ -133,6 +133,6 @@ For each material update, include:
 
 | Date | Version | Section | Change | Reason |
 |---|---|---|---|---|
-| 2026-12-10 | 2.1.0 | §3 | Rule 2 sends design trade-offs to ChatGPT as Product Director, and to the Project Owner only for matters reserved in DR-011. Completes the DR-011 alignment that 2.0.0 missed in §3; no other rule changed. | DR-011; Product Director review of PR #4 |
+| 2026-12-10 | 2.1.0 | §3 | Rule 2 sends design trade-offs to ChatGPT as Product Director, and to the Project Owner only for matters reserved in DR-011. Completes the DR-011 alignment that 2.0.0 missed in §3; no other rule changed. | DR-011; Product Director review comment on PR #4 |
 | 2026-12-10 | 2.0.0 | Header; §1; §2 | Status label set to APPROVED. §1 states the Product Director mandate and its limits. §2 adds `UNDER_REVIEW` as a review status for documents and pull requests only. | DR-011, DR-012, DR-013 |
 | 2026-12-10 | 1.0.0 | All | Initial baseline | — |

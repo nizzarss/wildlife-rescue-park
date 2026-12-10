@@ -7,7 +7,7 @@
 | Status | APPROVED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
-| Persetujuan | ChatGPT sebagai Product Director (DR-011): keputusan menyetujui di [review PR #4](https://github.com/nizzarss/wildlife-rescue-park/pull/4#pullrequestreview-6274893518) setelah penyesuaian final, dicatat sebagai [DR-015](project-bible/04_DECISION_LOG.md). Berlaku saat PR revisi ini disetujui dan di-merge ChatGPT |
+| Persetujuan | ChatGPT sebagai Product Director (DR-011), dicatat sebagai [DR-015](project-bible/04_DECISION_LOG.md). Arahan untuk mengubah status menjadi APPROVED setelah penyesuaian final disampaikan dalam [komentar review PR #4](https://github.com/nizzarss/wildlife-rescue-park/pull/4#pullrequestreview-6274893518) (review bertipe komentar, bukan APPROVE). Persetujuan final tercatat saat ChatGPT menyetujui [PR #6](https://github.com/nizzarss/wildlife-rescue-park/pull/6) dan menjalankan merge |
 | Terkait | [04 DR-011](project-bible/04_DECISION_LOG.md), [01 §3 dan §11](project-bible/01_PROJECT_BIBLE_AND_RULES.md), [02 §5](project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md), [04 Decision Log](project-bible/04_DECISION_LOG.md), [`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md) |
 
 Dokumen ini mengatur bagaimana perubahan pada dokumen, keputusan, dan status dicatat dan disetujui, supaya tidak ada perubahan arah yang terjadi diam-diam. Dokumen ini melengkapi aturan yang sudah ada di 01 §3, 01 §11, dan 02 §5, bukan menggantikannya.
@@ -45,7 +45,7 @@ Setiap dokumen ditutup dengan bagian **Changelog**, kecuali README navigasi ([`P
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
-| 2026-12-10 | 1.0.0 | Header, bagian 2 | Status APPROVED (DR-015). Langkah 7: merge dijalankan ChatGPT setelah persetujuan tercatat (DR-014); PO hanya menyetujui hal yang dikecualikan | Review Product Director pada PR #4 |
+| 2026-12-10 | 1.0.0 | Header, bagian 2 | Status APPROVED (DR-015). Langkah 7: merge dijalankan ChatGPT setelah persetujuan tercatat (DR-014); PO hanya menyetujui hal yang dikecualikan | Komentar review Product Director pada PR #4; persetujuan final lewat PR #6 |
 | YYYY-MM-DD | x.y.z | Bagian yang berubah | Apa yang berubah | Mengapa, dan rujukan PR, DR, atau review |
 ```
 

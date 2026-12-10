@@ -7,7 +7,7 @@
 | Status | APPROVED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
-| Persetujuan | ChatGPT sebagai Product Director (DR-011): keputusan menyetujui di [review PR #4](https://github.com/nizzarss/wildlife-rescue-park/pull/4#pullrequestreview-6274893518) setelah penyesuaian final, dicatat sebagai [DR-015](project-bible/04_DECISION_LOG.md). Berlaku saat PR revisi ini disetujui dan di-merge ChatGPT |
+| Persetujuan | ChatGPT sebagai Product Director (DR-011), dicatat sebagai [DR-015](project-bible/04_DECISION_LOG.md). Arahan untuk mengubah status menjadi APPROVED setelah penyesuaian final disampaikan dalam [komentar review PR #4](https://github.com/nizzarss/wildlife-rescue-park/pull/4#pullrequestreview-6274893518) (review bertipe komentar, bukan APPROVE). Persetujuan final tercatat saat ChatGPT menyetujui [PR #6](https://github.com/nizzarss/wildlife-rescue-park/pull/6) dan menjalankan merge |
 | Terkait | [04 DR-011](project-bible/04_DECISION_LOG.md), [02 AI Team Collaboration Protocol](project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md), [`PROJECT_DOCUMENTATION_WORKFLOW.md`](PROJECT_DOCUMENTATION_WORKFLOW.md), [`CHANGE_MANAGEMENT.md`](CHANGE_MANAGEMENT.md) |
 
 Dokumen ini menjabarkan siapa mengerjakan apa, siapa yang memutuskan, dan siapa yang boleh mengubah status. Pembagian peran berasal dari instruksi Project Owner pada 2026-12-10. Sejak mandat Product Director ([DR-011](project-bible/04_DECISION_LOG.md)), sebagian besar persetujuan dipegang ChatGPT. Hal yang dikecualikan di bagian 2 tetap butuh persetujuan Project Owner.
@@ -115,7 +115,7 @@ Teks 01 §1, 01 §2, dan 02 §1–§2 sudah diselaraskan di versi 2.0.0. Peran C
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
-| 2026-12-10 | 1.0.0 | Header, bagian 4, 6 | Status APPROVED (DR-015). Baris UNDER_REVIEW → PROPOSED untuk dokumen; catatan merge diganti keputusan DR-014 | Review Product Director pada PR #4 |
+| 2026-12-10 | 1.0.0 | Header, bagian 4, 6 | Status APPROVED (DR-015). Baris UNDER_REVIEW → PROPOSED untuk dokumen; catatan merge diganti keputusan DR-014 | Komentar review Product Director pada PR #4; persetujuan final lewat PR #6 |
 | 2026-12-10 | 0.2.0 | Bagian 1–7 | UNDER_REVIEW khusus dokumen dan PR (DR-012); tabel perbedaan dengan Project Bible diperbarui setelah 01 dan 02 versi 2.0.0. Mandat DR-011: persetujuan berpindah ke ChatGPT; bagian baru tentang hal yang tetap butuh PO; aturan konflik; laporan untuk ChatGPT dan PO | DR-011 |
 | 2026-12-10 | 0.1.1 | Header, bagian 1, 4, dan 6 | Editorial: tautan Project Bible diarahkan ke `docs/project-bible/` | Migrasi Fase 1 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Dokumen dibuat | Instruksi Project Owner: pembagian peran dan workflow GitHub |

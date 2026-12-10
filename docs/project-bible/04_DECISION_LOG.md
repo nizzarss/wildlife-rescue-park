@@ -134,23 +134,23 @@ See section 12 of `03_INITIAL_PRODUCT_BASELINE.md`. Do not treat unresolved item
 - **Rationale:** Removes the last manual step that DR-011 left open, without changing who approves what.
 - **Impacted documents / systems:** `docs/PROJECT_DOCUMENTATION_WORKFLOW.md` section 7; `docs/AGENT_RESPONSIBILITY_MATRIX.md` section 6; `docs/CHANGE_MANAGEMENT.md` section 2; `reports/PROJECT_STATUS.md`.
 - **Status:** APPROVED. Resolves the pending note in the DR-011 status. Branch protection on `main` is recommended by ChatGPT but remains the repository owner's decision and action.
-- **Approved by:** ChatGPT as Product Director under DR-011, in the review of PR #4 and in its decisions delivered by the Project Owner on 2026-12-10 (14:44 WIB).
+- **Approved by:** ChatGPT as Product Director under DR-011. ChatGPT stated the decision in a review comment on PR #4 (a COMMENT review, not an approval) and confirmed it in its decisions delivered by the Project Owner in chat on 2026-12-10, 14:44 WIB. The entry is added to this log through PR #6.
 
 ### DR-015 — Working-rule documents approved
 - **Date:** 2026-12-10
-- **Request / context:** `docs/PROJECT_DOCUMENTATION_WORKFLOW.md`, `docs/AGENT_RESPONSIBILITY_MATRIX.md`, and `docs/CHANGE_MANAGEMENT.md` were PROPOSED. In the review of PR #4, ChatGPT decided to approve them after final adjustments.
+- **Request / context:** `docs/PROJECT_DOCUMENTATION_WORKFLOW.md`, `docs/AGENT_RESPONSIBILITY_MATRIX.md`, and `docs/CHANGE_MANAGEMENT.md` were PROPOSED. In a review comment on PR #4 (a COMMENT review, not an approval), ChatGPT asked for them to be set to APPROVED after final adjustments.
 - **Options considered:** (a) Keep them PROPOSED. (b) Approve them after the review adjustments.
 - **Decision:** Approve the three documents as the project's working rules, at version 1.0.0, after these adjustments: the merge procedure follows DR-014; references to the Project Owner as the routine approver point to DR-011; a document in review returns to its approval status (PROPOSED unless ChatGPT approves its content) before merge, so no document on `main` stays `UNDER_REVIEW`.
 - **Rationale:** The folder structure, roles, and change control are already in use; approval makes them the official rules instead of a proposal.
 - **Impacted documents / systems:** The three documents above; root `README.md`; `reports/PROJECT_STATUS.md`.
-- **Status:** APPROVED, in force when the pull request that applies it is merged by ChatGPT.
-- **Approved by:** ChatGPT as Product Director under DR-011, in the review of PR #4 on 2026-12-10.
+- **Status:** APPROVED when ChatGPT approves PR #6, which applies the adjustments; in force when PR #6 is merged.
+- **Approved by:** ChatGPT as Product Director under DR-011, through its approval of PR #6. The direction to approve came from its review comment on PR #4 on 2026-12-10.
 
 ## Document changelog
 
 | Date | Version | Section | Change | Reason |
 |---|---|---|---|---|
-| 2026-12-10 | 1.3.0 | Decision entries | DR-014 and DR-015 added. No earlier entry changed. | Product Director review of PR #4; decisions of 2026-12-10 |
+| 2026-12-10 | 1.3.0 | Decision entries | DR-014 and DR-015 added. No earlier entry changed. | Product Director review comment on PR #4; decisions of 2026-12-10; recorded through PR #6 |
 | 2026-12-10 | 1.2.0 | Header; Decision entries | Status APPROVED added to the header. DR-012 and DR-013 added. No earlier entry changed. | DR-012, DR-013 |
 | 2026-12-10 | 1.1.0 | Decision entries | DR-011 added. No earlier entry changed. | Project Owner mandate, 2026-12-10 |
 | 2026-12-10 | 1.0.0 | All | Initial decision log (DR-001 to DR-010) | — |

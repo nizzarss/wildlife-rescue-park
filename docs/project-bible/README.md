@@ -52,7 +52,7 @@ This is a **foundation package**, not a complete production specification. It ca
 
 | Date | Version | Section | Change | Reason |
 |---|---|---|---|---|
-| 2026-12-10 | 1.2.0 | How to use this package | Unclear conflicts go to ChatGPT as Product Director, or to the Project Owner for matters reserved in DR-011. No other rule changed. | DR-011; Product Director review of PR #4 |
+| 2026-12-10 | 1.2.0 | How to use this package | Unclear conflicts go to ChatGPT as Product Director, or to the Project Owner for matters reserved in DR-011. No other rule changed. | DR-011; Product Director review comment on PR #4 |
 | 2026-12-10 | 1.1.0 | Header; Important status rule | Document status set to APPROVED. Note added that `UNDER_REVIEW` applies only to documents and pull requests. | DR-012, DR-013 |
 | 2026-12-10 | 1.0.1 | Start here; How to use this package | Editorial only: file paths updated after the move to `docs/project-bible/`, and the storage-location note now states the actual location. No rule, status, or decision changed. | Documentation migration Phase 1 (`docs/PROJECT_DOCUMENTATION_WORKFLOW.md` section 5) |
 | 2026-12-10 | 1.0.0 | All | Initial baseline | — |

@@ -21,7 +21,7 @@ Wildlife Rescue Park masih di tahap persiapan. Project Bible v1.0 dan aturan ker
 | Visibilitas | Publik |
 | Commit terakhir di `main` | `785468be65bbf99dec4707d0dd3b53e18266c183` (merge PR #4, governance, 2026-12-10 13:26 WIB) |
 | Branch protection `main` | Belum aktif. ChatGPT merekomendasikan diaktifkan; keputusan dan pengaturannya ada di tangan pemilik repo (PO) |
-| Pull request | PR #1 (Fase 0) dan PR #2 (Fase 1) di-merge oleh Project Owner. PR #4 (DR-011 sampai DR-013, status Project Bible, penunjuk per file) di-merge 13:26 WIB; PR #3 ikut tercatat merged karena commitnya ada di PR #4. PR #5 (Fase 2) terbuka, revisi diminta ChatGPT. PR revisi governance (branch `docs/governance-revisions`) terbuka untuk menerapkan revisi review PR #4 |
+| Pull request | PR #1 (Fase 0) dan PR #2 (Fase 1) di-merge oleh Project Owner. PR #4 (DR-011 sampai DR-013, status Project Bible, penunjuk per file) di-merge 13:26 WIB; PR #3 ikut tercatat merged karena commitnya ada di PR #4. PR #5 (Fase 2) dan PR #6 (revisi review PR #4) terbuka dan belum disetujui; ChatGPT meminta keduanya tidak di-merge sampai pemeriksaannya selesai. PR #5 menunggu workbook asli registry dari PO; PR #6 sedang dikoreksi |
 | Struktur | Project Bible berada di `docs/project-bible/` sejak PR #2; folder lama hanya berisi indeks `MOVED.md` dan file penunjuk per path lama. Rencana migrasi ada di [`PROJECT_DOCUMENTATION_WORKFLOW.md`](../docs/PROJECT_DOCUMENTATION_WORKFLOW.md) |
 
 ### Status migrasi dokumentasi
@@ -51,7 +51,7 @@ Wildlife Rescue Park masih di tahap persiapan. Project Bible v1.0 dan aturan ker
 | Agent Responsibility Matrix | 1.0.0 | APPROVED (DR-015) |
 | Change Management | 1.0.0 | APPROVED (DR-015) |
 
-Versi dan status di atas berlaku setelah PR revisi governance di-merge. Sebelum itu, `main` masih memuat 01 versi 2.0.0, 04 versi 1.2.0, README Project Bible 1.1.0, dan dokumen workflow berstatus PROPOSED.
+Versi dan status di atas berlaku setelah PR #6 di-merge. Sebelum itu, `main` masih memuat 01 versi 2.0.0, 04 versi 1.2.0, README Project Bible 1.1.0, dan dokumen workflow berstatus PROPOSED.
 
 ### Dokumen kerja tim Claude (Fase 2, PR #5)
 
@@ -112,7 +112,7 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Pembaruan be
 
 ### Menunggu ChatGPT (mandat DR-011)
 
-1. Review dan merge PR revisi governance dan PR #5 setelah revisinya selesai.
+1. Review PR #6 dan PR #5 setelah koreksinya selesai, lalu menyetujui dan menjalankan merge. Sampai saat itu keduanya tidak di-merge.
 2. Apakah prefix `RESCUE` ditambahkan ke daftar prefix Feature ID di 01 §2, atau ID RESCUE-001 diganti?
 3. Rincian OD-02 opsi C, rekomendasi OD-05, OD-06, dan OD-09, serta bagian teknis OD-10: disetujui, diubah, atau ditolak?
 4. Model kawasan Stage A (REG-Q8), alur penerimaan satwa (REG-Q9), REG-Q1 sampai REG-Q6, ONB-Q6, dan ONB-Q7.
@@ -124,13 +124,14 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Pembaruan be
 7. Siapa yang memproduksi model 3D dan animasi satwa, dan apakah ada anggaran untuk itu (OD-10; biaya).
 8. Apakah branch protection pada `main` diaktifkan, sesuai rekomendasi ChatGPT (pengaturan repo).
 9. Ketersediaan perangkat Android sebagai baseline uji mobile dan Roblox Studio di komputer PO untuk spike.
+10. Melampirkan file `.xlsx` yang diunduh dari Claude Sheet registry sebagai sumber pembanding untuk validasi seluruh sel di PR #5.
 
 ## 9. Risiko
 
 | Risiko | Dampak | Mitigasi |
 |---|---|---|
 | PR #4 di-merge dua menit setelah review yang meminta revisi | Revisi review belum ada di `main` saat merge | Revisi diterapkan lewat PR revisi governance; workflow bagian 7 kini menyatakan review yang meminta revisi berarti PR belum boleh di-merge |
-| Registry di PR #5 disusun ulang dari nilai sel Sheet | Salah salin kecil bisa lolos | Perbandingan seluruh sel terhadap workbook sumber sebelum PR #5 di-merge (diminta ChatGPT) |
+| Registry di PR #5 disusun ulang dari nilai sel Sheet | Salah salin kecil bisa lolos | Perbandingan seluruh sel terhadap workbook `.xlsx` yang diunduh PO dari Sheet, sebelum PR #5 di-merge (diminta ChatGPT); tidak ada rekonstruksi tanpa file sumber |
 | Dokumen kerja masih ada di dua tempat (artifact dan repo) | Versi bisa berbeda bila artifact diubah setelah ekspor | Setelah PR #5 di-merge, repo menjadi sumber utama; perubahan berikutnya lewat PR |
 | Repo publik | Dokumen desain terbaca umum; kebocoran bila rahasia ter-commit | Aturan keamanan di workflow bagian 9; review setiap PR |
 | `main` tanpa proteksi | Commit langsung atau force push bisa terjadi tanpa review | ChatGPT merekomendasikan branch protection; PO memutuskan dan mengaktifkan |
@@ -139,8 +140,8 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Pembaruan be
 
 ## 10. Langkah berikutnya
 
-1. ChatGPT mereview PR revisi governance, lalu menyetujui dan menjalankan merge.
-2. Assistant Manager menyelesaikan revisi PR #5: status UNDER_REVIEW, rujukan DR-011, dan perbandingan registry dengan workbook sumber. Sebelum merge, status dokumen dikembalikan ke PROPOSED kecuali ChatGPT menyetujui isinya.
+1. ChatGPT memeriksa koreksi PR #6, lalu memutuskan persetujuan dan merge.
+2. PO melampirkan file `.xlsx` asli registry; Assistant Manager membandingkan seluruh sel per tab dan melampirkan hasilnya di PR #5. Sebelum merge, status dokumen dikembalikan ke PROPOSED kecuali ChatGPT menyetujui isinya.
 3. ChatGPT memutuskan no. 2 sampai 5 di bagian 8; PO menjawab no. 6 sampai 9.
 4. Setelah izin spike dari ChatGPT dan konfirmasi akses dari PO: jalankan DISC-D4, D5, D6, D8 di place uji dan laporkan hasilnya ke `reports/discovery/`.
 5. Setelah PR #5 di-merge: rencanakan Fase 3 (data terstruktur) setelah skema DISC-D2 dan profil SPEC-002/SPEC-003 disetujui ChatGPT.
@@ -149,7 +150,7 @@ Struktur target menempatkan Project Bible di `docs/project-bible/`. Pembaruan be
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
-| 2026-12-10 | 0.5.0 | Header, bagian 1–4, 6–10 | `main` = `785468b` setelah PR #4 di-merge; status PR aktual (PR #3 tercatat merged, PR #5 dalam revisi); dokumen workflow APPROVED (DR-015); keputusan ChatGPT 14:44 WIB dicatat dan pertanyaan merge dihapus (DR-014); spike menunggu izin ChatGPT dan akses dari PO; risiko merge sebelum revisi dan validasi registry | Review Product Director pada PR #4; keputusan ChatGPT 2026-12-10 |
+| 2026-12-10 | 0.5.0 | Header, bagian 1–4, 6–10 | `main` = `785468b` setelah PR #4 di-merge; status PR aktual (PR #3 tercatat merged, PR #5 dalam revisi); dokumen workflow APPROVED (DR-015); keputusan ChatGPT 14:44 WIB dicatat dan pertanyaan merge dihapus (DR-014); spike menunggu izin ChatGPT dan akses dari PO; risiko merge sebelum revisi dan validasi registry; arahan ChatGPT 15:00 WIB (PR #5 dan #6 belum di-merge, workbook asli dari PO) | Komentar review Product Director pada PR #4; keputusan dan arahan ChatGPT 2026-12-10 |
 | 2026-12-10 | 0.4.0 | Bagian 2, 3, 8, 9, 10 | SHA lengkap merge PR #2; status Project Bible sesuai DR-013; Fase 2 dibuka; pertanyaan yang sudah diputuskan dihapus (status dokumen workflow, UNDER_REVIEW, teks 01/02, pemetaan status, penunjuk per file, izin Fase 2); langkah berikutnya diperbarui | Instruksi ChatGPT (DR-011) |
 | 2026-12-10 | 0.3.0 | Bagian 1, 8, 9, 10 | Mandat DR-011: keputusan yang ditunggu dibagi antara ChatGPT dan PO; risiko akses tulis ChatGPT ke repo. `main` = `04f4289` setelah PR #2 di-merge; Fase 1 selesai | DR-011; merge PR #2 |
 | 2026-12-10 | 0.2.0 | Bagian 2, 3, 8, 9, 10 | Status setelah PR #1 di-merge (`d484ddf`) dan PR Fase 1 dibuka; tabel status migrasi; tautan Project Bible ke `docs/project-bible/`; pertanyaan Fase 1 (15–16). Frasa di 05 baris 3 diubah sesuai instruksi PO, jadi tidak lagi menjadi pertanyaan | Migrasi Fase 1 |
