@@ -3,7 +3,7 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/PROJECT_DOCUMENTATION_WORKFLOW.md` |
-| Versi | 0.2.0 |
+| Versi | 0.2.1 |
 | Status | PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
@@ -15,14 +15,14 @@ Dokumen ini mengusulkan cara mendokumentasikan pekerjaan Wildlife Rescue Park di
 ## 1. Prinsip
 
 1. **Project Owner pemegang keputusan akhir.** Dokumen ini tidak memberi agen mana pun hak memutuskan arah produk.
-2. **Project Bible v1.0 tetap sumber kebenaran** sampai diganti lewat keputusan yang tercatat di decision log ([01 §1](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/01_PROJECT_BIBLE_AND_RULES.md)). Percakapan, termasuk instruksi terbaru di chat, tidak otomatis menggantikan keputusan resmi.
+2. **Project Bible v1.0 tetap sumber kebenaran** sampai diganti lewat keputusan yang tercatat di decision log ([01 §1](project-bible/01_PROJECT_BIBLE_AND_RULES.md)). Percakapan, termasuk instruksi terbaru di chat, tidak otomatis menggantikan keputusan resmi.
 3. **GitHub adalah tempat resmi semua dokumen proyek.** Hasil kerja yang hanya ada di chat atau di artifact pribadi belum dianggap terdokumentasi.
 4. **Semua perubahan lewat branch dan pull request.** Tidak ada commit langsung ke `main`, tidak ada force push, dan tidak ada merge otomatis.
 5. **Migrasi bertahap tanpa kehilangan jejak.** File lama tidak dihapus; pemindahan memakai `git mv` dan referensi path diperbaiki di pull request yang sama.
 
-## 2. Kondisi repository saat ini
+## 2. Kondisi repository sebelum migrasi
 
-Diperiksa pada 2026-12-10 lewat GitHub API dan clone lokal.
+Diperiksa pada 2026-12-10 lewat GitHub API dan clone lokal, sebelum Fase 0. Sejak Fase 1, file Project Bible berada di `docs/project-bible/`; tautan di tabel kedua sudah diarahkan ke lokasi baru, dan kolom pertamanya menyebut lokasi awal.
 
 | Hal | Kondisi |
 |---|---|
@@ -33,17 +33,17 @@ Diperiksa pada 2026-12-10 lewat GitHub API dan clone lokal.
 | Pull request | Belum ada sebelum PR workflow ini |
 | Isi | Satu folder `Wildlife_Rescue_Park_Project_Bible_v1.0/` berisi `README.md` dan `docs/00`–`05` |
 
-| File lama | Versi | Status tertulis di file |
+| File (lokasi awal) | Versi | Status tertulis di file |
 |---|---|---|
-| [`Wildlife_Rescue_Park_Project_Bible_v1.0/README.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/README.md) | 1.0.0 | Initial baseline |
-| [`…/docs/00_MASTER_PROJECT_VISION.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/00_MASTER_PROJECT_VISION.md) | 1.0.0 | APPROVED BASELINE |
-| [`…/docs/01_PROJECT_BIBLE_AND_RULES.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/01_PROJECT_BIBLE_AND_RULES.md) | 1.0.0 | APPROVED BASELINE |
-| [`…/docs/02_AI_TEAM_COLLABORATION_PROTOCOL.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/02_AI_TEAM_COLLABORATION_PROTOCOL.md) | 1.0.0 | APPROVED WORKFLOW BASELINE |
-| [`…/docs/03_INITIAL_PRODUCT_BASELINE.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/03_INITIAL_PRODUCT_BASELINE.md) | 1.0.0 | MIXED (arah APPROVED dan detail PROPOSED diberi label per baris) |
-| [`…/docs/04_DECISION_LOG.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/04_DECISION_LOG.md) | 1.0.0 | Tidak tertulis (berisi DR-001 sampai DR-010) |
-| [`…/docs/05_FIRST_HANDOFF_TO_CLAUDE.md`](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/05_FIRST_HANDOFF_TO_CLAUDE.md) | Tidak tertulis | Tidak tertulis |
+| [`Wildlife_Rescue_Park_Project_Bible_v1.0/README.md`](project-bible/README.md) | 1.0.0 | Initial baseline |
+| [`…/docs/00_MASTER_PROJECT_VISION.md`](project-bible/00_MASTER_PROJECT_VISION.md) | 1.0.0 | APPROVED BASELINE |
+| [`…/docs/01_PROJECT_BIBLE_AND_RULES.md`](project-bible/01_PROJECT_BIBLE_AND_RULES.md) | 1.0.0 | APPROVED BASELINE |
+| [`…/docs/02_AI_TEAM_COLLABORATION_PROTOCOL.md`](project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md) | 1.0.0 | APPROVED WORKFLOW BASELINE |
+| [`…/docs/03_INITIAL_PRODUCT_BASELINE.md`](project-bible/03_INITIAL_PRODUCT_BASELINE.md) | 1.0.0 | MIXED (arah APPROVED dan detail PROPOSED diberi label per baris) |
+| [`…/docs/04_DECISION_LOG.md`](project-bible/04_DECISION_LOG.md) | 1.0.0 | Tidak tertulis (berisi DR-001 sampai DR-010) |
+| [`…/docs/05_FIRST_HANDOFF_TO_CLAUDE.md`](project-bible/05_FIRST_HANDOFF_TO_CLAUDE.md) | Tidak tertulis | Tidak tertulis |
 
-Label status di file lama belum memakai kosakata status pada bagian 6. Usulan penyelarasannya ada di bagian 5 (Fase 1) dan tidak dikerjakan di PR ini.
+Label status di file lama belum memakai kosakata status pada bagian 6. Usulan penyelarasannya ada di bagian 5 (Fase 1).
 
 ## 3. Struktur target
 
@@ -91,7 +91,7 @@ Folder kosong tidak dibuat lebih dulu. Folder baru muncul saat file pertamanya m
 
 ## 4. Peta lokasi lama ke lokasi target
 
-| Dokumen | Lokasi sekarang | Lokasi target | Fase |
+| Dokumen | Lokasi awal | Lokasi target | Fase |
 |---|---|---|---|
 | Project Bible README | `Wildlife_Rescue_Park_Project_Bible_v1.0/README.md` | `docs/project-bible/README.md` | 1 |
 | Project Bible 00–05 | `Wildlife_Rescue_Park_Project_Bible_v1.0/docs/0x_….md` | `docs/project-bible/0x_….md` | 1 |
@@ -161,7 +161,7 @@ Setiap dokumen ditutup dengan bagian **Changelog** (format di [`CHANGE_MANAGEMEN
 2. README navigasi tidak boleh memuat aturan, keputusan, atau status baru. Bila suatu saat memuatnya, pengecualian ini gugur dan README itu wajib memakai header dan changelog.
 3. Setiap perubahan README tetap lewat branch, commit, dan pull request seperti dokumen lain. Riwayat perubahannya tercatat di pesan commit dan deskripsi pull request, bukan di dalam file.
 
-Pengecualian ini tidak berlaku untuk README Project Bible (`Wildlife_Rescue_Park_Project_Bible_v1.0/README.md`), karena file itu memuat versi, status, dan aturan status sendiri.
+Pengecualian ini tidak berlaku untuk README Project Bible (`docs/project-bible/README.md`), karena file itu memuat versi, status, dan aturan status sendiri.
 
 ### Versi
 
@@ -187,7 +187,7 @@ Dokumen kerja yang belum disetujui memakai versi `0.x`.
 
 Status APPROVED dan VERIFIED tidak boleh diubah tanpa persetujuan Project Owner dan bukti yang sesuai.
 
-**Perlu keputusan PO:** `UNDER_REVIEW` belum ada di definisi status [01 §2](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/01_PROJECT_BIBLE_AND_RULES.md). Usulan: `UNDER_REVIEW` dipakai untuk dokumen dan perubahan yang sedang ada di pull request, sementara status fitur tetap mengikuti 01 §2. Penambahan ini sebaiknya dicatat sebagai entri baru di decision log sebelum dipakai resmi.
+**Perlu keputusan PO:** `UNDER_REVIEW` belum ada di definisi status [01 §2](project-bible/01_PROJECT_BIBLE_AND_RULES.md). Usulan: `UNDER_REVIEW` dipakai untuk dokumen dan perubahan yang sedang ada di pull request, sementara status fitur tetap mengikuti 01 §2. Penambahan ini sebaiknya dicatat sebagai entri baru di decision log sebelum dipakai resmi.
 
 ### ID
 
@@ -221,7 +221,7 @@ Rekomendasi untuk PO: aktifkan branch protection pada `main` (wajib lewat PR, la
 
 ## 8. Serah terima ke ChatGPT
 
-ChatGPT dan Claude tidak berbagi memori ([02 §6](../Wildlife_Rescue_Park_Project_Bible_v1.0/docs/02_AI_TEAM_COLLABORATION_PROTOCOL.md)). Project Owner meneruskan tautan PR atau isi file. Setiap dokumen yang selesai disertai:
+ChatGPT dan Claude tidak berbagi memori ([02 §6](project-bible/02_AI_TEAM_COLLABORATION_PROTOCOL.md)). Project Owner meneruskan tautan PR atau isi file. Setiap dokumen yang selesai disertai:
 
 - Nama dan lokasi file.
 - Versi.
@@ -250,5 +250,6 @@ Kebutuhan rahasia nanti disimpan di GitHub Actions secrets atau konfigurasi loka
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 0.2.1 | Header, bagian 2, 4, dan 6 | Editorial: tautan Project Bible diarahkan ke `docs/project-bible/`; bagian 2 diberi keterangan sebagai kondisi sebelum migrasi; kolom "Lokasi sekarang" di bagian 4 menjadi "Lokasi awal" | Migrasi Fase 1 |
 | 2026-12-10 | 0.2.0 | Bagian 6, Header wajib | Pengecualian README navigasi dari kewajiban header versi/status dan changelog, dengan syarat dan pencatatan lewat commit dan pull request | Review ChatGPT atas PR #1 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Dokumen dibuat | Instruksi Project Owner: GitHub sebagai pusat dokumentasi |
