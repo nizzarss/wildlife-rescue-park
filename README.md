@@ -2,7 +2,7 @@
 
 Repository resmi dokumentasi dan pengembangan **Wildlife Rescue Park** (judul kerja), game simulasi suaka satwa di Roblox. Visi lengkapnya ada di [Project Bible 00](Wildlife_Rescue_Park_Project_Bible_v1.0/docs/00_MASTER_PROJECT_VISION.md).
 
-> **Status repo:** dokumentasi sedang dipindahkan secara bertahap ke struktur baru. Belum ada file lama yang dipindah atau dihapus. Rencananya ada di [`docs/PROJECT_DOCUMENTATION_WORKFLOW.md`](docs/PROJECT_DOCUMENTATION_WORKFLOW.md).
+> **Status repo:** dokumentasi sedang dipindahkan secara bertahap ke struktur baru. Belum ada file lama yang dipindah atau dihapus. Rencananya ada di [`docs/PROJECT_DOCUMENTATION_WORKFLOW.md`](docs/PROJECT_DOCUMENTATION_WORKFLOW.md), dan status migrasinya ada di [`reports/PROJECT_STATUS.md`](reports/PROJECT_STATUS.md).
 
 ## Mulai dari sini
 
