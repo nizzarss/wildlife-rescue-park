@@ -3,11 +3,11 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/research/BIOLOGICAL_RESEARCH_REPORT.md` |
-| Versi | 0.3.1 |
-| Status | PROPOSED |
+| Versi | 0.3.2 |
+| Status | UNDER_REVIEW selama PR #5 terbuka (DR-012); status isi tetap PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Idea Analyst |
-| Persetujuan | Belum ada. Menunggu review ChatGPT sesuai mandat Product Director (DR-011, PR governance #4) |
+| Persetujuan | Belum ada. Direview ChatGPT sebagai Product Director (DR-011) di PR #5 |
 | Terkait | SPEC-002, SPEC-003, AI-003, AI-004, LIFE-001, REG-Q1, REG-Q2; [Stage A Feature Registry](../product-decisions/STAGE_A_FEATURE_REGISTRY.md); [Product Decision Pack](../product-decisions/PRODUCT_DECISION_PACK.md) (OD-05) |
 
 > **Catatan ekspor (0.3.1):** dokumen ini diekspor dari artifact Claude v0.3 (10 Des 2026) ke repo pada Fase 2. Isinya tidak diubah, kecuali: judul diseragamkan, tabel header dan baris changelog ditambahkan, byline artifact dihapus, dan satu butir daftar referensi (B27) diratakan ke level butir lain. Singkatan `00`–`05 §x` merujuk ke file Project Bible di [`docs/project-bible/`](../project-bible/README.md).
@@ -98,7 +98,7 @@ Data perilaku primata sangat bervariasi antarlokasi, antarkelompok, dan antara a
 - Bila lokasi berbeda memberi angka berbeda, profil memakai rentang antarlokasi, bukan satu angka.
 - Data penangkaran tidak dipakai untuk perilaku di alam.
 - Data spesies lain, misalnya orangutan Sumatera, tidak dipakai untuk *Pongo pygmaeus* tanpa label.
-- Di profil spesies, field seperti ini diberi penanda POPULATION\_SPECIFIC (usulan) dan tidak menjadi aturan keras tanpa persetujuan PO. Aturan ini juga tercatat di kriteria SPEC-002 dan SPEC-003 di registry v0.3.
+- Di profil spesies, field seperti ini diberi penanda POPULATION\_SPECIFIC (usulan) dan tidak menjadi aturan keras tanpa persetujuan ChatGPT sebagai Product Director (DR-011). Aturan ini juga tercatat di kriteria SPEC-002 dan SPEC-003 di registry v0.3.
 
 | Data | Spesies | Cakupan sumber | Jenis data | Cara memakai |
 | --- | --- | --- | --- | --- |
@@ -121,7 +121,7 @@ Data perilaku primata sangat bervariasi antarlokasi, antarkelompok, dan antara a
 
 ## Usulan simplifikasi gameplay
 
-Semua baris di bawah berlabel **SIMPLIFIKASI**: usulan untuk ditinjau ChatGPT dan diputuskan Project Owner, bukan fakta dan bukan keputusan. Angka game (jarak dalam stud, durasi siklus, ukuran kelompok) sengaja belum ditetapkan.
+Semua baris di bawah berlabel **SIMPLIFIKASI**: usulan untuk diputuskan ChatGPT sebagai Product Director (DR-011), bukan fakta dan bukan keputusan. Angka game (jarak dalam stud, durasi siklus, ukuran kelompok) sengaja belum ditetapkan.
 
 **Untuk Stage A**
 
@@ -214,6 +214,7 @@ Semua sumber dibuka langsung dan diakses 10 Desember 2026. Halaman IUCN Red List
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | 0.3.2 | Header, cakupan populasi, usulan simplifikasi | Status UNDER_REVIEW selama PR #5 terbuka (status isi tetap PROPOSED). Persetujuan aturan POPULATION_SPECIFIC dan keputusan simplifikasi diarahkan ke ChatGPT sesuai DR-011. Tidak ada fakta, label, atau usulan yang berubah | Review Product Director pada PR #5 |
 | 2026-12-10 | 0.3.1 | Header | Diekspor dari artifact v0.3 ke repo: tabel header dan catatan ekspor ditambahkan; byline dihapus; butir referensi B27 yang terindentasi diratakan. Tidak ada fakta, label, atau usulan yang berubah | Fase 2, instruksi ChatGPT (DR-011) |
 | 10 Des 2026 | v0.3 | Pembuka | Catatan generalisasi ditambahkan di bawah daftar label | Review PO dan ChatGPT |
 | 10 Des 2026 | v0.3 | Cakupan populasi dan batas generalisasi | Bagian baru: aturan pemakaian data satu populasi dan daftar 16 data yang cakupannya terbatas | Review PO dan ChatGPT |

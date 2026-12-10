@@ -3,23 +3,23 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/product-decisions/PRODUCT_DECISION_PACK.md` |
-| Versi | 0.3.1 |
-| Status | PROPOSED |
+| Versi | 0.3.2 |
+| Status | UNDER_REVIEW selama PR #5 terbuka (DR-012); status isi tetap PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Idea Manager dan Claude Idea Analyst |
-| Persetujuan | Belum ada. Menunggu review ChatGPT sesuai mandat Product Director (DR-011, PR governance #4) |
+| Persetujuan | Belum ada. Direview ChatGPT sebagai Product Director (DR-011) di PR #5 |
 | Terkait | OD-02, OD-05, OD-06, OD-09, OD-10 ([03 §12](../project-bible/03_INITIAL_PRODUCT_BASELINE.md)); [Stage A Feature Registry](STAGE_A_FEATURE_REGISTRY.md); [Technical Discovery Report](../../reports/discovery/TECHNICAL_DISCOVERY_REPORT.md); [Biological Research Report](../research/BIOLOGICAL_RESEARCH_REPORT.md) |
 
 > **Catatan ekspor (0.3.1):** dokumen ini diekspor dari artifact Claude v0.3 (10 Des 2026) ke repo pada Fase 2. Isinya tidak diubah, kecuali: judul diseragamkan, tabel header dan baris changelog ditambahkan, byline artifact dihapus, rujukan path disesuaikan ke `docs/project-bible/`, dan catatan struktur repo di OD-09 diperbarui setelah Fase 1. Singkatan `00`–`05 §x` merujuk ke file Project Bible di [`docs/project-bible/`](../project-bible/README.md).
 
-Belum ada keputusan yang diambil. Seluruh isi dokumen ini adalah **REKOMENDASI** tim agent Claude; kelima keputusan (OD-02, OD-05, OD-06, OD-09, OD-10) tetap berstatus terbuka (03 §12) sampai Project Owner memutuskan dan decision log diperbarui.
+Belum ada keputusan yang diambil. Seluruh isi dokumen ini adalah **REKOMENDASI** tim agent Claude; kelima keputusan (OD-02, OD-05, OD-06, OD-09, OD-10) tetap berstatus terbuka (03 §12) sampai ChatGPT sebagai Product Director memutuskannya (DR-011) dan decision log diperbarui. Bagian yang menyangkut kepemilikan atau biaya, yaitu pemilik experience dan produsen aset di OD-10, tetap diputuskan Project Owner.
 
 **Versi 0.3 (10 Des 2026):** direvisi setelah evaluasi Project Owner dan ChatGPT. Rekomendasi OD-02 dan OD-06 diperjelas, rekomendasi OD-09 dan OD-10 dipertahankan (OD-10 mendapat catatan wajib soal pemilik experience), dan OD-05 ditambahkan. Semua perubahan tercatat di bagian Changelog di akhir dokumen.
 
 | Keputusan | Rekomendasi tim | Perlu diputuskan sebelum | Yang bisa mengubah rekomendasi |
 | --- | --- | --- | --- |
 | OD-02 Model dunia pemain | Opsi C: di Stage A satu pemilik suaka per server, persistensi per ownerId, tanpa kunjungan pemain; arah jangka panjang Hub + Private Sanctuary Instance | Spesifikasi TECH-002 dan BUILD-001 (Stage A); arsitektur hub sebelum spesifikasi Stage B | Hasil spike persistensi DISC-D6 dan spike teleport ke instance pribadi |
-| OD-05 Cara mendapatkan satwa (Stage A) | Opsi D: Stage A memakai transfer dari pusat rehabilitasi; RESCUE-001 (satu misi penyelamatan bernaskah) hanya bila PO memasukkan penyelamatan ke Stage A | Spesifikasi alur awal Stage A dan keputusan RESCUE-001 | Playtest: apakah pemain memahami asal satwa tanpa misi; prioritas PO untuk identitas "rescue" |
+| OD-05 Cara mendapatkan satwa (Stage A) | Opsi D: Stage A memakai transfer dari pusat rehabilitasi; RESCUE-001 (satu misi penyelamatan bernaskah) hanya bila ChatGPT memasukkan penyelamatan ke Stage A | Spesifikasi alur awal Stage A dan keputusan RESCUE-001 | Playtest: apakah pemain memahami asal satwa tanpa misi; prioritas produk dari ChatGPT untuk identitas "rescue" |
 | OD-09 Workflow teknis | Rojo *partially managed (dipertahankan)*: kode dan data di GitHub, terrain dan model di place | Coding Stage A dimulai | PO menilai Rojo terlalu berat; cadangannya Script Sync |
 | OD-06 Model penempatan | Hybrid: socket untuk jalur, boardwalk, jembatan, dan dermaga; penempatan di permukaan alami untuk pohon, batu, dan vegetasi; soft-grid hanya untuk validasi internal | Spike DISC-D3 dan spesifikasi BUILD-001 | Hasil uji UX sentuh dan uji visual bahwa vegetasi tidak tampak berpola grid |
 | OD-10 Pipeline rig dan animasi | Bertahap (dipertahankan): rig placeholder Motor6D untuk spike; standar final dipilih setelah uji Motor6D vs skinned mesh. Pemilik experience diputuskan sebelum produksi final animasi dan publikasi aset | Produksi final ANIM-001 dan ANIM-002 serta publikasi aset | Hasil MicroProfiler dan siapa yang memproduksi aset |
@@ -44,7 +44,7 @@ Fakta platform: reserved server kini dibuat dengan GUID lewat `TeleportOptions.R
 
 **REKOMENDASI tim: opsi C untuk Stage A, dengan arah jangka panjang Hub + Private Sanctuary Instance.** Alasannya: Stage A tidak mensyaratkan multiplayer (03 §10), mobile adalah platform prioritas (00 §3), dan satu pemilik per server memberi satu penulis data per suaka sejak awal. Janji kunjungan (00 §2 no. 7) dan Pillar F dipegang lewat arah jangka panjang, bukan di Stage A. Rincian ini juga menyentuh OD-07 (kapasitas server dan model persistensi), yang tetap terbuka.
 
-**Rincian opsi C untuk Stage A (usulan, menunggu persetujuan PO):**
+**Rincian opsi C untuk Stage A (usulan, menunggu keputusan ChatGPT sesuai DR-011):**
 
 - **Satu pemilik suaka per server.** Ukuran server place Stage A diatur 1 pemain lewat pengaturan place di Creator Hub. Server tetap menjaga aturan ini di kode: pemain pertama menjadi pemilik, dan pemain lain yang masuk saat uji Studio multi-klien tidak mendapat hak menulis. Komunitas melaporkan ukuran server di bawah 11 kadang gagal disimpan dari Studio, sementara developer lain memakai ukuran 1 tanpa masalah **\[komunitas, CEK di spike\]** ([DevForum](https://devforum.roblox.com/t/cannot-set-max-player-count-to-1/2535023)).
 - **Persistensi berdasarkan ownerId.** ownerId adalah `Player.UserId` pemilik, ditentukan server dan tidak pernah diterima dari klien. Satu key per pemilik memuat layout zona dan catatan satwa, dengan `schemaVersion`.
@@ -136,7 +136,7 @@ Pertanyaannya: bagaimana orangutan dan bekantan masuk ke suaka pemain di Stage A
 
 | Kriteria | A. Misi penyelamatan lapangan | B. Transfer dari pusat rehabilitasi | C. Penemuan di alam | D. Bertahap: B di Stage A, misi sebagai RESCUE-001 kondisional |
 | --- | --- | --- | --- | --- |
-| Cara kerja | Pemain menerima laporan satwa yang butuh pertolongan, pergi ke lokasi lewat jalan kaki atau kano, menjalankan interaksi penyelamatan, lalu satwa dibawa ke suaka | Satwa datang sebagai transfer dari pusat rehabilitasi fiktif dengan kartu cerita singkat (asal, kondisi, kebutuhan habitat); satwa diterima setelah habitat lolos cek kompatibilitas | Pemain mengamati satwa liar di peta; setelah tercatat di jurnal, satwa bergabung ke suaka | Transfer menjadi jalur utama Stage A. Satu misi bernaskah (RESCUE-001) ditambahkan hanya bila PO memasukkan penyelamatan ke Stage A |
+| Cara kerja | Pemain menerima laporan satwa yang butuh pertolongan, pergi ke lokasi lewat jalan kaki atau kano, menjalankan interaksi penyelamatan, lalu satwa dibawa ke suaka | Satwa datang sebagai transfer dari pusat rehabilitasi fiktif dengan kartu cerita singkat (asal, kondisi, kebutuhan habitat); satwa diterima setelah habitat lolos cek kompatibilitas | Pemain mengamati satwa liar di peta; setelah tercatat di jurnal, satwa bergabung ke suaka | Transfer menjadi jalur utama Stage A. Satu misi bernaskah (RESCUE-001) ditambahkan hanya bila ChatGPT memasukkan penyelamatan ke Stage A |
 | Kelebihan | Paling sesuai judul dan loop "Discover / Rescue" (00 §5); momen emosional kuat | Paling ringan; langsung menguji inti Stage A: habitat cocok, satwa ditempatkan, lalu diamati; pesan konservasinya jelas | Menyambung eksplorasi dengan jurnal observasi (EXP-004) | Stage A tetap kecil, tetapi identitas "rescue" bisa diuji tanpa sistem misi penuh |
 | Kekurangan | Sistem baru: pemicu misi, lokasi, interaksi, dan pemindahan satwa | Fantasi penyelamatan belum teruji; bisa terasa seperti menerima paket | Satwa liar yang sehat masuk suaka bertentangan dengan pesan konservasi | Dua jalur akuisisi harus dirancang konsisten |
 | Risiko | Tergelincir ke mekanik tangkap atau kejar yang bertentangan dengan 00 §13 | Pemain tidak memahami asal satwa sehingga loop terasa datar | Bertentangan dengan Pillar D; butuh AI satwa liar di luar zona | RESCUE-001 tumbuh menjadi sistem misi penuh (scope creep) |
@@ -148,14 +148,16 @@ Pertanyaannya: bagaimana orangutan dan bekantan masuk ke suaka pemain di Stage A
 
 Cerita transfer bisa memakai usulan SIMPLIFIKASI di Biological Research Report, misalnya orangutan muda yatim dari pusat rehabilitasi. Di Stage A ini hanya teks cerita, karena hubungan induk-anak dan latihan anak dikecualikan dari Stage A. Bila OD-05 memilih transfer, alur penerimaan satwa belum punya baris di registry; pertanyaannya dicatat sebagai REG-Q9.
 
-## Pertanyaan untuk Project Owner
+## Pertanyaan untuk keputusan
 
-1. Apakah experience WRP akan dipublikasi atas nama akun pribadi atau grup? Ini harus diputuskan sebelum produksi final animasi dan publikasi aset (OD-10, REG-Q7).
-2. Siapa yang memproduksi model 3D dan animasi satwa (OD-10)?
-3. Apakah rincian opsi C untuk Stage A disetujui: satu pemilik per server, persistensi per ownerId, tanpa kunjungan (OD-02)?
-4. Apakah Stage A memakai transfer sebagai cara mendapatkan satwa, dan apakah RESCUE-001 masuk Stage A (OD-05)?
-5. Apakah model hybrid socket + permukaan alami dipakai untuk spesifikasi BUILD-001 (OD-06)?
-6. Perangkat Android apa yang dijadikan baseline uji mobile?
+Sesuai DR-011, ChatGPT sebagai Product Director memutuskan pertanyaan produk dan teknis; Project Owner memutuskan hal yang menyangkut kepemilikan, biaya, dan ketersediaan akses atau perangkat.
+
+1. **Project Owner (kepemilikan):** Apakah experience WRP akan dipublikasi atas nama akun pribadi atau grup? Ini harus diputuskan sebelum produksi final animasi dan publikasi aset (OD-10, REG-Q7).
+2. **Project Owner (biaya):** Siapa yang memproduksi model 3D dan animasi satwa (OD-10)? Tidak ada pengeluaran tanpa persetujuan Project Owner.
+3. **ChatGPT:** Apakah rincian opsi C untuk Stage A disetujui: satu pemilik per server, persistensi per ownerId, tanpa kunjungan (OD-02)?
+4. **ChatGPT:** Apakah Stage A memakai transfer sebagai cara mendapatkan satwa, dan apakah RESCUE-001 masuk Stage A (OD-05)?
+5. **ChatGPT:** Apakah model hybrid socket + permukaan alami dipakai untuk spesifikasi BUILD-001 (OD-06)?
+6. **Project Owner (ketersediaan perangkat):** Perangkat Android apa yang tersedia sebagai baseline uji mobile?
 
 ## Sumber
 
@@ -165,6 +167,7 @@ Semua sumber dirujuk langsung di setiap bagian dan diakses 10 Desember 2026. Sum
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | 0.3.2 | Header, pembuka, OD-02, OD-05, pertanyaan | Status UNDER_REVIEW selama PR #5 terbuka (status isi tetap PROPOSED). Rujukan keputusan rutin diarahkan ke ChatGPT sesuai DR-011; pertanyaan diberi label pengambil keputusan; kepemilikan, biaya, dan perangkat tetap di Project Owner. Tidak ada rekomendasi yang berubah | Review Product Director pada PR #5 |
 | 2026-12-10 | 0.3.1 | Header, cara membaca, OD-09 | Diekspor dari artifact v0.3 ke repo: tabel header dan catatan ekspor ditambahkan; byline dihapus; rujukan `docs/0x_…md` menjadi `docs/project-bible/0x_…md`; catatan struktur repo di OD-09 diperbarui setelah Fase 1 dan memakai `src/Server`, `src/Client`, `src/Shared`. Tidak ada rekomendasi yang berubah | Fase 2, instruksi ChatGPT (DR-011) |
 | 10 Des 2026 | v0.3 | OD-05 | Bagian baru: perbandingan empat opsi cara mendapatkan satwa dan rekomendasi opsi D | Permintaan review PO dan ChatGPT |
 | 10 Des 2026 | v0.3 | OD-02 | Opsi C diperjelas: satu pemilik suaka per server, persistensi per ownerId, tanpa kunjungan, arah jangka panjang Hub + Private Sanctuary Instance; ditambah aturan ownerId dari server dan larangan memakai TeleportData untuk kepemilikan | Review PO dan ChatGPT |

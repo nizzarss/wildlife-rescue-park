@@ -3,14 +3,14 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `reports/onboarding/ONBOARDING_REPORT.md` |
-| Versi | 0.1.0 |
-| Status | PROPOSED |
+| Versi | 0.1.1 |
+| Status | UNDER_REVIEW selama PR #5 terbuka (DR-012); status isi tetap PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
-| Persetujuan | Belum ada di repo. Isinya sudah direview Project Owner dan ChatGPT pada putaran onboarding (di luar repo); review repo oleh ChatGPT sesuai DR-011 (PR governance #4) |
+| Persetujuan | Belum ada di repo. Isinya sudah direview Project Owner dan ChatGPT pada putaran onboarding (di luar repo); review repo oleh ChatGPT sesuai DR-011 di PR #5 |
 | Terkait | [05 First Handoff to Claude](../../docs/project-bible/05_FIRST_HANDOFF_TO_CLAUDE.md) (struktur laporan); [Technical Discovery Report](../discovery/TECHNICAL_DISCOVERY_REPORT.md); [Project Status](../PROJECT_STATUS.md) |
 
-> **Catatan ekspor (0.1.0):** laporan ini diekspor dari artifact Claude (10 Des 2026) ke repo pada Fase 2 dan menjadi potret repo pada commit `a40c0bb`. Isinya tidak diubah, kecuali: judul diseragamkan, tabel header dan changelog ditambahkan, byline artifact dihapus. Beberapa temuan sudah ditindaklanjuti setelah laporan ini ditulis: lokasi folder (temuan ambiguitas 9 dan pertanyaan 11) diselesaikan di Fase 1 (PR #2); hak tulis dokumen dan alur persetujuan (ambiguitas 7 dan pertanyaan 8) dibahas di [`docs/PROJECT_DOCUMENTATION_WORKFLOW.md`](../../docs/PROJECT_DOCUMENTATION_WORKFLOW.md) dan DR-011 (PR governance #4, menunggu review); pertanyaan lain tetap terbuka dan dilacak di [Project Status](../PROJECT_STATUS.md) dan tab Referensi ID registry.
+> **Catatan ekspor (0.1.0):** laporan ini diekspor dari artifact Claude (10 Des 2026) ke repo pada Fase 2 dan menjadi potret repo pada commit `a40c0bb`. Isinya tidak diubah, kecuali: judul diseragamkan, tabel header dan changelog ditambahkan, byline artifact dihapus. Beberapa temuan sudah ditindaklanjuti setelah laporan ini ditulis: lokasi folder (temuan ambiguitas 9 dan pertanyaan 11) diselesaikan di Fase 1 (PR #2); hak tulis dokumen dan alur persetujuan (ambiguitas 7 dan pertanyaan 8) diatur di [`docs/PROJECT_DOCUMENTATION_WORKFLOW.md`](../../docs/PROJECT_DOCUMENTATION_WORKFLOW.md) dan DR-011; pertanyaan lain tetap terbuka dan dilacak di [Project Status](../PROJECT_STATUS.md) dan tab Referensi ID registry. Rujukan ke persetujuan Project Owner di laporan ini mencerminkan aturan saat laporan ditulis, sebelum DR-011; sejak DR-011, keputusan rutin diambil ChatGPT sebagai Product Director, dan Project Owner memutuskan visi utama, biaya, kepemilikan, serta tindakan besar yang tidak bisa dipulihkan.
 
 Laporan ini adalah hasil onboarding tim agent Claude terhadap Project Bible v1.0 Wildlife Rescue Park, disusun dengan struktur wajib dari `05_FIRST_HANDOFF_TO_CLAUDE.md`. Sumber yang dibaca: README dan enam dokumen di folder docs pada repository [nizzarss/wildlife-rescue-park](https://github.com/nizzarss/wildlife-rescue-park) (commit `a40c0bb`).
 
@@ -229,4 +229,5 @@ Di luar tim Claude: **Project Owner** memutuskan, menyetujui scope, menguji di R
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-10 | 0.1.1 | Header, catatan ekspor | Status UNDER_REVIEW selama PR #5 terbuka (status isi tetap PROPOSED). Catatan ekspor menjelaskan bahwa rujukan persetujuan Project Owner di laporan ini bersifat historis (sebelum DR-011). Isi laporan tidak berubah | Review Product Director pada PR #5 |
 | 2026-12-10 | 0.1.0 | Seluruh dokumen | Diekspor dari artifact Claude ke repo: tabel header, catatan ekspor, dan changelog ditambahkan; byline dihapus. Isi laporan tidak berubah | Fase 2, instruksi ChatGPT (DR-011) |

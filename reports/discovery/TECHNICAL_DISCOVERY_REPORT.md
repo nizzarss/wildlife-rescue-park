@@ -3,20 +3,20 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `reports/discovery/TECHNICAL_DISCOVERY_REPORT.md` |
-| Versi | 0.3.1 |
-| Status | PROPOSED |
+| Versi | 0.3.2 |
+| Status | UNDER_REVIEW selama PR #5 terbuka (DR-012); status isi tetap PROPOSED |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Idea Analyst dan Claude Builder |
-| Persetujuan | Belum ada. Menunggu review ChatGPT sesuai mandat Product Director (DR-011, PR governance #4) |
+| Persetujuan | Belum ada. Direview ChatGPT sebagai Product Director (DR-011) di PR #5 |
 | Terkait | DISC-D1 sampai DISC-D8; OD-02, OD-06, OD-09, OD-10; [Product Decision Pack](../../docs/product-decisions/PRODUCT_DECISION_PACK.md); [Stage A Feature Registry](../../docs/product-decisions/STAGE_A_FEATURE_REGISTRY.md); [Onboarding Report](../onboarding/ONBOARDING_REPORT.md) |
 
 > **Catatan ekspor (0.3.1):** dokumen ini diekspor dari artifact Claude v0.3 (10 Des 2026) ke repo pada Fase 2. Isinya tidak diubah, kecuali: judul diseragamkan, tabel header dan baris changelog ditambahkan, byline artifact dihapus, tautan artifact privat di bagian D diganti path repo, dan tabel pemeriksaan folder di D1 diberi kolom status setelah Fase 1. Singkatan `00`–`05 §x` merujuk ke file Project Bible di [`docs/project-bible/`](../../docs/project-bible/README.md).
 
 **Catatan versi v0.3 (10 Des 2026):** D1 ditambah hasil pemeriksaan referensi folder repo. D3, D4, D6, dan D7 diselaraskan dengan Product Decision Pack v0.3 (OD-02 opsi C, OD-06 hybrid socket + permukaan alami) dan Feature Registry v0.3 (kriteria replikasi ANIM-001/002 dan pemeriksaan ambang). Belum ada spike yang dijalankan, dan tidak ada temuan yang berstatus VERIFIED. Rinciannya di Changelog di akhir laporan.
 
-Riset dokumentasi untuk D1–D8 sudah selesai, tapi **belum ada satu pun spike yang dijalankan di Roblox Studio**. Semua temuan berasal dari dokumentasi resmi Roblox, dokumentasi Rojo, dan sumber komunitas yang diberi label; tidak ada yang berstatus VERIFIED. Lima investigasi bisa langsung masuk spike Studio tanpa menunggu keputusan Project Owner.
+Riset dokumentasi untuk D1–D8 sudah selesai, tapi **belum ada satu pun spike yang dijalankan di Roblox Studio**. Semua temuan berasal dari dokumentasi resmi Roblox, dokumentasi Rojo, dan sumber komunitas yang diberi label; tidak ada yang berstatus VERIFIED. Lima investigasi tidak bergantung pada open decision; spike-nya bisa dimulai setelah ChatGPT mengizinkan (DR-011) dan Project Owner menyediakan akses Roblox Studio.
 
-| # | Investigasi | Status | Butuh keputusan PO untuk spike? | Langkah berikut |
+| # | Investigasi | Status | Menunggu open decision untuk spike? | Langkah berikut |
 | --- | --- | --- | --- | --- |
 | D2 | Model konfigurasi data | Draf skema selesai | Tidak | Review skema oleh ChatGPT |
 | D4 | AI satwa dan beban server | Riset selesai | Tidak | Spike arsitektur A vs B |
@@ -60,7 +60,7 @@ Saat pemeriksaan v0.3, tim tidak mengubah file apa pun di repo; perubahan strukt
 
 ## D2. Model konfigurasi spesies dan habitat
 
-**Status: draf desain, tidak butuh keputusan PO untuk mulai.** Inti usulannya: semua aturan spesies dan habitat disimpan sebagai data, dan logika game hanya membaca data itu. Spesies baru cukup menambah data, tanpa menulis ulang logika.
+**Status: draf desain, tidak menunggu open decision untuk mulai.** Inti usulannya: semua aturan spesies dan habitat disimpan sebagai data, dan logika game hanya membaca data itu. Spesies baru cukup menambah data, tanpa menulis ulang logika.
 
 | Entitas | Field utama (draf) | Disimpan di |
 | --- | --- | --- |
@@ -189,16 +189,16 @@ Elemen dekoratif memakai `aestheticOnly = true` dan tidak membawa ecologicalTags
 
 **Usulan: semua spike dijalankan di place uji terpisah (misalnya "WRP-Spikes"), tidak di place utama, dan kodenya dianggap sekali pakai.** Setiap spike diberi batas waktu satu hari (REKOMENDASI) dan dilaporkan dengan template 02 §4. Hasil spike bukan fitur dan tidak berstatus VERIFIED.
 
-1. **Tanpa menunggu keputusan PO:** D4 (arsitektur A vs B), D5 (navmesh dahan dan graf kustom, rig placeholder), D6 (ukuran data dan session lock), D8 (dua varian kano), plus spike rig Motor6D vs skinned mesh sebagai bahan keputusan #10.
+1. **Tidak menunggu open decision:** D4 (arsitektur A vs B), D5 (navmesh dahan dan graf kustom, rig placeholder), D6 (ukuran data dan session lock), D8 (dua varian kano), plus spike rig Motor6D vs skinned mesh sebagai bahan keputusan #10.
 2. **Setelah keputusan #9:** D1 (alur repo ke Studio).
 3. **Setelah keputusan #6:** D3 (validator penempatan).
 4. **Setelah PO menetapkan perangkat uji baseline:** D7 (kepadatan hutan di mobile).
 
-Spike butuh Roblox Studio yang terbuka di komputer Project Owner dan persetujuan untuk memulai. Sumber dirujuk langsung di setiap bagian; semuanya diakses 10 Desember 2026.
+Setiap spike butuh izin ChatGPT sebagai Product Director untuk memulai (DR-011) dan Roblox Studio yang terbuka di komputer Project Owner. Sumber dirujuk langsung di setiap bagian; semuanya diakses 10 Desember 2026.
 
 ## Protokol spike D4, D5, D6, D8
 
-Keempat spike adalah **pekerjaan eksperimen terpisah**: dijalankan di place uji tersendiri, tidak menyentuh project utama, dan hasilnya tidak pernah berstatus VERIFIED. Protokol ini adalah draf dan menunggu persetujuan Project Owner sebelum dijalankan.
+Keempat spike adalah **pekerjaan eksperimen terpisah**: dijalankan di place uji tersendiri, tidak menyentuh project utama, dan hasilnya tidak pernah berstatus VERIFIED. Protokol ini adalah draf dan menunggu izin ChatGPT sebagai Product Director (DR-011) sebelum dijalankan.
 
 **Setup bersama:** place uji privat bernama "WRP-Spikes"; kode sekali pakai; versi Studio, spesifikasi PC, dan perangkat uji dicatat di setiap laporan.
 
@@ -221,6 +221,7 @@ Registry berisi 18 fitur Stage A: 17 fitur dari v0.2 ditambah RESCUE-001 sebagai
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | 0.3.2 | Header, ringkasan, D2, rencana dan protokol spike | Status UNDER_REVIEW selama PR #5 terbuka (status isi tetap PROPOSED). Izin spike diarahkan ke ChatGPT sesuai DR-011; Project Owner tetap menyediakan akses Studio dan perangkat. Kolom "Butuh keputusan PO" menjadi "Menunggu open decision". Tabel D1 tetap catatan historis sebelum DR-011. Tidak ada temuan teknis yang berubah | Review Product Director pada PR #5 |
 | 2026-12-10 | 0.3.1 | Header, D1, bagian D | Diekspor dari artifact v0.3 ke repo: tabel header dan catatan ekspor ditambahkan; byline dihapus; tabel pemeriksaan folder di D1 diberi kolom status setelah Fase 1; tautan artifact privat ke registry diganti path repo. Tidak ada temuan teknis yang berubah | Fase 2, instruksi ChatGPT (DR-011) |
 | 10 Des 2026 | v0.3 | D1 | Hasil pemeriksaan referensi folder repo ditambahkan (7 temuan) | Review: struktur repo dengan README.md dan docs/ di root |
 | 10 Des 2026 | v0.3 | D3 | Aturan validasi memakai mode socket atau permukaan alami | Decision Pack v0.3, OD-06 |

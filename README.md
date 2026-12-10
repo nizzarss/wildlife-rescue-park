@@ -26,7 +26,7 @@ Repository resmi dokumentasi dan pengembangan **Wildlife Rescue Park** (judul ke
 | [Agent Responsibility Matrix](docs/AGENT_RESPONSIBILITY_MATRIX.md) | Peran, RACI, dan hak mengubah status |
 | [Change Management](docs/CHANGE_MANAGEMENT.md) | Jenis perubahan, changelog, decision log, revisi |
 
-**Dokumen kerja tim Claude — status PROPOSED, semua fitur PROPOSED**
+**Dokumen kerja tim Claude — status isi PROPOSED, semua fitur PROPOSED**
 
 | File | Isi |
 |---|---|
