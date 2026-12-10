@@ -26,6 +26,16 @@ Repository resmi dokumentasi dan pengembangan **Wildlife Rescue Park** (judul ke
 | [Agent Responsibility Matrix](docs/AGENT_RESPONSIBILITY_MATRIX.md) | Peran, RACI, dan hak mengubah status |
 | [Change Management](docs/CHANGE_MANAGEMENT.md) | Jenis perubahan, changelog, decision log, revisi |
 
+**Dokumen kerja tim Claude — status PROPOSED, semua fitur PROPOSED**
+
+| File | Isi |
+|---|---|
+| [Onboarding Report](reports/onboarding/ONBOARDING_REPORT.md) | Hasil onboarding tim Claude terhadap Project Bible (potret repo commit `a40c0bb`) |
+| [Technical Discovery Report](reports/discovery/TECHNICAL_DISCOVERY_REPORT.md) | Riset teknis D1–D8 dan protokol spike; belum ada spike yang dijalankan |
+| [Product Decision Pack](docs/product-decisions/PRODUCT_DECISION_PACK.md) | Perbandingan opsi dan rekomendasi untuk OD-02, OD-05, OD-06, OD-09, OD-10 |
+| [Stage A Feature Registry](docs/product-decisions/STAGE_A_FEATURE_REGISTRY.md) | 18 fitur Stage A dengan acceptance criteria; [XLSX](docs/product-decisions/STAGE_A_FEATURE_REGISTRY.xlsx) dan CSV per tab |
+| [Biological Research Report](docs/research/BIOLOGICAL_RESEARCH_REPORT.md) | Riset bersumber orangutan Kalimantan dan bekantan |
+
 **Laporan**
 
 | File | Isi |
