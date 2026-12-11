@@ -1,8 +1,8 @@
 # WILDLIFE RESCUE PARK — PRODUCT BIBLE
 
 **Document ID:** WRP-PB-001  
-**Version:** 1.1  
-**Last updated:** 10 December 2026  
+**Version:** 1.2  
+**Last updated:** 12 December 2026  
 **Status:** Living source of truth — approved product direction, requirements, implementation guidance, and change history  
 **Project repository:** https://github.com/nizzarss/wildlife-rescue-park
 
@@ -625,7 +625,7 @@ This register defines the full areas that the Product Bible must eventually cove
 | QA and acceptance | PARTIAL | Test matrix, regression, device coverage, performance budgets, release gates, bug severity |
 | Live operations and updates | OPEN | Event cadence, new content process, seasonal updates, compatibility and rollback |
 | Localization | OPEN | Supported languages, terminology glossary, translation workflow, UI text constraints |
-| Roadmap and release planning | PARTIAL | Milestones, dependencies, MVP definition, gates, delivery evidence, post-launch plans |
+| Roadmap and release planning | DEFINED / PARTIAL | Phase sequence and gates are defined in Section 19; detailed estimates, capacity, and release dates remain open |
 
 ### 18.1 System-spec template
 
@@ -681,5 +681,505 @@ Each requirement should have a status and, when practical, a link to its impleme
 
 ---
 
-**End of Product Bible v1.1**  
+# 19. End-to-end development workflow and production stages
+
+**Purpose:** Define the recommended sequence for building Wildlife Rescue Park from its current prototype through a stable launch and ongoing content operation. This is the canonical production workflow. It does not claim that future phases are already funded, staffed, implemented, or scheduled.
+
+## 19.1 How to read and apply the roadmap
+
+- The phase sequence expresses dependencies and recommended order, not fixed calendar dates.
+- A phase is not complete because code exists or an agent reports that work is finished. It is complete only when its deliverables, tests, evidence, and acceptance gate have been reviewed.
+- Work may overlap only when dependencies are understood and the Product Director explicitly scopes the parallel work.
+- Each phase should be split into small tasks and reviewable checkpoints. Avoid large, vague assignments such as “build the whole game.”
+- Use one representative feature to validate a system before mass-producing content.
+- The Product Bible records product intent and acceptance conditions. Technical design documents may hold implementation detail, but must link back to this Bible and must not contradict it.
+- Scope should be reduced before quality gates are skipped. A smaller proven feature is preferable to a large unverified feature.
+
+### Phase completion states
+
+| State | Meaning |
+|---|---|
+| NOT STARTED | No authorized implementation work has begun. |
+| READY | Scope, dependencies, acceptance criteria, and resources are sufficiently clear. |
+| IN PROGRESS | Authorized work is underway. |
+| BLOCKED | A dependency, decision, technical issue, or access requirement prevents progress. |
+| READY FOR REVIEW | Agent submitted evidence and claims the acceptance criteria are met. |
+| ACCEPTED | Product Director reviewed the evidence and accepted the defined scope. |
+| REJECTED / REWORK | Evidence reveals a material gap; corrections are required. |
+| DEFERRED | Deliberately moved to a later phase without pretending it is complete. |
+
+Only use ACCEPTED after review. An implementation may be technically merged and still not be accepted as a product feature.
+
+## 19.2 Roadmap overview
+
+| Phase | Name | Main result | Gate |
+|---|---|---|---|
+| 0 | Product governance and scope control | One controlled vision, requirements, decisions, and change history | Scope and authority are clear |
+| 1 | Product discovery and game design | Playable loop, system designs, UX flows, initial content scope | PO/Director accepts the design baseline |
+| 2 | Technical pre-production | Proven development pipeline, architecture decisions, data and performance strategy | Critical technical risks have tested answers |
+| 3 | Prototype Build 0.1 — environment and asset proof | A representative sanctuary environment and one validated tree asset pipeline | Environment/asset evidence accepted |
+| 4 | Core interaction and camera foundation | Reliable avatar exploration and free-camera building foundation | Player can navigate and switch modes reliably |
+| 5 | Habitat Builder vertical slice | Player can author, validate, save, and revisit a small habitat layout | One complete build workflow passes tests |
+| 6 | Wildlife vertical slice | One species behaves and responds to habitat and welfare needs | One complete animal-care loop is convincing and stable |
+| 7 | Rescue and rehabilitation vertical slice | Expedition leads to rescue, rehabilitation, and habitat/release decision | One complete conservation loop works |
+| 8 | Sanctuary management and progression MVP | Resources, research, levels, reputation, and core management connect | The core game loop has understandable progression |
+| 9 | Visitor, education, and recreation MVP | Visitors use safe routes and meaningful nature/education facilities | Visitor layer works without harming animal welfare |
+| 10 | Content production and expansion | More species, biome content, objects, and mission variations | New content passes reusable content standards |
+| 11 | Alpha integration and quality hardening | Integrated game with persistence, security, performance, and regression coverage | Alpha acceptance checklist passes |
+| 12 | Beta, release preparation, and launch | Accessible, understandable, stable release candidate and launch package | Release go/no-go approved |
+| 13 | Live operations and ongoing development | Safe updates, monitoring, fixes, events, and new content | Each release passes its own change and QA gates |
+
+## 19.3 Phase 0 — Product governance and scope control
+
+**Purpose:** Prevent vision drift, duplicated work, and unreviewed implementation.
+
+### Activities
+1. Maintain this Product Bible and its decision history.
+2. Keep approved decisions, Director guidance, proposals, and open questions visibly separate.
+3. Assign requirement IDs to meaningful requirements.
+4. Create a task brief before agent implementation.
+5. Define the current milestone and explicitly list what is outside scope.
+6. Review risks, dependencies, and available development capacity.
+7. Maintain a single current status for each checkpoint and system.
+
+### Required outputs
+- Current Product Bible.
+- Decision log and requirement traceability.
+- Milestone/task brief.
+- Open-question and risk register.
+- Current project status with links to evidence and PRs.
+
+### Acceptance gate
+No implementation task begins without a known scope, owner/agent, relevant requirements, expected output, and review method. High-impact or irreversible actions remain subject to PO approval.
+
+**Lifecycle:** Continuous throughout the project.
+
+## 19.4 Phase 1 — Product discovery and game design
+
+**Purpose:** Turn the approved vision into testable player experiences before implementing a large amount of content.
+
+### Activities
+1. Define target audience, play session expectations, and the first-session experience.
+2. Map the main player journey: arrive, learn, build, rescue, rehabilitate, care, manage, research, and expand.
+3. Create flow diagrams for the main menus, HUD, sanctuary navigation, Build Mode, animal profile, mission briefing, expedition, and rehabilitation.
+4. Write functional specifications for the core systems.
+5. Define a minimum playable release (MPR) — the smallest integrated version that proves the game is fun and understandable.
+6. Maintain a prioritization list: must-have, should-have, later, and explicitly out of scope.
+7. Review the design for conservation consistency, accessibility, and mobile usability.
+
+### Required outputs
+- Player journey and gameplay loop.
+- UX/UI flow and low-fidelity wireframes.
+- Initial system specifications.
+- MPR scope and non-goals.
+- Acceptance criteria for the next prototype.
+
+### Acceptance gate
+The team can explain what the player does in the first session, what the central repeatable loop is, what makes this game distinct, and which features are deliberately deferred.
+
+**Important:** Concept art and generated map illustrations are references, not final production specifications or fixed layouts.
+
+## 19.5 Phase 2 — Technical pre-production and pipeline proof
+
+**Purpose:** Discover high-risk technical constraints early, before mass asset creation or complex systems depend on untested assumptions.
+
+### Activities
+1. Confirm the Roblox Studio project structure, version-control workflow, naming conventions, and backup/recovery process.
+2. Document how source code and Studio-authored content are synchronized. Keep Rojo disconnected until a scoped test proves the intended workflow and the Director authorizes adoption.
+3. Validate one Blender-to-Roblox asset export path and preserve editable source assets.
+4. Establish asset budgets and measurement practices: geometry, triangles, materials, textures, collisions, file sizes, and in-game performance.
+5. Make a technical design proposal for player data, saved sanctuary layouts, and recovery from interrupted saves.
+6. Identify multiplayer ownership and permissions requirements before designing shared-world data or collaboration features. The final multiplayer model remains open until a PO decision is recorded.
+7. Establish a test place and repeatable Studio test procedure.
+8. Identify PC and mobile performance targets and define how they will be measured; do not invent target numbers without profiling evidence.
+
+### Required outputs
+- Technical architecture note.
+- Repository and project workflow instructions.
+- Tested asset import/export sample.
+- Asset budget and measurement template.
+- Save/persistence proposal and risk assessment.
+- PC/mobile test plan.
+- Toolchain decision log.
+
+### Acceptance gate
+The team can reliably create, version, import, test, and recover a small representative asset/project change. High-risk unknowns are either proven with evidence or explicitly accepted as risks.
+
+## 19.6 Phase 3 — Prototype Build 0.1: environment and asset proof
+
+**Purpose:** Validate the visual foundation, spatial layout, and first repeatable natural-asset pipeline. This is the phase currently underway in the recorded project status.
+
+### Scope
+- One Borneo-inspired lowland tropical rainforest and freshwater riverine environment.
+- Basic sanctuary blockout and circulation.
+- Representative visitor routes and key natural landmarks.
+- Protected habitat areas conceptually separated from visitor circulation.
+- One tropical tree asset test created through the proposed Blender pipeline.
+- No mass production of trees, animals, buildings, or biome variants yet.
+
+### Checkpoints
+**Checkpoint 0 — Preflight**
+- Confirm Studio project and branch.
+- Confirm required tools and access.
+- Record baseline project state and risks.
+- No broad asset creation.
+
+**Checkpoint 1 — Spatial blockout**
+- Validate the scale and broad relationships of forest, river, paths, bridge/boardwalk, dock, spawn, observation area, and protected areas.
+- Test character traversal and basic pathfinding.
+- Provide Studio screenshots and a concise build report.
+
+**Checkpoint 2 — One Blender tree asset**
+- Create one representative tropical tree, not a collection.
+- Preserve the Blender source file and any procedural script.
+- Export and import to Studio.
+- Measure scale, near/far silhouette, materials, triangle/polygon count, collision, file size, and observed performance.
+- Test visual consistency against the Stylized Natural Realism direction.
+- Record any pipeline limitations.
+
+**Checkpoint 3 — Environment refinement**
+- Authorized only after Checkpoint 2 evidence is reviewed and accepted.
+- Improve vegetation layering, canopy, understory, riverbank variation, path readability, lighting, and performance.
+- Do not expand into unrelated systems.
+
+### Required outputs
+- Screenshots from actual Roblox Studio.
+- Build report with measurements and known limitations.
+- Source asset and exported test asset.
+- Reproducible creation/import instructions.
+- Commit SHA and changed-file list.
+
+### Acceptance gate
+Checkpoint acceptance is scoped. For example, accepting spatial layout does not mean visual quality, performance, or the entire environment is accepted.
+
+### Recorded status as of 12 December 2026
+- Checkpoint 1 was accepted for **spatial layout only**, not final visual quality.
+- Checkpoint 2 (one Blender tropical-tree test) was authorized; completion and acceptance must be confirmed from submitted evidence.
+- Checkpoint 3 has not been authorized in the recorded status.
+- Rojo 7.7.0 is installed in Studio but remains disconnected; do not sync/activate blindly.
+- FPS, MicroProfiler, and Android performance have not yet been recorded as validated.
+- Known environment gaps include repetitive placeholder trees, incomplete canopy, missing understory, uniform riverbanks, path-contrast work, and unmeasured performance/lighting.
+
+This status must be updated only when fresh evidence is reviewed.
+
+## 19.7 Phase 4 — Core interaction and camera foundation
+
+**Purpose:** Make it comfortable to inhabit the sanctuary before adding complex building and animal systems.
+
+### Activities
+1. Implement reliable avatar movement and third-person Exploration Mode.
+2. Implement the free camera for Build Mode independently of the avatar.
+3. Preserve avatar location and restore it on exit from Build Mode.
+4. Implement camera pan, zoom, rotate/orbit, and collision/obstruction handling.
+5. Provide Overview, Design, and Precision views.
+6. Provide context-aware interaction prompts for facilities and objects.
+7. Prototype the PC input scheme and mobile touch controls.
+8. Test transitions, input conflicts, and camera readability.
+
+### Required outputs
+- Playable camera/movement prototype.
+- Controls specification for PC and mobile.
+- Test evidence covering camera transitions and common edge cases.
+
+### Acceptance gate
+A player can explore naturally, enter Build Mode, inspect the land from useful angles, exit Build Mode, and resume from the preserved avatar position without losing control or becoming stuck. Mobile usability must be demonstrated, not assumed.
+
+## 19.8 Phase 5 — Habitat Builder vertical slice
+
+**Purpose:** Prove the central creative promise: players can design their own habitat rather than being forced into a fixed layout.
+
+### Minimum vertical-slice scope
+- A buildable plot with clear boundaries.
+- A small terrain-shaping toolkit with safe limits.
+- A representative set of terrain, vegetation, rocks, water/landscape, shelter, enrichment, boundary, and path objects.
+- Placement preview with green/yellow/red status.
+- Select, move, rotate, remove, and supported elevation adjustment.
+- Collision and boundary checks.
+- Habitat zone and player-authored layout support.
+- Save and reload the test layout.
+- Clear error messages and guidance.
+
+### Validation rules
+- Hard failures block invalid placement.
+- Non-critical quality issues warn but can remain editable.
+- Essential animal welfare requirements are checked before assigning an animal, not merely when placing decorative objects.
+- Validation must be consistent and resistant to client-side manipulation.
+
+### Required outputs
+- Builder interaction specification.
+- Object catalog sample and metadata format.
+- Placement-validation rule set.
+- Saved-layout prototype.
+- PC/mobile test evidence.
+- Performance profile for a representative built area.
+
+### Acceptance gate
+A player can independently create a small habitat from an initially unarranged plot, revise the design, understand validation feedback, save it, leave, and return without the layout being corrupted. A second player/test account or fresh session should verify persistence if the chosen architecture supports it.
+
+## 19.9 Phase 6 — Wildlife vertical slice
+
+**Purpose:** Prove that animals feel like living wildlife with species-specific needs, rather than static decorations.
+
+### Activities
+1. Select one representative first species for implementation based on product value, asset feasibility, and behavior complexity. The initial candidate list includes Bornean orangutan and bekantan, but the first implementation choice must be recorded rather than assumed.
+2. Create an animal data profile: habitat needs, food, shelter, enrichment, space, and welfare conditions.
+3. Implement a small, readable behavior set: idle, move, rest, eat, explore, and species-specific signature behavior as appropriate.
+4. Implement basic navigation and obstacle handling.
+5. Implement health and welfare states with understandable indicators.
+6. Connect the animal to Habitat Builder compatibility checks.
+7. Create an animal profile and contextual care interactions.
+8. Test overcrowding, missing needs, inaccessible areas, and recovery after environment changes.
+
+### Required outputs
+- One functional species model and animations.
+- Species profile and needs data.
+- Behavior/AI state specification.
+- Welfare feedback UI.
+- Habitat compatibility tests.
+- Performance and navigation evidence.
+
+### Acceptance gate
+One animal can inhabit a valid habitat, show recognizable behavior, respond to its environment and needs, navigate reliably, and present clear welfare feedback. The system must support future species through data-driven extension rather than a one-off hard-coded implementation.
+
+## 19.10 Phase 7 — Rescue and rehabilitation vertical slice
+
+**Purpose:** Connect exploration to meaningful conservation outcomes.
+
+### Activities
+1. Create a mission briefing and rescue opportunity flow.
+2. Build one reusable expedition map based on the initial Borneo context.
+3. Implement one complete rescue mission type first.
+4. Add search/discovery clues and a clear mission objective.
+5. Implement safe rescue interaction and transport/return flow.
+6. Bring the animal into a rehabilitation assessment state.
+7. Implement the initial assessment, quarantine/treatment where required, recovery progress, and readiness.
+8. Check whether the sanctuary has capacity and a suitable habitat before placement.
+9. Record a rescue history and outcome.
+10. Keep release-to-wild or transfer outcomes as separate designs to be specified before implementation.
+
+### Required outputs
+- Mission flow and mission-state model.
+- Expedition blockout.
+- Rescue interaction prototype.
+- Rehabilitation UI and state model.
+- End-to-end rescue test report.
+
+### Acceptance gate
+A player can receive a mission, travel to the expedition map, complete a rescue, return to the sanctuary, rehabilitate the animal, and reach a valid next outcome without bypassing welfare or capacity rules.
+
+## 19.11 Phase 8 — Sanctuary management and progression MVP
+
+**Purpose:** Make the sanctuary a coherent management game rather than a sequence of disconnected features.
+
+### Activities
+1. Define the basic operational resources and their sources/sinks.
+2. Implement Coins for construction and operational purchases.
+3. Implement an initial Research Points loop for knowledge and content unlocking.
+4. Implement Sanctuary XP/Level for broad development milestones.
+5. Implement Conservation Reputation for transfer and partnership opportunities.
+6. Create essential management panels for animals, habitats, supplies, and facilities.
+7. Add a small set of goals, tasks, and progression rewards.
+8. Ensure rewards do not encourage overcrowding, neglect, or harmful shortcuts.
+9. Verify persistence, exploit resistance, and balance assumptions.
+
+### Required outputs
+- Economy and progression specification.
+- Basic management UI.
+- Resource event and transaction log.
+- Initial progression and unlock table.
+- Playtest feedback and balance notes.
+
+### Acceptance gate
+A new player can understand how to earn and spend the core resources, why progression is happening, and what useful next goal to pursue. No currency should have an unclear or duplicate purpose.
+
+## 19.12 Phase 9 — Visitor, education, and recreation MVP
+
+**Purpose:** Add a meaningful public-facing sanctuary layer without undermining animal welfare.
+
+### Activities
+1. Implement basic visitor arrival and safe navigation.
+2. Add one information/education point and one observation location.
+3. Add basic visitor satisfaction or feedback if it supports clear player decisions.
+4. Implement limited service revenue only where it supports the intended economy.
+5. Ensure visitor paths cannot cross restricted habitat boundaries.
+6. Measure performance under a representative visitor load.
+7. Keep nature-based attractions (boardwalks, observation platforms, canopy walkways) aligned with conservation identity.
+
+### Required outputs
+- Visitor flow and route rules.
+- Basic education/observation facilities.
+- Safety validation.
+- Visitor feedback and economy test.
+- Performance evidence.
+
+### Acceptance gate
+Visitors create useful activity and visual life, routes remain safe, and the player does not gain an incentive to compromise animal welfare.
+
+## 19.13 Phase 10 — Content production and expansion
+
+**Purpose:** Expand breadth only after the core systems can support it.
+
+### Activities
+1. Define reusable biome content packages: terrain, vegetation, environmental rules, objects, wildlife compatibility, audio, and lighting.
+2. Define reusable species packages: model, rig, animation, behavior, needs, habitat rules, sound, UI profile, and tests.
+3. Create additional rescue mission variations using validated mission systems.
+4. Add transfers and partnerships when reputation and capacity systems are stable.
+5. Add additional biome zones progressively. Unlocking a zone grants content access; the player still designs its layout.
+6. Build content validation checklists and asset budgets.
+7. Avoid scaling asset quantity faster than the team's ability to test and optimize it.
+
+### Required outputs
+- Biome specification and content pack.
+- Species specification and content pack.
+- Mission variations.
+- Updated compatibility matrix.
+- Updated budget/performance report.
+
+### Acceptance gate
+New content integrates with existing builder, welfare, rescue, UI, and progression systems without bespoke exceptions that create unmaintainable code or break old saves.
+
+## 19.14 Phase 11 — Alpha integration and quality hardening
+
+**Purpose:** Verify that all MVP systems work together as one game.
+
+### Focus areas
+- Full first-session onboarding.
+- Complete build → rescue → rehabilitation → care → management loop.
+- Persistence and recovery after disconnect/rejoin.
+- Server authority and exploit resistance.
+- Multiplayer and permissions according to the PO-approved model.
+- PC and mobile usability.
+- Performance profiling, memory, streaming, physics, pathfinding, and UI responsiveness.
+- Accessibility and clear feedback.
+- Regression testing across old and newly saved sanctuaries.
+- Bug triage by severity and player impact.
+
+### Required outputs
+- Integrated alpha build.
+- Test matrix and regression suite.
+- Performance report on supported devices.
+- Save migration and recovery tests.
+- Known-issues list.
+- Alpha acceptance report.
+
+### Acceptance gate
+No unresolved critical data-loss, exploit, safety, or progression-blocking defect. Core game loop can be completed repeatedly, and tested device performance is acceptable against targets defined from actual profiling.
+
+## 19.15 Phase 12 — Beta, release preparation, and launch
+
+**Purpose:** Prepare a release that players can understand, access, and trust.
+
+### Activities
+1. Conduct structured external playtests with clear feedback questions.
+2. Fix high-impact usability and stability issues.
+3. Finalize onboarding, help, controls, settings, and accessibility basics.
+4. Verify game permissions, moderation, privacy, and platform requirements.
+5. Prepare icon, thumbnails, description, screenshots, and update notes.
+6. Verify save compatibility and rollback/recovery plan.
+7. Confirm monetization boundaries and purchase behavior, if any monetization has been approved.
+8. Make a release go/no-go decision based on evidence, not optimism.
+
+### Required outputs
+- Beta test summary.
+- Release candidate.
+- Final QA and platform compliance checklist.
+- Store/publication assets.
+- Support and rollback plan.
+- Release notes.
+
+### Acceptance gate
+A first-time player can understand the premise and first goal; core features work; known issues are documented; persistence and performance have been tested; required publication checks pass; release is explicitly authorized.
+
+## 19.16 Phase 13 — Live operations and ongoing development
+
+**Purpose:** Maintain trust and improve the game after launch without destabilizing existing player sanctuaries.
+
+### Activities
+1. Monitor crashes, errors, save failures, performance, and player-reported issues.
+2. Triage defects before adding large new features.
+3. Use small controlled releases and rollback plans.
+4. Keep save-data migrations backward-compatible where feasible.
+5. Add species, biome content, missions, facilities, and seasonal activities only after their dependencies are ready.
+6. Publish clear change notes.
+7. Review privacy-aware gameplay metrics and feedback.
+8. Update this Product Bible and related system specifications whenever the PO approves a material change.
+
+### Acceptance gate
+Every update has a scope, test plan, data compatibility review, release notes, and rollback or mitigation path.
+
+## 19.17 Cross-phase rules
+
+These rules apply to every phase:
+
+### A. Definition of Ready
+A task is ready only when it has:
+- A clear player-facing purpose.
+- Relevant Product Bible decision/requirement IDs.
+- Bounded scope and explicit non-goals.
+- Known dependencies and risks.
+- Acceptance criteria.
+- A named owner/agent.
+- Required evidence and review checkpoint.
+
+### B. Definition of Done
+A task is not done until:
+- The implementation matches the approved scope.
+- Tests are performed and results are recorded.
+- Evidence is attached or linked.
+- Known gaps and risks are disclosed.
+- Documentation is updated where behavior or requirements changed.
+- The relevant reviewer accepts it.
+
+### C. Checkpoint review packet
+For implementation checkpoints, require:
+1. Branch and commit SHA.
+2. Changed-file list.
+3. Screenshots or short recordings when visual behavior matters.
+4. Test steps and results.
+5. Measured numbers when making performance or scale claims.
+6. Known issues and deviations.
+7. Clear statement of what is complete versus not complete.
+
+### D. Product and technical decision boundaries
+- Agents may decide implementation details within a bounded approved task.
+- The Product Director may approve routine, reversible decisions within the delegated authority.
+- Changes to product pillars, core gameplay loop, player ownership model, monetization direction, major platform/publication decisions, spending, deletion of important data, and other high-impact or irreversible choices require PO approval.
+- No agent may silently change approved Product Bible content.
+- A tool, code file, PR merge, or screenshot does not by itself prove the feature is accepted.
+
+### E. Evidence and honesty
+- Never report untested behavior as working.
+- Distinguish Studio test evidence from assumptions or generated concept art.
+- Do not claim mobile performance, persistence, multiplayer behavior, or server security is verified without a corresponding test.
+- Record the exact test environment and limitations.
+
+## 19.18 Current next-step sequence
+
+Based on the latest recorded project state, the immediate order is:
+
+1. **Finish Checkpoint 2 evidence:** complete the one-tree Blender-to-Studio test and submit source, export, metrics, screenshots, commit SHA, and limitations.
+2. **Product Director review:** accept, request corrections, or reject the asset pipeline test based on evidence.
+3. **Only after Checkpoint 2 is accepted:** authorize Checkpoint 3 to refine the environment.
+4. **In parallel only if explicitly scoped:** detail the next technical pre-production decisions, especially persistence/save architecture and the PC/mobile camera/build input prototype.
+5. **After the environment and pipeline are sufficiently proven:** move to the core interaction/camera foundation, then the Habitat Builder vertical slice.
+6. Do not jump to multi-species production, many biome packs, or a full economy before the builder and one wildlife loop are proven.
+
+This is a recommended sequence, not a claim that these future tasks have already been authorized or completed. The current approved checkpoint authority remains the controlling instruction.
+
+## 19.19 Workflow change control
+
+If the PO changes a milestone, feature priority, or acceptance condition:
+1. Record the instruction and date.
+2. Identify impacted phases and dependencies.
+3. Update the roadmap and affected system requirements.
+4. Explain whether the change adds scope, removes scope, or changes sequence.
+5. Increment the Product Bible version.
+6. Preserve the previous decision and version history.
+7. Notify Claude/agents of the new version and explicitly state which task briefs are superseded.
+
+---
+
+**End of Product Bible v1.2**  
+This document remains the canonical living source of truth. All future implementation must follow the approved vision, current phase, authorized checkpoint, and versioned requirements.
+  
 This document must be maintained as the living source of truth. Every approved PO instruction affecting the game must be reflected in the relevant specification and change history. Never silently overwrite the meaning of an earlier approved decision.
