@@ -678,6 +678,7 @@ Each requirement should have a status and, when practical, a link to its impleme
 |---|---|---|---|
 | 1.0 | 10 Dec 2026 | Initial product foundation covering vision, approved core decisions, sanctuary, builder, rescue, welfare, camera, UI, progression, prototype context, and agent rules | PO selections and Product Director's consolidated specification |
 | 1.1 | 10 Dec 2026 | Added mandatory living-document governance, canonical-source rules, update workflow, detail/evidence standards, full-system coverage register, requirement traceability, and versioning policy | Explicit PO instruction to continuously update and comprehensively maintain this document |
+| 1.2 | 12 Dec 2026 | Added the phase-based development workflow from product governance and discovery through pre-production, Prototype Build 0.1, vertical slices, alpha, beta, launch, and live operations; defined gates, deliverables, readiness/completion rules, and immediate next steps | PO request for a complete game development workflow; Product Director sequencing recommendation |
 
 ---
 
@@ -1181,5 +1182,3 @@ If the PO changes a milestone, feature priority, or acceptance condition:
 
 **End of Product Bible v1.2**  
 This document remains the canonical living source of truth. All future implementation must follow the approved vision, current phase, authorized checkpoint, and versioned requirements.
-  
-This document must be maintained as the living source of truth. Every approved PO instruction affecting the game must be reflected in the relevant specification and change history. Never silently overwrite the meaning of an earlier approved decision.
