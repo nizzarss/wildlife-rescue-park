@@ -3,7 +3,7 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `reports/prototype-build-0.1/checkpoint-2/CP2_REPORT.md` |
-| Versi | 0.1.0 |
+| Versi | 0.2.0 |
 | Status | PROPOSED (laporan checkpoint, menunggu evaluasi Product Director) |
 | Tanggal | 2026-12-10 |
 | Penanggung jawab | Claude Assistant Manager |
@@ -14,7 +14,7 @@
 
 Satu pohon kanopi hutan dataran rendah Borneo sudah dibuat di Blender lewat script Python, diekspor ke FBX, diunggah sebagai aset uji, lalu ditempatkan dan diuji di place prototipe (file lokal, tidak di-publish). Pohon versi 2 punya batang yang condong dan meruncing, banir papan (plank buttress), percabangan yang membelah menjadi tiga dahan utama, serta tajuk asimetris dari gumpalan daun berlapis. Total 6.756 segitiga dalam empat mesh.
 
-Tidak ada variasi pohon tambahan yang dibuat dan pekerjaan tidak lanjut ke Checkpoint 3. FPS, MicroProfiler, memori, dan performa perangkat mobile belum terukur secara sah (lihat bagian 7), jadi laporan ini tidak menyatakan target performa terpenuhi.
+Tidak ada variasi pohon tambahan yang dibuat dan pekerjaan tidak lanjut ke Checkpoint 3. Pada 2026-12-13 performa diukur di Play mode dengan jendela Studio aktif (bagian 7 dan [CP2_REVIEW_PACKET](CP2_REVIEW_PACKET.md)). MicroProfiler dan perangkat Android masih belum terukur, jadi laporan ini tidak menyatakan target mobile terpenuhi.
 
 ## 2. Bukti visual
 
@@ -117,9 +117,9 @@ Catatan proses: izin MCP Studio ternyata berlaku per place. Project Owner menyal
 | Collision | Raycast dan PathfindingService di Edit mode | Mesh tidak bertabrakan (`CanCollide` dan `CanQuery` false). Batang memakai collider silinder tak terlihat (tinggi 16, diameter 3,6 stud). Raycast horizontal mengenai collider; raycast dari atas menembus tajuk sampai terrain. Jalur melintasi pohon melingkar 5,2 stud dari sumbu batang, dan agen bisa berjalan di bawah tajuk. **Banir belum punya collision**, jadi avatar bisa menembus sirip |
 | Jumlah segitiga | Hitungan Blender setelah modifier | 6.756 total (bagian 5) |
 | Ukuran file | Ukuran di disk | FBX 268 KB, .blend 292 KB, script 8,7 KB; place naik dari 153.480 menjadi 159.570 B |
-| Performa setelah ditempatkan | Interval frame dari `RenderStepped` di Edit mode, tanpa pohon / 1 pohon / 1 + 59 salinan sementara (±405 ribu segitiga) | **Tidak sah sebagai ukuran FPS.** Ketiga kondisi sama-sama ±66,7 ms per frame (±15 FPS) karena Studio membatasi render saat jendelanya tidak aktif. `RenderGPUFrameTime` dan memori per tag terbaca 0 di Edit mode. Memori total proses naik ±2 MB untuk 1 pohon dan ±7 MB untuk 60 pohon, tapi angka ini bercampur noise. Salinan sementara sudah dihapus dan sudah dicek tidak tersisa |
+| Performa setelah ditempatkan | Pengukuran pertama (2026-12-10) di Edit mode tidak sah: Studio membatasi render ke ±15 FPS saat jendelanya tidak aktif. Diukur ulang 2026-12-13 di Play mode, sisi Client, jendela aktif, PC Project Owner, salinan place kondisi CP2 | Tanpa pohon 56,1 FPS; 1 pohon 56,3 FPS (tidak berbeda terukur); tampak luas dengan 1 pohon 52,8 FPS; **dengan 60 pohon 34,7 FPS (luas) dan 29,9 FPS (dekat)**. Biaya render per pohon cukup besar untuk penggunaan massal. Rincian di [CP2_REVIEW_PACKET §F](CP2_REVIEW_PACKET.md#f-testing-results) |
 
-Yang masih perlu diukur: FPS dan MicroProfiler di Play mode dengan jendela Studio aktif, memori per kategori, dan uji di perangkat Android. Pengukuran ini perlu Project Owner atau perangkat yang tersedia.
+Yang masih perlu diukur: MicroProfiler, memori per kategori (tag mesh tetap 4,84 MB; memori total proses terlalu noisy), dan uji di perangkat Android.
 
 ## 8. Temuan tambahan
 
@@ -157,4 +157,5 @@ Di Play mode pada CP1, `character_navigation` tetap berhasil melewati titik-titi
 
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
+| 2026-12-13 | 0.2.0 | Header, 1, 7 | Hasil performa Play mode menggantikan pengukuran Edit mode yang tidak sah | Development Directive PB v1.2: lengkapi bukti CP2 tanpa mengulang pekerjaan |
 | 2026-12-10 | 0.1.0 | Semua | Laporan pertama Checkpoint 2 | Hasil satu pohon Blender siap dievaluasi Product Director |
