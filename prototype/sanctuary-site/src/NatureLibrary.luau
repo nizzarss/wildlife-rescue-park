@@ -63,7 +63,15 @@ function Lib.Build(imported: Instance)
 	local byVar = {}
 	for _, d in imported:GetDescendants() do
 		if d:IsA("MeshPart") then
-			local var, layer = d.Name:match("^(%w+)_(%w+)$")
+			-- The importer names a MeshPart after the mesh data (BeringinA_Trunk) and its parent
+			-- Model after the Blender object (BeringinA_Wood or BoulderL_Rock_Node). The object
+			-- name carries the layer, so it wins when the parent has one.
+			local key = d.Name
+			local parentName = d.Parent and d.Parent.Name:gsub("_Node$", "") or ""
+			if parentName:match("^%w+_%w+$") then
+				key = parentName
+			end
+			local var, layer = key:match("^(%w+)_(%w+)$")
 			if var and Lib.Spec[var] then
 				byVar[var] = byVar[var] or {}
 				byVar[var][layer] = d

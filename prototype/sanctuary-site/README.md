@@ -3,7 +3,7 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `prototype/sanctuary-site/README.md` |
-| Versi | 0.1.0 |
+| Versi | 0.2.0 |
 | Status | PROPOSED |
 | Tanggal | 2026-12-13 |
 | Penanggung jawab | Claude Assistant Manager |
@@ -28,6 +28,8 @@ Generator ini berdiri sendiri. Generator World Foundation (`prototype/world-foun
 | `src/SiteVegetation.luau` | Hutan dunia di sekeliling lahan (tidak bisa diubah) dan tumbuhan alami di lahan pemain (bertanda `NaturalId`, `Editable`) |
 | `src/SiteLighting.luau` | Pagi tropis lembap, atmosfer, awan, warna air, dan warna material terrain |
 | `src/SiteMain.luau` | Titik masuk |
+| `src/NatureLibrary.luau` | Paket Alam 01 prosedural (aset Roblox 84335552103210) menjadi `ServerStorage.WRP_NatureLibrary`: warna dan material per layer, collider, atribut katalog |
+| `src/ThirdPartyLibrary.luau` | 26 aset pihak ketiga yang sudah diunggah menjadi `ServerStorage.WRP_ThirdPartyLibrary`: perbaikan transparansi daun, pack dipecah jadi varian, anchor, atribut kredit |
 
 ## Membangun ulang di Studio
 
@@ -69,3 +71,4 @@ Semua aturan di atas adalah **usulan** (PROPOSED). Keputusannya ada di Product D
 | Tanggal | Versi | Bagian | Perubahan | Alasan |
 |---|---|---|---|---|
 | 2026-12-13 | 0.1.0 | Semua | Generator pertama lahan alam (tahap 1) | Arahan PO 2026-12-13: game seperti Planet Zoo di lahan alam asli; PO-1213-01 sampai -05, -09 |
+| 2026-12-13 | 0.2.0 | Modul | Tambah NatureLibrary dan ThirdPartyLibrary | Paket Alam 01 diunggah atas persetujuan PO (22:15) |
