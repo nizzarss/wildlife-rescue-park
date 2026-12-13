@@ -223,7 +223,8 @@ TARGETS = {
     "RockMossy": 2500, "RockPack": None, "RockMossBoulder": 2500, "RockFlat": 2500, "Rock01": 2500,  # Rock01 = one scan split in 7 chunks
     "LogFallen": 6000, "LogMossy": 2500, "Stump": 1500, "StumpForest": 2500, "Roots": 2500,  # one scan split in chunks
     "Alocasia": None, "Taro": None, "TaroSmall": None, "Fern01": 6000, "FernBeech": None,
-    "MonsteraBush": None, "MonsteraTree": 2500, "PlantLow": None, "TropicalPlant2": None,
+    "MonsteraBush": None, "MonsteraTree": 6000,  # 2500 shredded the leaves
+    "PlantLow": None, "TropicalPlant2": None,
     "BushReal": None, "ShrubLow": None, "ShrubPack": 5000,
     "PalmTropical": None, "PalmReal": 6000, "BambooSet": None, "BambooPack": 12000, "BambooTree": 6000,
     "TreeLow": None, "Pohutukawa": None, "BanyanBig": None,
@@ -412,3 +413,117 @@ def remove_asset(name):
     bpy.data.collections.remove(c)
     bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
     return n
+
+
+# ---------------------------------------------------------------------------- step 2b: foliage fixes
+
+def _alpha_images(name):
+    """Base-colour images whose alpha drives the material's opacity (leaf cards)."""
+    imgs = {}
+    for o in asset_meshes(name):
+        for s in o.material_slots:
+            mat = s.material
+            if not mat or not mat.use_nodes:
+                continue
+            bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if not bsdf or not bsdf.inputs["Alpha"].links:
+                continue
+            for l in bsdf.inputs["Base Color"].links:
+                img = getattr(l.from_node, "image", None)
+                if img is not None:
+                    imgs[img.name] = img
+    return list(imgs.values())
+
+
+def bleed_alpha(name, passes=24):
+    """Leaf textures often store white RGB under transparent pixels. Texture filtering and
+    mipmaps then pull that white into the leaf edges (pale or white fringes, here and in
+    Roblox). This grows the leaf colour outwards into the transparent area and fills the rest
+    with the mean leaf colour. Alpha itself is not changed."""
+    import numpy as np
+    done = {}
+    for img in _alpha_images(name):
+        w, h = img.size
+        px = np.empty(w * h * 4, dtype=np.float32)
+        img.pixels.foreach_get(px)
+        px = px.reshape(h, w, 4)
+        rgb, a = px[..., :3].copy(), px[..., 3]
+        known = a > 0.5
+        if known.all() or not known.any():
+            continue
+        mean = rgb[known].mean(0)
+        for _ in range(passes):
+            acc = np.zeros_like(rgb)
+            cnt = np.zeros((h, w), dtype=np.float32)
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                k = np.roll(known, (dy, dx), (0, 1))
+                acc += np.roll(rgb, (dy, dx), (0, 1)) * k[..., None]
+                cnt += k
+            grow = (~known) & (cnt > 0)
+            if not grow.any():
+                break
+            rgb[grow] = acc[grow] / cnt[grow][:, None]
+            known = known | grow
+        rgb[~known] = mean
+        px[..., :3] = rgb
+        img.pixels.foreach_set(px.ravel())
+        img.update()
+        done[img.name] = [round(float(v), 3) for v in mean]
+    return done
+
+
+def planar_reduce(name, angle_deg=4.0):
+    """Planar decimation: merges nearly flat faces (broad leaves) without shredding them, which
+    a hard collapse does to thin leaf geometry. Run before optimise() if still over budget."""
+    objs = asset_meshes(name)
+    before = tri_total(objs)
+    for o in objs:
+        if o.data.users > 1:
+            o.data = o.data.copy()
+        m = o.modifiers.new("WRP_Planar", "DECIMATE")
+        m.decimate_type = "DISSOLVE"
+        m.angle_limit = math.radians(angle_deg)
+        m.delimit = {"UV"}
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in objs:
+        new = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        o.modifiers.clear()
+        old = o.data
+        o.data = new
+        if old.users == 0:
+            bpy.data.meshes.remove(old)
+    # count triangles as Roblox will see them
+    for o in objs:
+        tri = o.modifiers.new("WRP_Tri", "TRIANGULATE")
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in objs:
+        new = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        o.modifiers.clear()
+        old = o.data
+        o.data = new
+        if old.users == 0:
+            bpy.data.meshes.remove(old)
+    return before, tri_total(objs)
+
+
+# ---------------------------------------------------------------------------- record of the 2026-12-13 run
+# Steps actually used per asset, in order, on top of import_one() + optimise(name, TARGETS[name]).
+# Kept here so the export can be repeated. "per-object" = a COLLAPSE decimate per mesh to the given count.
+RECIPE_2026_12_13 = {
+    "Rock01":      ["join_chunks", "optimise 2500", "remove_ground", "set_down"],
+    "StumpForest": ["join_chunks", "optimise 2500", "set_down"],
+    "Roots":       ["drop watermark plane", "join_chunks", "rescale_longest 10", "optimise 2500", "set_down"],
+    "LogFallen":   ["remove_ground", "optimise 6000", "set_down"],
+    "RockFlat":    ["optimise 2500", "set_down"],
+    "MonsteraTree": ["planar_reduce 5 deg (little effect)", "optimise 6000"],
+    "BushReal":    ["bleed_alpha"], "MonsteraBush": ["bleed_alpha"], "PlantLow": ["bleed_alpha"],
+    "TropicalPlant2": ["bleed_alpha"], "ShrubLow": ["bleed_alpha"], "ShrubPack": ["bleed_alpha", "optimise 5000"],
+    "Fern01":      ["bleed_alpha", "optimise 6000"],
+    "PalmReal":    ["per-object: trunk 1000, Leaf_2 3000", "bleed_alpha", "rescale_longest 27 (x0.6, trunk was too thick)"],
+    "TreeLow":     ["bleed_alpha"],
+    "BambooTree":  ["drop Mf_Grass tuft", "per-object: trunk 3000, leaves 4300 + 4700"],
+    "BambooSet":   ["bleed_alpha"],
+    "BambooPack":  ["per-object: fences 2000 each, short fences 1200 each, culms 3000 / 3500", "bleed_alpha"],
+    "BanyanBig":   ["not processed: unknown licence"],
+    "Pohutukawa":  ["not used: sky artefacts in the scan"],
+}
