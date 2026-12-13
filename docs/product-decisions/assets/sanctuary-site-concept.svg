@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="570" viewBox="0 0 680 570" font-family="Arial, Helvetica, sans-serif">
+<title>Peta konsep lahan alam Wildlife Rescue Park (usulan)</title>
+<rect width="680" height="570" fill="#FFFFFF"/>
+<rect x="40" y="30" width="600" height="460" rx="8" fill="#5E8C4A"/>
+<path d="M330 30 L329 66" fill="none" stroke="#378ADD" stroke-width="5" stroke-linecap="round"/>
+<path d="M90 75 C200 55, 420 60, 590 80 C615 180, 610 330, 595 445 C450 465, 250 462, 85 448 C70 330, 72 180, 90 75 Z" fill="#CFC58A"/>
+<path d="M90 75 C160 65, 230 68, 280 80 C290 120, 260 150, 210 165 C160 175, 110 170, 82 160 C82 130, 85 100, 90 75 Z" fill="#AEB28A"/>
+<path d="M545 90 C595 85, 605 120, 603 170 C600 220, 590 245, 565 250 C535 235, 528 190, 535 150 C540 120, 530 100, 545 90 Z" fill="#A9A88A"/>
+<ellipse cx="245" cy="145" rx="18" ry="7" fill="none" stroke="#5E5233" stroke-width="0.8" stroke-dasharray="3 3"/>
+<ellipse cx="480" cy="150" rx="25" ry="11" fill="none" stroke="#5E5233" stroke-width="0.8" stroke-dasharray="3 3"/>
+<ellipse cx="225" cy="395" rx="24" ry="9" fill="none" stroke="#5E5233" stroke-width="0.8" stroke-dasharray="3 3"/>
+<ellipse cx="470" cy="410" rx="48" ry="26" fill="#93B39A"/>
+<ellipse cx="320" cy="425" rx="30" ry="14" fill="#E3D6A8"/>
+<circle cx="290" cy="120" r="4" fill="#8C8577"/><circle cx="300" cy="132" r="5" fill="#8C8577"/><circle cx="282" cy="136" r="3.5" fill="#8C8577"/>
+<circle cx="572" cy="225" r="4" fill="#8C8577"/><circle cx="560" cy="110" r="4.5" fill="#8C8577"/>
+<ellipse cx="140" cy="330" rx="9" ry="6" fill="#B59E66"/><ellipse cx="380" cy="250" rx="9" ry="6" fill="#B59E66"/><ellipse cx="540" cy="300" rx="10" ry="6" fill="#B59E66"/>
+<ellipse cx="180" cy="230" rx="10" ry="6" fill="#378ADD"/><ellipse cx="130" cy="395" rx="8" ry="5" fill="#378ADD"/><ellipse cx="520" cy="320" rx="9" ry="5" fill="#378ADD"/>
+<ellipse cx="450" cy="398" rx="7" ry="4" fill="#378ADD"/><ellipse cx="495" cy="426" rx="8" ry="4" fill="#378ADD"/>
+<path d="M245 255 C225 270, 228 300, 250 312" fill="none" stroke="#378ADD" stroke-width="5" stroke-linecap="round"/>
+<path d="M285 80 C305 86, 350 88, 380 80" fill="none" stroke="#7A7266" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="329" cy="100" rx="15" ry="8" fill="#378ADD"/>
+<rect x="322" y="66" width="14" height="24" rx="3" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<path d="M590 205 C545 215, 505 250, 470 255 C440 260, 425 300, 408 335" fill="none" stroke="#378ADD" stroke-width="4" stroke-linecap="round"/>
+<path d="M329 108 C300 140, 360 170, 330 205 C300 240, 270 260, 300 295 C330 330, 400 320, 410 360" fill="none" stroke="#378ADD" stroke-width="6" stroke-linecap="round"/>
+<path d="M410 360 C420 395, 380 420, 395 490" fill="none" stroke="#378ADD" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="338" cy="212" rx="9" ry="5" fill="#E8DDB5"/><ellipse cx="411" cy="368" rx="9" ry="5" fill="#9DBF7A"/>
+<path d="M98 285 C150 270, 230 280, 268 300 C285 330, 270 380, 250 420 C200 440, 140 445, 100 440 C92 400, 92 330, 98 285 Z" fill="none" stroke="#633806" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M40 470 L98 432" fill="none" stroke="#B4B2A9" stroke-width="5" stroke-linecap="round"/>
+<rect x="94" y="422" width="26" height="14" rx="2" fill="#8B6B4A"/>
+<circle cx="250" cy="100" r="5" fill="#FFFFFF" stroke="#2C2C2C" stroke-width="1.2"/>
+<g font-size="14" font-weight="bold" text-anchor="middle">
+<text x="160" y="120" fill="#2C2C2C">Dataran tinggi</text>
+<text x="569" y="160" fill="#2C2C2C">Bukit</text>
+<text x="180" y="350" fill="#412402">Zona awal</text>
+</g>
+<g font-size="12">
+<text x="160" y="138" text-anchor="middle" fill="#444441">lereng &amp; bukit</text>
+<text x="348" y="60" fill="#EAF3DE">Air terjun</text>
+<text x="569" y="178" text-anchor="middle" fill="#444441">berbatu</text>
+<text x="440" y="200" text-anchor="middle" fill="#412402">Ekspansi, terkunci</text>
+<text x="490" y="346" text-anchor="middle" fill="#412402">Ekspansi, terkunci</text>
+<text x="180" y="368" text-anchor="middle" fill="#633806">terbuka untuk dibangun</text>
+<text x="470" y="412" text-anchor="middle" fill="#04342C">Cekungan basah</text>
+<text x="320" y="429" text-anchor="middle" fill="#5E4A1E">Pasir alami</text>
+<text x="135" y="432" fill="#2C2C2C">Gerbang masuk</text>
+<text x="560" y="474" text-anchor="middle" fill="#EAF3DE">Hutan tropis asli</text>
+</g>
+<g font-size="12" fill="#2C2C2C">
+<rect x="40" y="505" width="14" height="14" rx="3" fill="#CFC58A"/><text x="62" y="516">Lahan mentah (pemain)</text>
+<rect x="260" y="505" width="14" height="14" rx="3" fill="#AEB28A"/><text x="282" y="516">Dataran tinggi, bukit</text>
+<rect x="470" y="505" width="14" height="14" rx="3" fill="#5E8C4A"/><text x="492" y="516">Hutan asli dunia</text>
+<rect x="40" y="529" width="14" height="14" rx="3" fill="#378ADD"/><text x="62" y="540">Sungai, danau, genangan</text>
+<rect x="260" y="529" width="14" height="14" rx="2" fill="none" stroke="#633806" stroke-width="1.3" stroke-dasharray="4 3"/><text x="282" y="540">Zona awal (terbuka)</text>
+<circle cx="477" cy="536" r="5" fill="#FFFFFF" stroke="#2C2C2C" stroke-width="1.2"/><text x="492" y="540">Titik pandang</text>
+</g>
+</svg>

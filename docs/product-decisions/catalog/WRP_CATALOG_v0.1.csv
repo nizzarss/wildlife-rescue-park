@@ -1,0 +1,236 @@
+Kategori,Subkategori,Objek,Fungsi,Bioma / tema,Rilis,Aturan & catatan,ID,Tahap bangun
+Bangunan pengelolaan & riset,Administrasi,Kantor administrasi,"Pusat pengelolaan sanctuary: keuangan, izin, laporan",Semua,Rilis 1,Satu per sanctuary; di luar habitat,BGN-001,6 · Taman & perahu
+Bangunan pengelolaan & riset,Administrasi,Pos ranger & keamanan,"Patroli, keamanan pengunjung dan satwa",Semua,Rilis 1,Di luar habitat,BGN-002,Belum dijadwalkan
+Bangunan pengelolaan & riset,Administrasi,Ruang kontrol kamera satwa,Memantau habitat dari jauh lewat kamera,Semua,Rilis 2,Butuh kamera satwa terpasang,BGN-003,Sesudah Rilis 1
+Bangunan pengelolaan & riset,Administrasi,Garasi kendaraan,Menyimpan kendaraan penyelamat dan servis,Semua,Rilis 2,Dekat jalur staf,BGN-004,Sesudah Rilis 1
+Bangunan pengelolaan & riset,Riset,Pusat riset,"Menghasilkan poin riset, membuka pengetahuan spesies",Semua,Rilis 1,Di luar habitat,BGN-005,6 · Taman & perahu
+Bangunan pengelolaan & riset,Riset,Laboratorium sampel,Analisis sampel kesehatan dan genetik,Semua,Rilis 2,Upgrade pusat riset,BGN-006,Sesudah Rilis 1
+Bangunan pengelolaan & riset,Riset,Stasiun cuaca,Data iklim untuk kenyamanan habitat,Semua,Nanti,,BGN-007,Sesudah Rilis 1
+Bangunan pengelolaan & riset,Pakan & logistik,Gudang pakan,Menyimpan stok pakan,Semua,Rilis 1,Kapasitas menentukan jumlah satwa,BGN-008,6 · Taman & perahu
+Bangunan pengelolaan & riset,Pakan & logistik,Dapur pakan,Menyiapkan menu pakan per spesies,Semua,Rilis 1,Butuh gudang pakan,BGN-009,6 · Taman & perahu
+Bangunan pengelolaan & riset,Pakan & logistik,Kebun pakan (browse),Menanam daun dan buah untuk pakan satwa,Semua,Rilis 2,Mengurangi biaya pakan,BGN-010,Sesudah Rilis 1
+Bangunan pengelolaan & riset,Pakan & logistik,Gudang alat,Menyimpan peralatan perawatan,Semua,Rilis 1,,BGN-011,Belum dijadwalkan
+Bangunan pengelolaan & riset,Pakan & logistik,Bengkel perawatan,Memperbaiki fasilitas yang rusak,Semua,Rilis 2,,BGN-012,Sesudah Rilis 1
+Bangunan pengelolaan & riset,Staf,Ruang istirahat staf,Memulihkan energi staf,Semua,Rilis 2,Sistem staf masih OPEN,BGN-013,Sesudah Rilis 1
+Bangunan pengelolaan & riset,Staf,Asrama staf,Tempat tinggal staf,Semua,Nanti,Sistem staf masih OPEN,BGN-014,Sesudah Rilis 1
+"Penyelamatan, rehabilitasi & penangkaran",Penyelamatan,Kendaraan penyelamat,Membawa satwa dari peta ekspedisi ke sanctuary,Semua,Rilis 1,,RHB-001,5 · Penyelamatan
+"Penyelamatan, rehabilitasi & penangkaran",Penyelamatan,Kandang angkut,Memindahkan satwa dengan aman,Semua,Rilis 1,Ukuran sesuai spesies,RHB-002,5 · Penyelamatan
+"Penyelamatan, rehabilitasi & penangkaran",Penyelamatan,Perahu penyelamat,Misi penyelamatan di sungai dan rawa,Semua,Rilis 2,,RHB-003,Sesudah Rilis 1
+"Penyelamatan, rehabilitasi & penangkaran",Penyelamatan,Pos komando misi,Menerima laporan dan briefing misi,Semua,Rilis 1,,RHB-004,5 · Penyelamatan
+"Penyelamatan, rehabilitasi & penangkaran",Rehabilitasi,Pusat rehabilitasi,Bangunan utama pemeriksaan dan pemulihan,Semua,Rilis 1,Wajib sebelum menerima satwa,RHB-005,5 · Penyelamatan
+"Penyelamatan, rehabilitasi & penangkaran",Rehabilitasi,Klinik hewan,Pemeriksaan dan pengobatan,Semua,Rilis 1,,RHB-006,5 · Penyelamatan
+"Penyelamatan, rehabilitasi & penangkaran",Rehabilitasi,Ruang operasi,Tindakan medis berat,Semua,Rilis 2,Upgrade klinik,RHB-007,Sesudah Rilis 1
+"Penyelamatan, rehabilitasi & penangkaran",Rehabilitasi,Ruang karantina,Mencegah penularan penyakit pada satwa baru,Semua,Rilis 1,Satwa baru wajib lewat karantina,RHB-008,5 · Penyelamatan
+"Penyelamatan, rehabilitasi & penangkaran",Rehabilitasi,Kandang isolasi,Merawat satwa sakit secara terpisah,Semua,Rilis 1,,RHB-009,Belum dijadwalkan
+"Penyelamatan, rehabilitasi & penangkaran",Rehabilitasi,Kandang pemulihan,Satwa pulih sebelum masuk habitat,Semua,Rilis 1,,RHB-010,5 · Penyelamatan
+"Penyelamatan, rehabilitasi & penangkaran",Rehabilitasi,Nursery bayi satwa,"Merawat bayi yatim: inkubator, susu",Semua,Rilis 2,,RHB-011,Sesudah Rilis 1
+"Penyelamatan, rehabilitasi & penangkaran",Rehabilitasi,Pos pengamatan perilaku,Menilai kesiapan satwa,Semua,Rilis 2,,RHB-012,Sesudah Rilis 1
+"Penyelamatan, rehabilitasi & penangkaran",Pelepasliaran,Sekolah hutan,Melatih orangutan yatim memanjat dan mencari makan,Hutan hujan tropis,Rilis 1,Khusus primata pemanjat,RHB-013,5 · Penyelamatan
+"Penyelamatan, rehabilitasi & penangkaran",Pelepasliaran,Kandang pra-lepas liar,Pembiasaan sebelum dilepas,Semua,Rilis 2,Sistem lepas liar masih OPEN,RHB-014,Sesudah Rilis 1
+"Penyelamatan, rehabilitasi & penangkaran",Pelepasliaran,Pos pelepasliaran,Melepas satwa yang siap ke alam,Semua,Nanti,Sistem lepas liar masih OPEN,RHB-015,Sesudah Rilis 1
+"Penyelamatan, rehabilitasi & penangkaran",Penangkaran,Kandang pembiakan,Pembiakan spesies terancam,Semua,Nanti,Reproduksi masih OPEN di Product Bible,RHB-016,Sesudah Rilis 1
+Fasilitas satwa,Tempat berlindung,Platform sarang tinggi,Tempat orangutan membuat sarang tidur,Hutan hujan tropis,Rilis 1,Orangutan; di atas tanah,SAT-001,4 · Orangutan
+Fasilitas satwa,Tempat berlindung,Rumah malam kucing besar,"Tempat tidur dan berlindung harimau, singa",Semua,Rilis 1,Kucing besar; terkunci dari pengunjung,SAT-002,7 · Sabana
+Fasilitas satwa,Tempat berlindung,Rumah nokturnal,Ruang gelap dengan cahaya terbalik untuk satwa malam,Hutan hujan tropis,Rilis 1,Kukang; siang dibuat gelap,SAT-003,7 · Sabana
+Fasilitas satwa,Tempat berlindung,Gua batu buatan,Berlindung dari panas dan hujan,Semua,Rilis 1,,SAT-004,Belum dijadwalkan
+Fasilitas satwa,Tempat berlindung,Peneduh sabana,Atap teduh di habitat terbuka,Sabana,Rilis 1,Wajib di habitat terbuka,SAT-005,7 · Sabana
+Fasilitas satwa,Tempat berlindung,Kotak sarang,Sarang kecil untuk satwa kecil dan burung,Semua,Rilis 2,,SAT-006,Sesudah Rilis 1
+Fasilitas satwa,Tempat berlindung,Liang buatan,Liang untuk satwa penggali,Gurun,Rilis 2,"Meerkat, fennec",SAT-007,Sesudah Rilis 1
+Fasilitas satwa,Tempat berlindung,Sarang dingin,Ruang berpendingin untuk satwa kutub,Tundra,Nanti,Butuh listrik,SAT-008,Sesudah Rilis 1
+Fasilitas satwa,Pakan & minum,Tempat pakan tanah,Wadah pakan dasar,Semua,Rilis 1,,SAT-009,Belum dijadwalkan
+Fasilitas satwa,Pakan & minum,Rak pakan gantung,Pakan daun dan jerami di ketinggian,Semua,Rilis 1,,SAT-010,4 · Orangutan
+Fasilitas satwa,Pakan & minum,Titik pakan tersebar,Pakan disebar agar satwa mencari,Semua,Rilis 1,Menambah pengayaan,SAT-011,Belum dijadwalkan
+Fasilitas satwa,Pakan & minum,Tiang pakan daging,Pakan digantung tinggi untuk kucing besar,Semua,Rilis 1,Kucing besar,SAT-012,7 · Sabana
+Fasilitas satwa,Pakan & minum,Pemberi getah,Getah dan serangga untuk kukang,Hutan hujan tropis,Rilis 1,Kukang,SAT-013,7 · Sabana
+Fasilitas satwa,Pakan & minum,Pemberi pakan otomatis,Pakan terjadwal tanpa staf,Semua,Rilis 2,Butuh listrik,SAT-014,Sesudah Rilis 1
+Fasilitas satwa,Pakan & minum,Bak minum,Air minum bersih,Semua,Rilis 1,Wajib di setiap habitat,SAT-015,4 · Orangutan
+Fasilitas satwa,Pakan & minum,Kolam minum alami,Air minum berbentuk kolam,Semua,Rilis 1,Butuh filter air,SAT-016,Belum dijadwalkan
+Fasilitas satwa,Pengayaan,Menara panjat,Struktur tinggi untuk memanjat dan berayun,Hutan hujan tropis,Rilis 1,Orangutan; di luar jangkauan pagar,SAT-017,4 · Orangutan
+Fasilitas satwa,Pengayaan,Tali dan jaring panjat,Bergerak antarpohon dan struktur,Semua,Rilis 1,Primata,SAT-018,4 · Orangutan
+Fasilitas satwa,Pengayaan,Hammock,Tempat istirahat gantung,Semua,Rilis 1,"Primata, kucing besar",SAT-019,4 · Orangutan
+Fasilitas satwa,Pengayaan,Batang pohon panjat,Kayu mati untuk memanjat dan mengasah cakar,Semua,Rilis 1,,SAT-020,Belum dijadwalkan
+Fasilitas satwa,Pengayaan,Gundukan rayap buatan,Mengambil makanan dengan ranting,Hutan hujan tropis,Rilis 1,Orangutan,SAT-021,4 · Orangutan
+Fasilitas satwa,Pengayaan,Kotak teka-teki pakan,Melatih otak saat mencari makan,Semua,Rilis 1,,SAT-022,Belum dijadwalkan
+Fasilitas satwa,Pengayaan,Bola pengayaan,Bermain dan bergerak,Semua,Rilis 1,,SAT-023,Belum dijadwalkan
+Fasilitas satwa,Pengayaan,Tiang garuk,Mengasah cakar dan menandai wilayah,Semua,Rilis 1,Kucing besar,SAT-024,7 · Sabana
+Fasilitas satwa,Pengayaan,Kolam renang satwa,Berenang dan mendinginkan badan,Semua,Rilis 1,Harimau suka berenang; kedalaman masih OPEN,SAT-025,7 · Sabana
+Fasilitas satwa,Pengayaan,Lintasan umpan lari,Umpan mekanis agar cheetah berlari,Sabana,Rilis 1,Cheetah; butuh lintasan panjang,SAT-026,7 · Sabana
+Fasilitas satwa,Pengayaan,Tiang gosok,Menggosok badan dan cula,Sabana,Rilis 1,Badak,SAT-027,7 · Sabana
+Fasilitas satwa,Pengayaan,Penyebar aroma,Jejak aroma untuk dilacak,Semua,Rilis 2,,SAT-028,Sesudah Rilis 1
+Fasilitas satwa,Pengayaan,Bak pasir gali,Menggali dan mencari makanan,Semua,Rilis 2,,SAT-029,Sesudah Rilis 1
+Fasilitas satwa,Pengayaan,Pakan beku,Balok es berisi pakan,Semua,Rilis 2,Baik di cuaca panas,SAT-030,Sesudah Rilis 1
+Fasilitas satwa,Kenyamanan iklim,Kubangan lumpur,Mendinginkan badan dan melindungi kulit,Semua,Rilis 1,Badak; wajib untuk badak,SAT-031,7 · Sabana
+Fasilitas satwa,Kenyamanan iklim,Batu hangat,Tempat berjemur saat dingin,Semua,Rilis 1,Kucing besar,SAT-032,7 · Sabana
+Fasilitas satwa,Kenyamanan iklim,Kipas kabut,Mendinginkan habitat panas,Semua,Rilis 2,Butuh listrik,SAT-033,Sesudah Rilis 1
+Fasilitas satwa,Kenyamanan iklim,Kolam air dingin,Air dingin untuk satwa kutub,Tundra,Nanti,Butuh listrik,SAT-034,Sesudah Rilis 1
+Fasilitas satwa,Kenyamanan iklim,Mesin salju,Salju buatan untuk habitat dingin,Tundra,Nanti,Butuh listrik,SAT-035,Sesudah Rilis 1
+Pembatas & keamanan habitat,Pagar,Pagar kawat,Pembatas dasar habitat,Semua,Rilis 1,Tinggi minimum per spesies masih OPEN,PBT-001,3 · Inti builder
+Pembatas & keamanan habitat,Pagar,Pagar kayu,Pembatas berpenampilan alami,Semua,Rilis 1,Tidak untuk kucing besar,PBT-002,3 · Inti builder
+Pembatas & keamanan habitat,Pagar,Pagar kucing besar,Pagar tinggi dengan ujung melengkung ke dalam,Semua,Rilis 1,Wajib untuk harimau dan singa,PBT-003,7 · Sabana
+Pembatas & keamanan habitat,Pagar,Pagar listrik,Pembatas tambahan,Semua,Rilis 2,Butuh listrik,PBT-004,Sesudah Rilis 1
+Pembatas & keamanan habitat,Pagar,Jaring atap,Menutup habitat dari atas,Semua,Rilis 2,Untuk burung dan primata kecil,PBT-005,Sesudah Rilis 1
+Pembatas & keamanan habitat,Pembatas alami,Dinding batu alam,Pembatas yang menyatu dengan lanskap,Semua,Rilis 1,,PBT-006,4 · Orangutan
+Pembatas & keamanan habitat,Pembatas alami,Parit kering,Pembatas tersembunyi agar pandangan lepas,Semua,Rilis 1,Lebar minimum per spesies masih OPEN,PBT-007,4 · Orangutan
+Pembatas & keamanan habitat,Pembatas alami,Parit air,Pembatas air,Semua,Rilis 1,Hati-hati: orangutan tidak bisa berenang,PBT-008,Belum dijadwalkan
+Pembatas & keamanan habitat,Pembatas alami,Pagar tanaman,Memisahkan pengunjung dengan pembatas hijau,Semua,Rilis 1,"Hanya untuk pengunjung, bukan satwa",PBT-009,Belum dijadwalkan
+Pembatas & keamanan habitat,Akses & kaca,Kaca pandang,Pengunjung melihat satwa dari dekat,Semua,Rilis 1,Kekuatan sesuai spesies,PBT-010,6 · Taman & perahu
+Pembatas & keamanan habitat,Akses & kaca,Gerbang staf,Akses staf ke habitat,Semua,Rilis 1,Wajib di setiap habitat,PBT-011,4 · Orangutan
+Pembatas & keamanan habitat,Akses & kaca,Pintu geser antar kandang,Memindahkan satwa antarruang,Semua,Rilis 1,,PBT-012,Belum dijadwalkan
+Pembatas & keamanan habitat,Akses & kaca,Kandang perantara,Menahan satwa saat habitat dibersihkan,Semua,Rilis 2,,PBT-013,Sesudah Rilis 1
+Kepentingan bioma,Cat tanah,Serasah hutan,Lantai hutan berdaun,Hutan hujan tropis,Rilis 1,Material terrain LeafyGrass,BIO-001,3 · Inti builder
+Kepentingan bioma,Cat tanah,Lumpur,Tanah basah dan tepi air,Hutan hujan tropis / Lahan basah,Rilis 1,Material terrain Mud,BIO-002,3 · Inti builder
+Kepentingan bioma,Cat tanah,Tanah merah kering,Tanah sabana,Sabana,Rilis 1,Material terrain Sandstone,BIO-003,3 · Inti builder
+Kepentingan bioma,Cat tanah,Rumput kering,Padang rumput,Sabana,Rilis 1,Material terrain Grass,BIO-004,3 · Inti builder
+Kepentingan bioma,Cat tanah,Pasir,Gurun dan tepi sungai,Gurun,Rilis 2,Material terrain Sand,BIO-005,Sesudah Rilis 1
+Kepentingan bioma,Cat tanah,Dataran garam,Dasar gurun kering,Gurun,Rilis 2,Material terrain Salt,BIO-006,Sesudah Rilis 1
+Kepentingan bioma,Cat tanah,Tanah gelap hutan,Lantai hutan beriklim sedang,Hutan beriklim sedang,Nanti,Material terrain Ground,BIO-007,Sesudah Rilis 1
+Kepentingan bioma,Cat tanah,Batu,Lereng dan tebing,Taiga & pegunungan,Nanti,Material terrain Rock / Slate,BIO-008,Sesudah Rilis 1
+Kepentingan bioma,Cat tanah,Salju,Habitat dingin,Tundra,Nanti,Material terrain Snow,BIO-009,Sesudah Rilis 1
+Kepentingan bioma,Cat tanah,Es,Habitat kutub,Tundra,Nanti,Material terrain Glacier,BIO-010,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan hutan hujan,Pohon dipterokarpa berbanir,Pohon raksasa hutan hujan,Hutan hujan tropis (Asia),Rilis 1,Bonus tema untuk satwa Asia,BIO-011,4 · Orangutan
+Kepentingan bioma,Tumbuhan hutan hujan,Pohon ara pencekik,"Pohon buah, sumber pakan",Hutan hujan tropis,Rilis 1,,BIO-012,4 · Orangutan
+Kepentingan bioma,Tumbuhan hutan hujan,Pohon kapuk,Pohon raksasa hutan hujan,Hutan hujan tropis (Amerika/Afrika),Rilis 2,,BIO-013,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan hutan hujan,Palem kipas,Palem lapisan bawah,Hutan hujan tropis (Asia),Rilis 1,,BIO-014,3 · Inti builder
+Kepentingan bioma,Tumbuhan hutan hujan,Rotan,Palem merambat,Hutan hujan tropis (Asia),Rilis 1,,BIO-015,Belum dijadwalkan
+Kepentingan bioma,Tumbuhan hutan hujan,Pakis pohon,Lapisan tengah,Hutan hujan tropis,Rilis 1,,BIO-016,4 · Orangutan
+Kepentingan bioma,Tumbuhan hutan hujan,Bambu,Rumpun tinggi,Hutan hujan tropis (Asia),Rilis 1,,BIO-017,4 · Orangutan
+Kepentingan bioma,Tumbuhan hutan hujan,Pisang hutan,"Daun lebar, sumber pakan",Hutan hujan tropis (Asia),Rilis 1,,BIO-018,4 · Orangutan
+Kepentingan bioma,Tumbuhan hutan hujan,Keladi raksasa,Tumbuhan bawah berdaun lebar,Hutan hujan tropis (Asia),Rilis 1,,BIO-019,Belum dijadwalkan
+Kepentingan bioma,Tumbuhan hutan hujan,Heliconia,Tumbuhan bawah berbunga,Hutan hujan tropis (Amerika),Rilis 2,,BIO-020,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan hutan hujan,Monstera,Tumbuhan bawah berdaun lebar,Hutan hujan tropis (Amerika),Rilis 2,,BIO-021,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan hutan hujan,Paku sarang burung,Epifit di batang pohon,Hutan hujan tropis,Rilis 1,,BIO-022,Belum dijadwalkan
+Kepentingan bioma,Tumbuhan hutan hujan,Anggrek hutan,Epifit berbunga,Hutan hujan tropis,Rilis 2,,BIO-023,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan hutan hujan,Liana,Tumbuhan merambat antarpohon,Hutan hujan tropis,Rilis 1,,BIO-024,4 · Orangutan
+Kepentingan bioma,Tumbuhan hutan hujan,Kantong semar,Tumbuhan unik tanah miskin,Hutan hujan tropis (Asia),Rilis 2,,BIO-025,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan hutan hujan,Jahe hutan,Tumbuhan bawah,Hutan hujan tropis (Asia),Rilis 1,,BIO-026,Belum dijadwalkan
+Kepentingan bioma,Tumbuhan hutan hujan,Lumut dan pakis kecil,Penutup tanah lembap,Hutan hujan tropis,Rilis 1,,BIO-027,Belum dijadwalkan
+Kepentingan bioma,Tumbuhan sabana,Akasia payung,"Pohon ikon sabana, peneduh",Sabana (Afrika),Rilis 1,,BIO-028,3 · Inti builder
+Kepentingan bioma,Tumbuhan sabana,Baobab,Pohon raksasa berbatang tebal,Sabana (Afrika),Rilis 1,,BIO-029,7 · Sabana
+Kepentingan bioma,Tumbuhan sabana,Pohon sosis,Pohon berbuah gantung,Sabana (Afrika),Rilis 2,,BIO-030,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan sabana,Marula,Pohon buah sabana,Sabana (Afrika),Rilis 2,,BIO-031,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan sabana,Rumput merah,Rumput tinggi sabana,Sabana (Afrika),Rilis 1,,BIO-032,3 · Inti builder
+Kepentingan bioma,Tumbuhan sabana,Rumput gajah,Rumput sangat tinggi,Sabana (Afrika),Rilis 1,,BIO-033,7 · Sabana
+Kepentingan bioma,Tumbuhan sabana,Semak berduri,Semak sabana,Sabana (Afrika),Rilis 1,,BIO-034,7 · Sabana
+Kepentingan bioma,Tumbuhan sabana,Lidah buaya liar,Tumbuhan sukulen,Sabana / Gurun (Afrika),Rilis 2,,BIO-035,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan sabana,Euphorbia kandelabra,Sukulen berbentuk pohon,Sabana (Afrika),Rilis 2,,BIO-036,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan sabana,Gundukan rayap,Gundukan tanah ikon sabana,Sabana (Afrika),Rilis 1,Juga tempat berjaga cheetah,BIO-037,7 · Sabana
+Kepentingan bioma,Tumbuhan lahan basah & mangrove,Bakau,Pohon berakar tunjang di air payau,Lahan basah & mangrove,Rilis 2,Butuh air payau,BIO-038,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan lahan basah & mangrove,Api-api,Pohon mangrove berakar napas,Lahan basah & mangrove,Rilis 2,Butuh air payau,BIO-039,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan lahan basah & mangrove,Nipah,Palem tepi muara,Lahan basah & mangrove (Asia),Rilis 2,,BIO-040,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan lahan basah & mangrove,Sagu,Palem rawa,Lahan basah & mangrove (Asia),Rilis 2,,BIO-041,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan lahan basah & mangrove,Papirus,Rumput air tinggi,Lahan basah & mangrove (Afrika),Rilis 2,,BIO-042,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan lahan basah & mangrove,Teratai,Tanaman air berbunga,Lahan basah & mangrove,Rilis 2,,BIO-043,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan lahan basah & mangrove,Purun dan rumput rawa,Penutup tepi air,Lahan basah & mangrove,Rilis 2,,BIO-044,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan gurun,Kaktus saguaro,Kaktus raksasa,Gurun (Amerika),Rilis 2,,BIO-045,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan gurun,Kaktus pir berduri,Kaktus pendek,Gurun (Amerika),Rilis 2,,BIO-046,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan gurun,Pohon Joshua,Yucca berbentuk pohon,Gurun (Amerika),Rilis 2,,BIO-047,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan gurun,Pohon kurma,Palem oasis,Gurun (Afrika/Asia),Rilis 2,,BIO-048,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan gurun,Akasia gurun,Pohon tahan kering,Gurun (Afrika),Rilis 2,,BIO-049,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan gurun,Agave,Sukulen berdaun tajam,Gurun (Amerika),Rilis 2,,BIO-050,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan gurun,Welwitschia,Tumbuhan gurun purba,Gurun (Afrika),Nanti,,BIO-051,Sesudah Rilis 1
+Kepentingan bioma,Tumbuhan gurun,Semak dan rumput gurun,Penutup tanah kering,Gurun,Rilis 2,,BIO-052,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Pohon ek,Pohon daun lebar,Hutan beriklim sedang,Nanti,,BIO-053,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Pohon maple,Pohon daun lebar,Hutan beriklim sedang,Nanti,,BIO-054,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Pohon birch,Pohon kulit putih,Hutan beriklim sedang / Taiga,Nanti,,BIO-055,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Rhododendron,Semak berbunga pegunungan,Hutan beriklim sedang (Asia),Nanti,Habitat panda merah,BIO-056,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Bambu pegunungan,Pakan utama panda,Taiga & pegunungan (Asia),Nanti,Panda raksasa,BIO-057,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Cemara,Pohon jarum,Taiga & pegunungan,Nanti,,BIO-058,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Pinus,Pohon jarum,Taiga & pegunungan,Nanti,,BIO-059,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Juniper,Semak jarum,Taiga & pegunungan,Nanti,,BIO-060,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Rumput alpin,Penutup tanah pegunungan,Taiga & pegunungan,Nanti,,BIO-061,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Lumut kerak,Penutup tanah dingin,Tundra,Nanti,,BIO-062,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Willow kerdil,Semak kutub,Tundra,Nanti,,BIO-063,Sesudah Rilis 1
+Kepentingan bioma,"Tumbuhan hutan sedang, taiga & tundra",Rumput kapas,Rumput tundra,Tundra,Nanti,,BIO-064,Sesudah Rilis 1
+Kepentingan bioma,Batu & kayu alam,Batu besar berlumut,Batu alami penanda lanskap,Semua,Rilis 1,,BIO-065,3 · Inti builder
+Kepentingan bioma,Batu & kayu alam,Batu datar berjemur,Tempat satwa berbaring,Semua,Rilis 1,,BIO-066,Belum dijadwalkan
+Kepentingan bioma,Batu & kayu alam,Singkapan batu,Batu muncul dari tanah,Semua,Rilis 1,,BIO-067,Belum dijadwalkan
+Kepentingan bioma,Batu & kayu alam,Tebing batu buatan,Dinding batu tinggi,Semua,Rilis 1,Bisa jadi pembatas,BIO-068,Belum dijadwalkan
+Kepentingan bioma,Batu & kayu alam,Kerikil dan batu kecil,Detail tanah,Semua,Rilis 1,,BIO-069,Belum dijadwalkan
+Kepentingan bioma,Batu & kayu alam,Batu kopje,Tumpukan batu besar khas sabana,Sabana (Afrika),Rilis 1,Tempat berjaga singa,BIO-070,7 · Sabana
+Kepentingan bioma,Batu & kayu alam,Kayu tumbang,Batang mati di tanah,Semua,Rilis 1,,BIO-071,3 · Inti builder
+Kepentingan bioma,Batu & kayu alam,Tunggul,Sisa pohon,Semua,Rilis 1,,BIO-072,Belum dijadwalkan
+Kepentingan bioma,Batu & kayu alam,Akar besar,Akar menonjol di permukaan,Semua,Rilis 1,,BIO-073,Belum dijadwalkan
+Air & lanskap,Air,Kolam,Kolam kecil sampai besar,Semua,Rilis 1,Butuh filter air untuk satwa,AIR-001,Belum dijadwalkan
+Air & lanskap,Air,Sungai buatan,Aliran air di dalam habitat,Semua,Rilis 1,,AIR-002,Belum dijadwalkan
+Air & lanskap,Air,Air terjun buatan,Air terjun pada tebing batu,Semua,Rilis 1,,AIR-003,Belum dijadwalkan
+Air & lanskap,Air,Mata air,Sumber air kecil yang mengalir,Semua,Rilis 2,,AIR-004,Sesudah Rilis 1
+Air & lanskap,Air,Rawa buatan,Genangan dangkal bervegetasi,Lahan basah & mangrove,Rilis 2,,AIR-005,Sesudah Rilis 1
+Air & lanskap,Air,Air payau,Air campur untuk mangrove,Lahan basah & mangrove,Rilis 2,Dekat muara; aturan masih OPEN,AIR-006,Sesudah Rilis 1
+Air & lanskap,Air,Tepi landai,Akses masuk air yang aman,Semua,Rilis 1,Disarankan untuk satwa yang tidak bisa berenang,AIR-007,Belum dijadwalkan
+Air & lanskap,Air,Pulau buatan,Habitat dikelilingi air,Semua,Rilis 2,Hati-hati untuk orangutan,AIR-008,Sesudah Rilis 1
+Alat bentuk lahan,Alat terrain,Naikkan tanah,Membuat gundukan dan bukit kecil,Semua,Rilis 1,Batas tinggi masih OPEN,TRN-001,3 · Inti builder
+Alat bentuk lahan,Alat terrain,Turunkan / gali,"Membuat cekungan, kolam, parit",Semua,Rilis 1,,TRN-002,3 · Inti builder
+Alat bentuk lahan,Alat terrain,Ratakan,Meratakan lahan untuk bangunan,Semua,Rilis 1,,TRN-003,3 · Inti builder
+Alat bentuk lahan,Alat terrain,Haluskan,Menghaluskan lereng,Semua,Rilis 1,,TRN-004,3 · Inti builder
+Alat bentuk lahan,Alat terrain,Cat material,Mengubah jenis tanah,Semua,Rilis 1,,TRN-005,3 · Inti builder
+Alat bentuk lahan,Alat terrain,Kuas peralihan bioma,Mencampur tepi dua bioma agar menyambung alami,Semua,Rilis 1,Kunci konsep menyambung tapi tidak satu,TRN-006,3 · Inti builder
+Alat bentuk lahan,Alat terrain,Isi air,Mengisi cekungan dengan air,Semua,Rilis 1,,TRN-007,3 · Inti builder
+Alat bentuk lahan,Alat terrain,Buat teras,Lereng bertingkat,Semua,Rilis 2,,TRN-008,Sesudah Rilis 1
+Eksplorasi & rekreasi,Jalur,Jalan tanah,Jalur alami,Semua,Rilis 1,Kemiringan maksimum masih OPEN,EKS-001,3 · Inti builder
+Eksplorasi & rekreasi,Jalur,Jalan batu,Jalur kokoh,Semua,Rilis 1,,EKS-002,6 · Taman & perahu
+Eksplorasi & rekreasi,Jalur,Jalan kerikil,Jalur sederhana,Semua,Rilis 1,,EKS-003,Belum dijadwalkan
+Eksplorasi & rekreasi,Jalur,Batu pijakan,Menyeberang air dangkal,Semua,Rilis 1,,EKS-004,Belum dijadwalkan
+Eksplorasi & rekreasi,Jalur,Tangga alam,Naik lereng curam,Semua,Rilis 1,Ditawarkan saat jalur terlalu curam,EKS-005,Belum dijadwalkan
+Eksplorasi & rekreasi,Jalur,Boardwalk kayu,Jalan di atas rawa dan air,Semua,Rilis 1,,EKS-006,6 · Taman & perahu
+Eksplorasi & rekreasi,Jembatan,Jembatan kayu,Menyeberang sungai kecil,Semua,Rilis 1,Harus cukup tinggi untuk perahu,EKS-007,6 · Taman & perahu
+Eksplorasi & rekreasi,Jembatan,Jembatan gantung tali,Menyeberang sungai dan lembah,Semua,Rilis 1,,EKS-008,6 · Taman & perahu
+Eksplorasi & rekreasi,Jembatan,Jembatan batu lengkung,Jembatan kokoh,Semua,Rilis 2,,EKS-009,Sesudah Rilis 1
+Eksplorasi & rekreasi,Jembatan,Jembatan kanopi,Berjalan di antara tajuk pohon,Hutan hujan tropis,Rilis 2,Jauh dari jangkauan primata,EKS-010,Sesudah Rilis 1
+Eksplorasi & rekreasi,Air & perahu,Dermaga kecil,Tempat naik perahu,Semua,Rilis 1,Wajib sebelum memakai perahu,EKS-011,6 · Taman & perahu
+Eksplorasi & rekreasi,Air & perahu,Perahu kayu / kano,Menjelajah sungai,Semua,Rilis 1,Fitur unggulan; mengikuti alur sungai,EKS-012,6 · Taman & perahu
+Eksplorasi & rekreasi,Air & perahu,Rakit bambu,Menjelajah air tenang,Semua,Rilis 2,,EKS-013,Sesudah Rilis 1
+Eksplorasi & rekreasi,Air & perahu,Perahu tur,Tur sungai untuk pengunjung,Semua,Rilis 2,Butuh dermaga besar,EKS-014,Sesudah Rilis 1
+Eksplorasi & rekreasi,Pengamatan,Menara pandang,Melihat taman dari ketinggian,Semua,Rilis 1,,EKS-015,6 · Taman & perahu
+Eksplorasi & rekreasi,Pengamatan,Dek pandang,Teras di tepi habitat,Semua,Rilis 1,Di luar pembatas habitat,EKS-016,Belum dijadwalkan
+Eksplorasi & rekreasi,Pengamatan,Persembunyian foto,Memotret satwa tanpa terlihat,Semua,Rilis 1,Mendukung jurnal pengamatan,EKS-017,6 · Taman & perahu
+Eksplorasi & rekreasi,Pengamatan,Teropong pengamatan,Melihat satwa dari jauh,Semua,Rilis 1,,EKS-018,Belum dijadwalkan
+Eksplorasi & rekreasi,Pengamatan,Terowongan pengamatan,Melihat satwa dari bawah tanah,Semua,Rilis 2,,EKS-019,Sesudah Rilis 1
+Eksplorasi & rekreasi,Pengamatan,Jendela bawah air,Melihat satwa berenang,Semua,Rilis 2,Butuh kolam habitat,EKS-020,Sesudah Rilis 1
+Eksplorasi & rekreasi,Rekreasi,Gazebo,Tempat berteduh,Semua,Rilis 1,,EKS-021,Belum dijadwalkan
+Eksplorasi & rekreasi,Rekreasi,Area piknik,Istirahat pengunjung,Semua,Rilis 1,,EKS-022,Belum dijadwalkan
+Eksplorasi & rekreasi,Rekreasi,Taman bermain alam,Area bermain anak bertema alam,Semua,Rilis 2,Jauh dari habitat,EKS-023,Sesudah Rilis 1
+Eksplorasi & rekreasi,Rekreasi,Jalur jip safari,Tur kendaraan melewati habitat,Sabana,Nanti,,EKS-024,Sesudah Rilis 1
+Eksplorasi & rekreasi,Rekreasi,Lampu tur malam,Tur melihat satwa nokturnal,Semua,Nanti,Cahaya redup agar tidak mengganggu,EKS-025,Sesudah Rilis 1
+Eksplorasi & rekreasi,Rekreasi,Kereta gantung,Melihat taman dari udara,Semua,Nanti,,EKS-026,Sesudah Rilis 1
+Fasilitas pengunjung,Layanan,Gerbang utama & loket,Pintu masuk dan tiket,Semua,Rilis 1,Satu per sanctuary,PGJ-001,6 · Taman & perahu
+Fasilitas pengunjung,Layanan,Pusat pengunjung,Informasi dan orientasi,Semua,Rilis 1,,PGJ-002,Belum dijadwalkan
+Fasilitas pengunjung,Layanan,Pusat edukasi,Teater mini dan pameran konservasi,Semua,Rilis 2,,PGJ-003,Sesudah Rilis 1
+Fasilitas pengunjung,Layanan,Papan edukasi spesies,Info satwa di depan habitat,Semua,Rilis 1,Menambah edukasi pengunjung,PGJ-004,6 · Taman & perahu
+Fasilitas pengunjung,Layanan,Panggung bincang perawat,Edukasi langsung oleh perawat satwa,Semua,Rilis 2,Bukan pertunjukan satwa,PGJ-005,Sesudah Rilis 1
+Fasilitas pengunjung,Layanan,Toilet,Kebutuhan dasar pengunjung,Semua,Rilis 1,,PGJ-006,6 · Taman & perahu
+Fasilitas pengunjung,Layanan,Kafe,Makan dan minum,Semua,Rilis 1,,PGJ-007,6 · Taman & perahu
+Fasilitas pengunjung,Layanan,Kios minuman,Minuman ringan,Semua,Rilis 1,,PGJ-008,Belum dijadwalkan
+Fasilitas pengunjung,Layanan,Toko suvenir,Pemasukan dan oleh-oleh,Semua,Rilis 1,,PGJ-009,Belum dijadwalkan
+Fasilitas pengunjung,Layanan,Air minum isi ulang,Mengurangi sampah plastik,Semua,Rilis 2,,PGJ-010,Sesudah Rilis 1
+Fasilitas pengunjung,Layanan,Pos P3K,Pertolongan pertama,Semua,Rilis 2,,PGJ-011,Sesudah Rilis 1
+Fasilitas pengunjung,Kenyamanan & arah,Bangku,Tempat duduk,Semua,Rilis 1,,PGJ-012,6 · Taman & perahu
+Fasilitas pengunjung,Kenyamanan & arah,Tempat sampah & daur ulang,Menjaga kebersihan,Semua,Rilis 1,,PGJ-013,6 · Taman & perahu
+Fasilitas pengunjung,Kenyamanan & arah,Penunjuk arah,Membantu navigasi,Semua,Rilis 1,,PGJ-014,6 · Taman & perahu
+Fasilitas pengunjung,Kenyamanan & arah,Peta taman,Peta besar di persimpangan,Semua,Rilis 1,,PGJ-015,Belum dijadwalkan
+Utilitas & infrastruktur,Air & listrik,Pompa air,Mengalirkan air ke kolam dan habitat,Semua,Rilis 1,,UTL-001,7 · Sabana
+Utilitas & infrastruktur,Air & listrik,Filter air,Menjaga air kolam tetap bersih,Semua,Rilis 1,Wajib untuk kolam satwa,UTL-002,7 · Sabana
+Utilitas & infrastruktur,Air & listrik,Menara air,Cadangan air,Semua,Rilis 2,,UTL-003,Sesudah Rilis 1
+Utilitas & infrastruktur,Air & listrik,Panel surya,Listrik ramah lingkungan,Semua,Rilis 2,,UTL-004,Sesudah Rilis 1
+Utilitas & infrastruktur,Air & listrik,Generator,Listrik cadangan,Semua,Rilis 2,,UTL-005,Sesudah Rilis 1
+Utilitas & infrastruktur,Layanan staf,Jalur staf,Akses staf yang tidak dilihat pengunjung,Semua,Rilis 1,Terpisah dari jalur pengunjung,UTL-006,Belum dijadwalkan
+Utilitas & infrastruktur,Layanan staf,Gerbang servis,Akses kendaraan dan staf,Semua,Rilis 1,,UTL-007,Belum dijadwalkan
+Utilitas & infrastruktur,Layanan staf,Kamera satwa,Memantau habitat,Semua,Rilis 2,Terhubung ke ruang kontrol,UTL-008,Sesudah Rilis 1
+Utilitas & infrastruktur,Layanan staf,Pengolah kompos,Mengolah sisa pakan dan kotoran,Semua,Rilis 2,,UTL-009,Sesudah Rilis 1
+Utilitas & infrastruktur,Layanan staf,Lampu jalan,Penerangan jalur,Semua,Rilis 2,Redup di dekat habitat,UTL-010,Sesudah Rilis 1
+Hiasan & tema,Set tema arsitektur,Tema tropis Asia,"Kayu, atap ijuk, ukiran",Hutan hujan tropis (Asia),Rilis 1,Dirancang hormat; tidak meniru benda sakral,HIA-001,Belum dijadwalkan
+Hiasan & tema,Set tema arsitektur,Tema Afrika,"Atap jerami, dinding tanah liat",Sabana (Afrika),Rilis 1,Dirancang hormat; tidak meniru benda sakral,HIA-002,Belum dijadwalkan
+Hiasan & tema,Set tema arsitektur,Tema Amerika,Kayu dan batu,Hutan hujan tropis / Gurun (Amerika),Rilis 2,,HIA-003,Sesudah Rilis 1
+Hiasan & tema,Set tema arsitektur,Tema kutub,Kayu gelap dan batu,Tundra / Taiga,Nanti,,HIA-004,Sesudah Rilis 1
+Hiasan & tema,Set tema arsitektur,Tema modern-alami,"Kaca, baja, dan kayu",Semua,Rilis 2,,HIA-005,Sesudah Rilis 1
+Hiasan & tema,Hiasan,Lampu taman,Penerangan dekoratif,Semua,Rilis 1,,HIA-006,Belum dijadwalkan
+Hiasan & tema,Hiasan,Lentera,Lampu bergaya tradisional,Semua,Rilis 2,,HIA-007,Sesudah Rilis 1
+Hiasan & tema,Hiasan,Patung satwa,Penanda dan dekorasi,Semua,Rilis 1,,HIA-008,Belum dijadwalkan
+Hiasan & tema,Hiasan,Papan nama habitat,Nama habitat dan satwa,Semua,Rilis 1,,HIA-009,Belum dijadwalkan
+Hiasan & tema,Hiasan,Gapura habitat,Pintu masuk area bertema,Semua,Rilis 1,,HIA-010,Belum dijadwalkan
+Hiasan & tema,Hiasan,Pot dan bedeng bunga,Tanaman hias di area pengunjung,Semua,Rilis 1,Hanya di luar habitat,HIA-011,Belum dijadwalkan
+Hiasan & tema,Hiasan,Batu hias,Dekorasi lanskap,Semua,Rilis 1,,HIA-012,Belum dijadwalkan
+Hiasan & tema,Hiasan,Air mancur hias,Dekorasi area pengunjung,Semua,Rilis 2,Tidak di dalam habitat,HIA-013,Sesudah Rilis 1
+Hiasan & tema,Hiasan,Umbul-umbul,Hiasan acara,Semua,Rilis 2,,HIA-014,Sesudah Rilis 1
+Hiasan & tema,Hiasan,Bingkai foto,Titik foto pengunjung,Semua,Rilis 2,,HIA-015,Sesudah Rilis 1
+Alat bentuk lahan,Alat terrain,Tebang pohon,Menebang pohon alami di lahan bangun,Semua,Rilis 1,Hanya pohon alami di dalam lahan milik pemain,TRN-009,3 · Inti builder
+Alat bentuk lahan,Alat terrain,Pindahkan objek alami,"Memindah pohon, semak, atau batu alami",Semua,Rilis 1,Pohon besar mahal dipindah; hanya di lahan milik pemain,TRN-010,3 · Inti builder
