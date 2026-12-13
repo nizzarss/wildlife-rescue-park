@@ -220,8 +220,8 @@ def render_rows(out_dir, rows=("rock", "wood", "plant", "tree"), log_path=LOG):
 
 # Triangle targets per asset (catalog budgets: S 800, M 2500, L 6000, XL 12000). None = keep as is.
 TARGETS = {
-    "RockMossy": 2500, "RockPack": None, "RockMossBoulder": 2500, "RockFlat": 2500, "Rock01": 7000,  # Rock01 = 7 rocks
-    "LogFallen": 6000, "LogMossy": 2500, "Stump": 1500, "StumpForest": 2500, "Roots": 3000,  # Roots = 3 pieces
+    "RockMossy": 2500, "RockPack": None, "RockMossBoulder": 2500, "RockFlat": 2500, "Rock01": 2500,  # Rock01 = one scan split in 7 chunks
+    "LogFallen": 6000, "LogMossy": 2500, "Stump": 1500, "StumpForest": 2500, "Roots": 2500,  # one scan split in chunks
     "Alocasia": None, "Taro": None, "TaroSmall": None, "Fern01": 6000, "FernBeech": None,
     "MonsteraBush": None, "MonsteraTree": 2500, "PlantLow": None, "TropicalPlant2": None,
     "BushReal": None, "ShrubLow": None, "ShrubPack": 5000,
@@ -371,3 +371,44 @@ def remove_ground(name, tol_frac=0.05, normal_min=0.7, keep_frac=0.05):
         ch.matrix_world = Matrix.Translation((0, 0, -dz)) @ ch.matrix_world
     report["lowered"] = round(dz, 2)
     return report
+
+
+def join_chunks(name, merge_dist=0.002):
+    """Sketchfab splits big scans into several objects (16-bit index limit). Decimating the chunks
+    separately opens cracks along the seams, so join them into one mesh and weld the seam first."""
+    import bmesh
+    objs = asset_meshes(name)
+    if len(objs) < 2:
+        return 1
+    with bpy.context.temp_override(active_object=objs[0], selected_editable_objects=objs, selected_objects=objs):
+        bpy.ops.object.join()
+    o = asset_meshes(name)[0]
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=merge_dist)
+    bm.to_mesh(o.data)
+    bm.free()
+    return len(objs)
+
+
+def set_down(name):
+    """Moves an asset so its lowest point sits on the pivot height (after clean-up or decimation)."""
+    bpy.context.view_layer.update()
+    root = bpy.data.objects["PK_" + name + "_Root"]
+    zmin = min((o.matrix_world @ v.co).z for o in asset_meshes(name) for v in o.data.vertices)
+    dz = zmin - root.location.z
+    for ch in root.children:
+        ch.matrix_world = Matrix.Translation((0, 0, -dz)) @ ch.matrix_world
+    return round(dz, 2)
+
+
+def remove_asset(name):
+    c = bpy.data.collections.get("PK_" + name)
+    if not c:
+        return 0
+    n = len(c.objects)
+    for o in list(c.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    bpy.data.collections.remove(c)
+    bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+    return n
