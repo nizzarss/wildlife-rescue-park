@@ -1,0 +1,10 @@
+Tanggal,Versi,Item,Perubahan,Alasan
+2026-12-10,0.3.2,"Registry A1, header kolom E, TECH-001 kriteria 1, SPEC-002 dan SPEC-003 kriteria 4 dan 5, EXP-003 kriteria 4, catatan RESCUE-001","Rujukan persetujuan rutin diarahkan ke ChatGPT sebagai Product Director (DR-011). Header kolom E menjadi ""Keputusan / pertanyaan terbuka"". Pengujian oleh PO (AI-003, AI-004, TECH-001 kriteria 2) tidak berubah. Semua fitur tetap PROPOSED",Review Product Director pada PR #5; DR-011
+2026-12-10,0.3.2,"Tab Kawasan dan zona, Cek ambang",Catatan baris 1 dan alternatif dua zona merujuk ke keputusan ChatGPT (DR-011),Review Product Director pada PR #5; DR-011
+2026-12-10,0.3.2,Tab Referensi ID,"Status pertanyaan ONB-Q6, ONB-Q7, REG-Q1 sampai REG-Q6, REG-Q8, REG-Q9 menjadi MENUNGGU CHATGPT (DR-011); REG-Q7 tetap MENUNGGU PO karena menyangkut kepemilikan; baris DR-011 ditambahkan; versi DOC-B dan DOC-C 0.3.2",Review Product Director pada PR #5; DR-011
+2026-12-10,0.3.2,Tab Changelog 0.3.1,Diganti nama menjadi Changelog repo,Tab memuat lebih dari satu versi repo
+2026-12-10,0.3.1,Seluruh registry,"Diekspor dari Claude Sheet v0.3 (revisi 8) ke XLSX dan CSV di repo. Isi fitur, status, dan acceptance criteria tidak berubah; semua fitur tetap PROPOSED",Fase 2: dokumen kerja Claude masuk repo
+2026-12-10,0.3.1,Registry A1,Catatan versi menyebut v0.3.1 dan tab ini,Ekspor repo
+2026-12-10,0.3.1,RESCUE-001 kriteria 1,Path docs/04_DECISION_LOG.md menjadi docs/project-bible/04_DECISION_LOG.md,Lokasi Project Bible setelah Fase 1
+2026-12-10,0.3.1,Tab Referensi ID,"Sumber CORE-001 dan DR-001 sampai DR-010 memakai docs/project-bible/; tautan artifact privat untuk ONB-Q5–Q7, DISC-D1–D8, DOC-B, DOC-C diganti path repo; baris singkatan 00–05 §x diperbarui ke struktur setelah Fase 1",Repo publik: tautan artifact privat tidak bisa dibuka; lokasi Project Bible setelah Fase 1
+2026-12-10,0.3.1,Tab Changelog 0.3.1,Tab baru,Pencatatan perubahan sesuai CHANGE_MANAGEMENT.md

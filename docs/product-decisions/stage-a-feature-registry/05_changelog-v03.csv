@@ -1,0 +1,15 @@
+Tanggal,Item,Perubahan,Alasan
+2026-12-10,Seluruh registry,Versi naik ke v0.3; semua status tetap PROPOSED; tidak ada yang diubah menjadi APPROVED atau SPECIFIED,Review PO dan ChatGPT
+2026-12-10,RESCUE-001,"Baris baru (baris 18) sebagai draf kondisional, bergantung pada OD-05 dan REG-Q9",Permintaan review
+2026-12-10,Tab Kawasan dan zona,"Tab baru: hubungan satu kawasan dengan Forest Canopy Zone dan Riverbank Habitat Zone, ditambah alternatif dua zona",Permintaan review
+2026-12-10,WORLD-002,Kriteria 1 menyebut model kawasan (REG-Q8); kriteria 2 ditambah batas frame lambat,Kawasan; cek ambang
+2026-12-10,BUILD-001,Kriteria disesuaikan dengan OD-06 v0.3 (socket + permukaan alami); ditambah kriteria seed variasi dan uji kesan grid; kriteria waktu dipecah menjadi waktu server dan waktu penguji,OD-06 v0.3; cek ambang
+2026-12-10,"SPEC-002, SPEC-003","Kriteria 5 baru: lokasi sumber, jenis data, dan penanda POPULATION_SPECIFIC",Catatan generalisasi di DOC-C v0.3
+2026-12-10,HAB-003,"Kriteria 3 memakai zoneId yang bukan milik pengirim, karena Stage A satu pemilik per server; kriteria 5 baru untuk subzona",OD-02 opsi C; REG-Q8
+2026-12-10,AI-002,Kriteria 3 memakai rumus relatif terhadap panjang jalur,Cek ambang
+2026-12-10,"ANIM-001, ANIM-002","Kriteria replikasi ditulis ulang untuk arsitektur A dan B; ditambah kriteria streaming dan pemain baru masuk, izin aset di experience pemilik final, dan jumlah satwa dari REG-Q3",Permintaan review; dokumentasi Animator
+2026-12-10,"AI-003, AI-004",Definisi tersangkut memakai jendela 8 detik dan batas pemulihan; label populasi pada nilai profil,Cek ambang; DOC-C
+2026-12-10,EXP-003,Kriteria 4 tidak berlaku di Stage A; OD-02 ditambahkan sebagai keputusan terkait,OD-02 opsi C
+2026-12-10,TECH-002,Kriteria 3 dan 5 diperjelas; kriteria 6 baru soal ownerId yang ditentukan server,OD-02 opsi C
+2026-12-10,Tab Cek ambang,Tab baru: semua ambang [draf] diperiksa ulang beserta dasarnya,Permintaan review
+2026-12-10,Tab Referensi ID,"Path memakai docs/ di root repo; status OD diperbarui; REG-Q8, REG-Q9, dan singkatan path ditambahkan; DOC-B dan DOC-C menunjuk v0.3",Struktur repo; revisi
