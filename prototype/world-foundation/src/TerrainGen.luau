@@ -95,7 +95,16 @@ function T.surfaceMaterial(x: number, z: number, h: number, slope: number, rd: n
 	if rd < hw + 40 then
 		return (n1 < -0.3 and M.Mud) or (n3 > 0.15 and M.Grass) or M.LeafyGrass
 	end
-	if rimT > 0.03 or G.inGrove(x, z) then
+	-- v0.2: leaf-litter forest floor wherever the forest-density field is high enough
+	-- (no grass decoration there, which is also cheaper to render)
+	if G.forestDensity(x, z) > Config.Forest.floorThreshold or rimT > 0.03 then
+		return (n2 > 0.55 and M.Mud) or M.LeafyGrass
+	end
+	-- natural light gaps and trail sides stay leaf litter as well; open grass is kept for the
+	-- buildable plots (with their edge strip) and the arrival clearing
+	local sp = Config.Spawn
+	local nearArrival = math.sqrt((x - sp.X) ^ 2 + (z - sp.Z) ^ 2) < Config.ArrivalRadius + 8
+	if not nearArrival and G.plotDist(x, z) > Config.Forest.plotMargin + 4 then
 		return (n2 > 0.6 and M.Mud) or M.LeafyGrass
 	end
 	-- open valley floor (where the buildable plots are)

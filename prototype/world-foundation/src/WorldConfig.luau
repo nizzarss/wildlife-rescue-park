@@ -6,7 +6,7 @@
 
 local Config = {}
 
-Config.Version = "0.1.0"
+Config.Version = "0.2.0"
 Config.Seed = 20261213
 
 -- World: 1024 x 1024 studs, centred on the origin. Units are studs.
@@ -76,7 +76,81 @@ Config.Trails = {
 }
 Config.RiversideTrailZ = { -300, 330 }
 
--- Vegetation caps for the world environment (kept low on purpose for PC + mobile).
+-- v0.2 rainforest refinement: forest-density field (WorldGeometry.forestDensity)
+Config.Forest = {
+	-- Forest is the default land cover; openness is the exception (plots, trails, arrival,
+	-- viewpoint, river). Low-frequency noise carves natural light gaps into the forest.
+	base = 0.62,
+	rimBonus = 0.3,
+	groveBonus = 0.2,
+	noiseBase = 0.9, -- density multiplier = noiseBase + noiseLarge*noise(80 st) + noiseSmall*noise(25 st)
+	noiseLarge = 0.75,
+	noiseSmall = 0.22,
+	plotMargin = 6, -- studs of open edge kept around every buildable plot
+	plotRamp = 22, -- forest thickens over this distance away from a plot
+	trailClear = 4,
+	trailRamp = 8,
+	floorThreshold = 0.3, -- terrain becomes leaf-litter forest floor above this density
+}
+
+-- v0.2 vegetation caps (rainforest layers). Trees use WRP_ForestLibrary2 (set v2);
+-- ferns, shrubs and pandan still come from WRP_ForestLibrary (set v1).
+Config.Veg2 = {
+	-- Fewer, larger trees close the canopy at a lower part count than many small ones.
+	-- Candidates are taken in order of forest density, so the densest areas close up first
+	-- and thinner areas stay as light gaps filled by mid-storey trees and palms.
+	-- Trees grow larger away from trails and plots ("deep" forest, hills), where there is no
+	-- close-up scale reference; crown area grows with scale squared at the same part count.
+	emergents = 30,
+	emergentScale = { 1.45, 1.85 },
+	emergentMinDist = 70,
+	canopy = 330,
+	canopyScaleNear = { 1.1, 1.4 }, -- next to trails and plots
+	canopyScaleDeep = { 1.45, 1.85 }, -- 60+ studs away from trails and plots
+	crownSpacing = 10.5, -- canopy trunk spacing radius per unit of scale; crowns overlap
+	mid = 200,
+	midScale = { 1.1, 1.7 },
+	riverine = 60,
+	palms = 220,
+	palmScale = { 0.9, 1.5 },
+	aroids = 100,
+	palmClumps = 80,
+	ferns = 160,
+	shrubs = 60,
+	pandan = 60,
+	closeRange = 40, -- trees within this distance of a trail keep full mesh detail
+	-- Understory (mid-storey, palms, ground plants) is concentrated in the band the player
+	-- actually sees at eye level: along trails and around plot edges. Deep forest gets the
+	-- canopy, which is what is visible of it from the trails, the viewpoint and the air.
+	viewBandTrail = 40,
+	viewBandPlot = 45,
+}
+
+-- Lighting and atmosphere (v0.2): humid tropical morning, no blur or heavy fog.
+Config.Lighting = {
+	ClockTime = 9.4,
+	Brightness = 2.4,
+	Ambient = Color3.fromRGB(64, 70, 62),
+	OutdoorAmbient = Color3.fromRGB(112, 122, 110),
+	EnvironmentDiffuseScale = 0.65,
+	EnvironmentSpecularScale = 0.35,
+	ShadowSoftness = 0.25,
+	Atmosphere = { Density = 0.28, Offset = 0.08, Color = Color3.fromRGB(196, 208, 198), Decay = Color3.fromRGB(104, 118, 104), Glare = 0.12, Haze = 1.15 },
+	ColorCorrection = { Saturation = 0.08, Contrast = 0.07, TintColor = Color3.fromRGB(252, 255, 248) },
+	Bloom = { Intensity = 0.2, Size = 24, Threshold = 1.7 },
+	SunRays = { Intensity = 0.06, Spread = 0.8 },
+	Clouds = { Cover = 0.62, Density = 0.55, Color = Color3.fromRGB(240, 242, 238) },
+	Water = { Color = Color3.fromRGB(70, 74, 48), Transparency = 0.3, Reflectance = 0.3, WaveSize = 0.06, WaveSpeed = 6 },
+	-- Terrain material colours: darker olive leaf litter under the forest so the floor no
+	-- longer reads as lawn; the open Grass of the buildable plots stays brighter.
+	TerrainColors = {
+		LeafyGrass = Color3.fromRGB(60, 74, 38),
+		Mud = Color3.fromRGB(74, 60, 44),
+		Grass = Color3.fromRGB(86, 110, 58),
+	},
+}
+
+-- v0.1 vegetation caps (kept for the v0.1 generator path).
 Config.Veg = {
 	rim = 80,
 	ridge = 24,

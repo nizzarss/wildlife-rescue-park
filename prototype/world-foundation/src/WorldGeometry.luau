@@ -104,4 +104,52 @@ function G.inGrove(x: number, z: number): boolean
 	return x > g.x0 and x < g.x1 and z > g.z0 and z < g.z1
 end
 
+-- Distance from (x, z) to the nearest buildable plot (0 inside a plot).
+function G.plotDist(x: number, z: number): number
+	local best = math.huge
+	for _, p in Config.Plots do
+		local dx = math.max(p.x0 - x, 0, x - p.x1)
+		local dz = math.max(p.z0 - z, 0, z - p.z1)
+		local d = math.sqrt(dx * dx + dz * dz)
+		if d < best then
+			best = d
+		end
+	end
+	return best
+end
+
+-- Forest density 0..1 for the world environment (v0.2). Zero on plots, trails, the arrival
+-- clearing, the viewpoint and in the river; denser on the hills and in the grove; broken up by
+-- noise so the forest has natural cores, thinner patches and small gaps.
+function G.forestDensity(x: number, z: number): number
+	local F = Config.Forest
+	local pd = G.plotDist(x, z)
+	if pd < F.plotMargin then
+		return 0
+	end
+	local td = G.trailDist(x, z)
+	if td < F.trailClear then
+		return 0
+	end
+	local sp = Config.Spawn
+	local da = math.sqrt((x - sp.X) ^ 2 + (z - sp.Z) ^ 2)
+	if da < Config.ArrivalRadius + 4 then
+		return 0
+	end
+	local vp = Config.Viewpoint
+	if math.sqrt((x - vp.X) ^ 2 + (z - vp.Z) ^ 2) < 22 then
+		return 0
+	end
+	local rd = math.abs(x - G.riverX(z))
+	if rd < G.riverHalfWidth(z) + 2 then
+		return 0
+	end
+	local d = F.base + F.rimBonus * G.rimT(x, z) + (if G.inGrove(x, z) then F.groveBonus else 0)
+	d *= G.smooth((pd - F.plotMargin) / F.plotRamp)
+	d *= G.smooth((td - F.trailClear) / F.trailRamp)
+	d *= G.smooth((da - Config.ArrivalRadius - 4) / 14)
+	local n = F.noiseBase + F.noiseLarge * math.noise(x / 80, z / 80, 21.7) + F.noiseSmall * math.noise(x / 25, z / 25, 3.3)
+	return math.clamp(d * n, 0, 1)
+end
+
 return G
