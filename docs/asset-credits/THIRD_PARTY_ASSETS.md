@@ -3,7 +3,7 @@
 | Field | Isi |
 |---|---|
 | Dokumen | `docs/asset-credits/THIRD_PARTY_ASSETS.md` |
-| Versi | 0.2.0 |
+| Versi | 0.3.0 |
 | Status | DRAFT (daftar kerja) |
 | Tanggal | 2026-12-13 |
 | Penanggung jawab | Claude Assistant Manager |
@@ -63,8 +63,11 @@ Daftar ini mencatat setiap model 3D dari pihak ketiga yang masuk ke proyek: asal
 | `PalmTropical` | Pohon | Tropical Palm Tree | assetfactory | [link](https://sketchfab.com/3d-models/tropical-palm-tree-e9555d51399a408abff3f373c00e17ea) | SKETCHFAB Standard | Boleh (lisensi Sketchfab Standard) |
 | `Pohutukawa` | Pohon | Pohutukawa tree 4 | b_nealie | [link](https://sketchfab.com/3d-models/pohutukawa-tree-4-6c65432e92cc4230b8b07daad09a5d8e) | CC-BY-4.0 | Usul tidak dipakai (artefak langit di scan); tidak perlu kredit bila tidak dipakai |
 | `TreeLow` | Pohon | Tree low poly lowpoly | 00amza | [link](https://sketchfab.com/3d-models/tree-low-poly-lowpoly-73201f05280d48dcb10ed4ca362d69f8) | CC-BY-4.0 | Boleh, wajib kredit |
+| `OU_Adult_A` | Satwa | orangutan | boy the insane | [link](https://sketchfab.com/3d-models/orangutan-ccf3e4387c78417e88fa83f550ff7fe2) | CC-BY-4.0 | Boleh, wajib kredit. Dipakai sebagai orangutan dewasa |
+| `OU_Baby_C` | Satwa | Orangutan | Betopratama | [link](https://sketchfab.com/3d-models/orangutan-86d6deb0a5d94137b34263932f7ed02f) | CC-BY-4.0 | Boleh, wajib kredit. Dipakai sebagai bayi (tekstur dilukis ulang, rig baru) |
+| `OU_ScanB` | Satwa | Orangutan animal 3d model free | iRahulRajput | [link](https://sketchfab.com/3d-models/orangutan-animal-3d-model-free-62fa036a5fea447e9441332c1ac6228e) | CC-BY-4.0 | Tidak dipakai (1,97 juta segitiga, tanpa rig) |
 
-Hitungan: 30 aset. Status rilis: 25 CC-BY, 2 Sketchfab Standard, 3 PLACEHOLDER (2 NC, 1 lisensi tidak diketahui).
+Hitungan: 33 aset (30 alam + 3 orangutan, ditambahkan 2026-12-14). Status rilis: 25 CC-BY, 2 Sketchfab Standard, 3 PLACEHOLDER (2 NC, 1 lisensi tidak diketahui).
 
 Status olah (2026-12-13): 28 aset sudah dioptimasi dan diekspor (belum diunggah ke Roblox); BanyanBig belum diolah; Pohutukawa diusulkan tidak dipakai.
 
@@ -74,3 +77,4 @@ Status olah (2026-12-13): 28 aset sudah dioptimasi dan diekspor (belum diunggah 
 |---|---|---|---|---|
 | 2026-12-13 | 0.1.0 | Semua | Daftar pertama 30 aset dari PO | Aset pihak ketiga mulai dipakai di prototipe |
 | 2026-12-13 | 0.2.0 | Perubahan, Daftar aset | Catat perubahan yang dilakukan saat optimasi; status BanyanBig dan Pohutukawa; tautan laporan | 28 aset selesai dioptimasi |
+| 2026-12-14 | 0.3.0 | Daftar aset | Tambah 3 model orangutan dari PO | Tahap satwa (orangutan) dimulai |
