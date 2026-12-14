@@ -1,4 +1,4 @@
--- WRP Builder prototype 0.1 — server (ServerScriptService.WRP_BuildServer)
+-- WRP Builder prototype 0.2 — server (ServerScriptService.WRP_BuildServer)
 -- * builds the catalog in ReplicatedStorage from the Studio libraries (ServerStorage)
 -- * computes the buildability grid of the open start zone and publishes it
 -- * places, moves and deletes objects and fells natural trees on request, after checking them
@@ -43,7 +43,9 @@ Catalog = Instance.new("Folder")
 Catalog.Name = "Catalog"
 local Items = {} -- id -> template
 
-local function addItem(model: Model, id: string, cat: string, name: string, order: number, source: string)
+-- Every catalog item belongs to a group (one card in the catalog); the variants of a group are
+-- the shapes of one pack. The client picks a variant, the server only checks that it exists.
+local function addItem(model: Model, id: string, cat: string, group: string, groupName: string, variant: number)
 	local t = model:Clone()
 	t.Name = id
 	local _, size = t:GetBoundingBox()
@@ -54,48 +56,56 @@ local function addItem(model: Model, id: string, cat: string, name: string, orde
 	end
 	t:SetAttribute("ItemId", id)
 	t:SetAttribute("Category", cat)
-	t:SetAttribute("DisplayName", name)
-	t:SetAttribute("Order", order)
-	t:SetAttribute("Source", source)
+	t:SetAttribute("Group", group)
+	t:SetAttribute("GroupName", groupName)
+	t:SetAttribute("Variant", variant)
 	t:SetAttribute("Footprint", math.floor(math.max(size.X, size.Z) * 10) / 10)
 	t:SetAttribute("Height", math.floor(size.Y * 10) / 10)
 	t.Parent = folder(Catalog, cat)
 	Items[id] = t
 end
 
-local order = 0
+local hiddenVariants = 0
 local NL = SS:FindFirstChild("WRP_NatureLibrary")
 if NL then
 	for _, m in NL:GetChildren() do
 		local src = Config.Sources[m.Name]
-		if m:IsA("Model") and src then
-			order += 1
-			addItem(m, m.Name, src.cat, src.name, order, m.Name)
+		if m:IsA("Model") and src and not Config.HiddenSources[m.Name] then
+			addItem(m, m.Name, src.cat, m.Name, src.name, 1)
 		end
 	end
 end
 local TP = SS:FindFirstChild("WRP_ThirdPartyLibrary")
 if TP then
-	local sources = TP:GetChildren()
-	table.sort(sources, function(a, b)
-		return a.Name < b.Name
-	end)
-	for _, f in sources do
+	for _, f in TP:GetChildren() do
 		local src = Config.Sources[f.Name]
-		if src then
-			local vars = f:GetChildren()
+		if src and not Config.HiddenSources[f.Name] then
+			local vars, biggest = {}, 0
+			for _, m in f:GetChildren() do
+				if m:IsA("Model") then
+					local _, size = m:GetBoundingBox()
+					local side = math.max(size.X, size.Y, size.Z)
+					biggest = math.max(biggest, side)
+					table.insert(vars, { m = m, side = side })
+				end
+			end
 			table.sort(vars, function(a, b)
-				return a.Name < b.Name
+				return a.m.Name < b.m.Name
 			end)
-			for i, m in vars do
-				order += 1
-				local name = if #vars > 1 then ("%s %d"):format(src.name, i) else src.name
-				addItem(m, m.Name, src.cat, name, order, f.Name)
-				Items[m.Name]:SetAttribute("Credit", f:GetAttribute("Credit"))
+			local n = 0
+			for _, v in vars do
+				if v.side >= biggest * Config.MinVariantShare then
+					n += 1
+					addItem(v.m, v.m.Name, src.cat, f.Name, src.name, n)
+					Items[v.m.Name]:SetAttribute("Credit", f:GetAttribute("Credit"))
+				else
+					hiddenVariants += 1
+				end
 			end
 		end
 	end
 end
+Build:SetAttribute("HiddenVariants", hiddenVariants)
 Catalog.Parent = Build
 local itemCount = 0
 for _ in Items do

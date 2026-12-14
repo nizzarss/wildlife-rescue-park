@@ -3,7 +3,7 @@
 
 local C = {}
 
-C.Version = "0.1.0"
+C.Version = "0.2.0"
 
 -- Buildability grid over the open start zone (published by the server, read by both sides).
 -- Codes: "1" build, "0" outside the land, "2" road, "3" water, "4" entrance, "5" river corridor.
@@ -22,6 +22,22 @@ C.LockedZones = {
 C.MaxObjects = 1500 -- placed objects per server
 C.ActionsPerSecond = 8 -- per player
 C.MinScale, C.MaxScale = 0.8, 1.25
+
+-- Placing
+C.ScaleJitter = 0.06 -- each placed object gets a random size within ±6 %, shown in the preview first
+C.Rotate = {
+	step = 45, -- degrees per tap of R or a rotate button
+	holdDelay = 0.25, -- seconds before a held key or button starts turning smoothly
+	spinSpeed = 140, -- degrees per second while held
+	snap = 15, -- degrees, while Shift is held during drag-rotate
+}
+
+-- Catalog curation. Pack splitting (PR #14) also produced loose leaves and chips; a variant is
+-- shown only when its largest side is at least this share of the largest variant of its pack.
+C.MinVariantShare = 0.35
+-- Sources kept out of the catalog for now. BambooPack holds fence pieces and one 79-stud scene,
+-- which belong to the later fence and path tools, not to nature placement.
+C.HiddenSources = { BambooPack = true }
 
 -- Camera (studs, degrees)
 C.Camera = {
@@ -80,6 +96,13 @@ C.Sources = {
 	BambooTree = { cat = "Pohon", name = "Rumpun bambu" },
 	BambooSet = { cat = "Pohon", name = "Bambu" },
 	BambooPack = { cat = "Pohon", name = "Bambu & pagar bambu" },
+}
+
+-- Names shown for natural plants (NaturalKind from SiteVegetation)
+C.NaturalNames = {
+	Tree = "Pohon", BigTree = "Pohon besar", RiverTree = "Pohon tepi sungai", SmallTree = "Pohon kecil",
+	Palm = "Palem", PalmClump = "Rumpun palem", Shrub = "Semak", Fern = "Pakis", Aroid = "Talas-talasan",
+	Pandan = "Pandan", Wood = "Kayu", Rock = "Batu", Plant = "Tanaman",
 }
 
 -- Natural kinds that leave a stump when felled

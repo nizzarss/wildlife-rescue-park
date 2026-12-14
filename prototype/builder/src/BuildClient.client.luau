@@ -1,8 +1,12 @@
--- WRP Builder prototype 0.1 — client (StarterPlayerScripts.WRP_BuildClient, LocalScript)
+-- WRP Builder prototype 0.2 — client (StarterPlayerScripts.WRP_BuildClient, LocalScript)
 -- Children: BuildCamera, BuildUI (ModuleScripts).
--- B or the "Bangun" button switches between walking and build mode. In build mode:
---   1 Taruh (place from the catalog)   2 Pindah (move)   3 Hapus (delete own objects)   4 Tebang (fell nature)
---   R rotate 15°, X cancel, WASD/arrows pan, Q/E orbit, wheel zoom, right-drag orbit, middle-drag pan.
+-- No tool modes. B or "Bangun" enters build mode, then:
+--   * Pick a card in the catalog: the object follows the pointer. Click to place it, or hold the
+--     button and drag to aim it first. R turns it (tap 45°, hold to turn smoothly), T shows another
+--     shape. Right click, X or "Batal" stops placing; clicking the same card again does too.
+--   * Click an object on the land: a small menu shows Pindah, ↺ ↻ and Hapus (own objects) or
+--     Tebang (natural plants). Dragging an object moves it at once. R turns it, Delete removes it.
+--   * Touch: tap the land to choose a spot, turn with ↺ ↻, then ✓ Pasang.
 -- The server checks every action; this script only shows previews.
 -- Status: PROPOSED (2026-12-14).
 
@@ -10,6 +14,7 @@ local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local UIS = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
+local GuiService = game:GetService("GuiService")
 
 local player = Players.LocalPlayer
 local Build = RS:WaitForChild("WRP_Build")
@@ -27,6 +32,7 @@ local Placed = Built:WaitForChild("Objects")
 local Natural = World:WaitForChild("WorldEnvironment"):WaitForChild("Vegetation"):WaitForChild("NaturalOnLand")
 
 local Z = Config.StartZone
+local ROT = Config.Rotate
 local cam = CameraMod.new(Config.Camera, { x0 = Z.x0 - 120, x1 = Z.x1 + 120, z0 = Z.z0 - 120, z1 = Z.z1 + 60 })
 local ui = UIMod.new(Config, player:WaitForChild("PlayerGui"))
 
@@ -38,7 +44,7 @@ local function log(...)
 end
 
 ---------------------------------------------------------------------------------------------
--- Input actions (keyboard and gamepad); mouse and touch gestures are read in BuildCamera
+-- Input actions (keyboard and gamepad); mouse and touch are read through UserInputService
 ---------------------------------------------------------------------------------------------
 local function make(class: string, props, parent: Instance)
 	local o = Instance.new(class)
@@ -49,30 +55,80 @@ local function make(class: string, props, parent: Instance)
 	return o
 end
 
+local function action(ctx: InputContext, name: string, kind: Enum.InputActionType, bindings)
+	local a = make("InputAction", { Name = name, Type = kind }, ctx)
+	for _, b in bindings do
+		make("InputBinding", b, a)
+	end
+	return a
+end
+
 local always = make("InputContext", { Name = "WRP_BuildToggle", Priority = 1, Sink = false, Enabled = true }, script)
-local toggleAction = make("InputAction", { Name = "ToggleBuild", Type = Enum.InputActionType.Bool }, always)
-make("InputBinding", { KeyCode = Enum.KeyCode.B }, toggleAction)
-make("InputBinding", { KeyCode = Enum.KeyCode.ButtonY }, toggleAction)
+local toggleAction = action(always, "ToggleBuild", Enum.InputActionType.Bool, { { KeyCode = Enum.KeyCode.B }, { KeyCode = Enum.KeyCode.ButtonY } })
 
 local ctx = make("InputContext", { Name = "WRP_Build", Priority = 2, Sink = true, Enabled = false }, script)
-local panAction = make("InputAction", { Name = "Pan", Type = Enum.InputActionType.Direction2D }, ctx)
-make("InputBinding", { Up = Enum.KeyCode.W, Down = Enum.KeyCode.S, Left = Enum.KeyCode.A, Right = Enum.KeyCode.D }, panAction)
-make("InputBinding", { Up = Enum.KeyCode.Up, Down = Enum.KeyCode.Down, Left = Enum.KeyCode.Left, Right = Enum.KeyCode.Right }, panAction)
-make("InputBinding", { KeyCode = Enum.KeyCode.Thumbstick1 }, panAction)
-local orbitAction = make("InputAction", { Name = "Orbit", Type = Enum.InputActionType.Direction1D }, ctx)
-make("InputBinding", { Up = Enum.KeyCode.Q, Down = Enum.KeyCode.E }, orbitAction)
-make("InputBinding", { Up = Enum.KeyCode.ButtonL1, Down = Enum.KeyCode.ButtonR1 }, orbitAction)
-local rotateAction = make("InputAction", { Name = "Rotate", Type = Enum.InputActionType.Bool }, ctx)
-make("InputBinding", { KeyCode = Enum.KeyCode.R }, rotateAction)
-local cancelAction = make("InputAction", { Name = "Cancel", Type = Enum.InputActionType.Bool }, ctx)
-make("InputBinding", { KeyCode = Enum.KeyCode.X }, cancelAction)
-make("InputBinding", { KeyCode = Enum.KeyCode.ButtonB }, cancelAction)
-local modeKeys = { place = Enum.KeyCode.One, move = Enum.KeyCode.Two, delete = Enum.KeyCode.Three, fell = Enum.KeyCode.Four }
-local modeActions = {}
-for mode, key in modeKeys do
-	local a = make("InputAction", { Name = "Mode_" .. mode, Type = Enum.InputActionType.Bool }, ctx)
-	make("InputBinding", { KeyCode = key }, a)
-	modeActions[mode] = a
+local panAction = action(ctx, "Pan", Enum.InputActionType.Direction2D, {
+	{ Up = Enum.KeyCode.W, Down = Enum.KeyCode.S, Left = Enum.KeyCode.A, Right = Enum.KeyCode.D },
+	{ Up = Enum.KeyCode.Up, Down = Enum.KeyCode.Down, Left = Enum.KeyCode.Left, Right = Enum.KeyCode.Right },
+	{ KeyCode = Enum.KeyCode.Thumbstick1 },
+})
+local orbitAction = action(ctx, "Orbit", Enum.InputActionType.Direction1D, {
+	{ Up = Enum.KeyCode.Q, Down = Enum.KeyCode.E },
+	{ Up = Enum.KeyCode.ButtonL1, Down = Enum.KeyCode.ButtonR1 },
+})
+local rotateAction = action(ctx, "Rotate", Enum.InputActionType.Bool, { { KeyCode = Enum.KeyCode.R } })
+local variantAction = action(ctx, "Variant", Enum.InputActionType.Bool, { { KeyCode = Enum.KeyCode.T } })
+local cancelAction = action(ctx, "Cancel", Enum.InputActionType.Bool, { { KeyCode = Enum.KeyCode.X }, { KeyCode = Enum.KeyCode.ButtonB } })
+local removeAction = action(ctx, "Remove", Enum.InputActionType.Bool, { { KeyCode = Enum.KeyCode.Delete }, { KeyCode = Enum.KeyCode.Backspace } })
+
+local function typing(): boolean
+	return UIS:GetFocusedTextBox() ~= nil
+end
+
+---------------------------------------------------------------------------------------------
+-- Catalog groups: one card per kind of object, its variants are the shapes
+---------------------------------------------------------------------------------------------
+local Groups = {} -- [category] = { { key, name, variants = { Model }, size } }
+
+local function buildGroups()
+	for _, c in Config.Categories do
+		local f = Catalog:FindFirstChild(c.id)
+		local byKey, list = {}, {}
+		if f then
+			for _, m in f:GetChildren() do
+				local key = m:GetAttribute("Group") or m.Name
+				local g = byKey[key]
+				if not g then
+					g = { key = key, name = m:GetAttribute("GroupName") or key, variants = {}, size = 0 }
+					byKey[key] = g
+					table.insert(list, g)
+				end
+				table.insert(g.variants, m)
+				g.size = math.max(g.size, m:GetAttribute("Height") or 0)
+			end
+		end
+		for _, g in list do
+			table.sort(g.variants, function(a, b)
+				return (a:GetAttribute("Variant") or 0) < (b:GetAttribute("Variant") or 0)
+			end)
+		end
+		table.sort(list, function(a, b) -- small to large
+			return a.size < b.size
+		end)
+		Groups[c.id] = list
+	end
+end
+buildGroups()
+
+local function findGroup(key: string)
+	for _, list in Groups do
+		for _, g in list do
+			if g.key == key then
+				return g
+			end
+		end
+	end
+	return nil
 end
 
 ---------------------------------------------------------------------------------------------
@@ -80,20 +136,24 @@ end
 ---------------------------------------------------------------------------------------------
 local S = {
 	on = false,
-	mode = "place",
+	state = "idle", -- "idle" | "place" | "selected"
 	category = Config.Categories[1].id,
-	item = nil :: string?,
-	yaw = 0,
+	group = nil, -- catalog group being placed
+	variant = 1,
 	scale = 1,
-	random = true,
+	carrying = nil :: Model?, -- existing object being moved (state "place")
+	carryKind = nil :: string?,
+	dragCarry = false, -- the move was started by dragging; releasing the button drops it
+	yaw = 0,
 	ghost = nil :: Model?,
 	ghostHL = nil :: Highlight?,
-	ghostId = nil :: string?,
-	carrying = nil :: Model?, -- move mode: the object being moved
-	hover = nil :: Model?,
-	hoverKind = nil :: string?,
+	aim = nil, -- { anchor: Vector3, screen: Vector2, turning: boolean } while the button is held
+	press = nil, -- { m, kind, screen } button held on an object (becomes a drag when moved)
+	pending = nil :: Vector3?, -- touch: spot chosen, waiting for ✓
+	selected = nil :: Model?,
+	selectedKind = nil :: string?,
+	rotHold = nil, -- { dir, t0 } rotate key or button held while placing
 	busy = false,
-	pointer = nil :: Vector2?, -- last pointer position (mouse or tap), viewport space
 	naturals = {} :: { Model },
 }
 
@@ -105,35 +165,75 @@ terrainParams.IgnoreWater = false
 local pickParams = RaycastParams.new()
 pickParams.FilterType = Enum.RaycastFilterType.Exclude
 
+local P = Config.UI
 local hoverHL = make("Highlight", {
-	Name = "WRP_BuildHover", FillTransparency = 0.8, OutlineTransparency = 0, DepthMode = Enum.HighlightDepthMode.Occluded, Enabled = false,
+	Name = "WRP_BuildHover", FillTransparency = 1, OutlineTransparency = 0.25, OutlineColor = P.text,
+	DepthMode = Enum.HighlightDepthMode.Occluded, Enabled = false,
 }, workspace.CurrentCamera)
-
+local selHL = make("Highlight", {
+	Name = "WRP_BuildSelected", FillTransparency = 0.82, OutlineTransparency = 0, FillColor = P.accent, OutlineColor = P.accent,
+	DepthMode = Enum.HighlightDepthMode.Occluded, Enabled = false,
+}, workspace.CurrentCamera)
 local ring = make("Part", {
 	Name = "WRP_BuildRing", Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false,
 	Shape = Enum.PartType.Cylinder, Material = Enum.Material.Neon, Transparency = 1, Size = Vector3.new(0.15, 4, 4),
 }, workspace.CurrentCamera)
 
-local function itemsOf(cat: string): { Model }
-	local f = Catalog:FindFirstChild(cat)
-	local list = if f then f:GetChildren() else {}
-	table.sort(list, function(a, b)
-		return (a:GetAttribute("Order") or 0) < (b:GetAttribute("Order") or 0)
-	end)
-	return list
+local function jitter(): number
+	return 1 + (math.random() * 2 - 1) * Config.ScaleJitter
 end
 
-local function findItem(id: string?): Model?
-	if not id then
-		return nil
+local function nameOf(m: Model?, kind: string?): string
+	if not m then
+		return ""
 	end
-	for _, f in Catalog:GetChildren() do
-		local m = f:FindFirstChild(id)
-		if m then
-			return m
+	if kind == "natural" then
+		return (Config.NaturalNames[m:GetAttribute("NaturalKind")] or "Tumbuhan") .. " (alami)"
+	end
+	return m:GetAttribute("GroupName") or m.Name
+end
+
+---------------------------------------------------------------------------------------------
+-- Boxes for picking. Foliage is not queryable (clicks reach the ground), so an object is also
+-- found when the pointer ray passes through its bounding box. Boxes are kept relative to the
+-- pivot, so they stay right after the object is moved or turned.
+---------------------------------------------------------------------------------------------
+local boxes = setmetatable({}, { __mode = "k" })
+
+local function boxOf(m: Model): (CFrame?, Vector3?)
+	local b = boxes[m]
+	if not b then
+		local ok, cf, size = pcall(m.GetBoundingBox, m)
+		if not ok or size.Magnitude < 0.1 then
+			return nil, nil
+		end
+		b = { rel = m:GetPivot():ToObjectSpace(cf), size = size }
+		boxes[m] = b
+	end
+	return m:GetPivot() * b.rel, b.size
+end
+
+local function rayBox(o: Vector3, d: Vector3, cf: CFrame, size: Vector3): number?
+	local lo, ld, h = cf:PointToObjectSpace(o), cf:VectorToObjectSpace(d), size / 2
+	local tmin, tmax = 0, math.huge
+	for _, axis in { "X", "Y", "Z" } do
+		local oo, dd, hh = lo[axis], ld[axis], h[axis]
+		if math.abs(dd) < 1e-6 then
+			if oo < -hh or oo > hh then
+				return nil
+			end
+		else
+			local t1, t2 = (-hh - oo) / dd, (hh - oo) / dd
+			if t1 > t2 then
+				t1, t2 = t2, t1
+			end
+			tmin, tmax = math.max(tmin, t1), math.min(tmax, t2)
+			if tmin > tmax then
+				return nil
+			end
 		end
 	end
-	return nil
+	return tmin
 end
 
 local function refreshNaturals()
@@ -144,77 +244,6 @@ local function refreshNaturals()
 		end
 	end
 	S.naturals = list
-end
-
-local function rollRandom()
-	if S.random then
-		S.yaw = math.random() * math.pi * 2
-		S.scale = 0.9 + math.random() * 0.22
-	else
-		S.scale = 1
-	end
-end
-
----------------------------------------------------------------------------------------------
--- Ghost preview
----------------------------------------------------------------------------------------------
-local function clearGhost()
-	if S.ghost then
-		S.ghost:Destroy()
-	end
-	S.ghost, S.ghostHL, S.ghostId = nil, nil, nil
-	ring.Transparency = 1
-	ui:SetTag(nil)
-end
-
-local function makeGhost(source: Model, scale: number)
-	clearGhost()
-	local g = source:Clone()
-	for _, d in g:GetDescendants() do
-		if d:IsA("BasePart") then
-			d.Anchored, d.CanCollide, d.CanQuery, d.CanTouch, d.CastShadow = true, false, false, false, false
-		elseif d:IsA("LuaSourceContainer") or d:IsA("Highlight") then
-			d:Destroy()
-		end
-	end
-	if scale ~= 1 then
-		g:ScaleTo(g:GetScale() * scale)
-	end
-	S.ghostHL = make("Highlight", {
-		FillTransparency = 0.85, OutlineTransparency = 0.1, DepthMode = Enum.HighlightDepthMode.Occluded,
-	}, g)
-	g.Parent = workspace.CurrentCamera
-	S.ghost = g
-	log("ghost", g.Name)
-end
-
-local function ghostRadius(): number
-	local g = S.ghost
-	if not g then
-		return 0
-	end
-	local f = g:GetAttribute("Footprint")
-	if f then
-		return f * 0.3 * (if S.carrying then 1 else S.scale)
-	end
-	local _, size = g:GetBoundingBox()
-	return math.max(size.X, size.Z) * 0.3
-end
-
-local function setGhostColour(ok: boolean)
-	local c = if ok then Config.UI.ok else Config.UI.bad
-	if S.ghostHL then
-		S.ghostHL.FillColor, S.ghostHL.OutlineColor = c, c
-	end
-	ring.Color = c
-end
-
----------------------------------------------------------------------------------------------
--- Picking objects (move, delete, fell)
----------------------------------------------------------------------------------------------
-local function rayFrom(screen: Vector2)
-	local r = workspace.CurrentCamera:ViewportPointToRay(screen.X, screen.Y)
-	return r.Origin, r.Direction * 3000
 end
 
 local function ownerOf(inst: Instance?): (Model?, string?)
@@ -231,103 +260,246 @@ local function ownerOf(inst: Instance?): (Model?, string?)
 	return nil, nil
 end
 
-local function flatDist(a: Vector3, b: Vector3): number
-	return Vector2.new(a.X - b.X, a.Z - b.Z).Magnitude
+local function rayFrom(screen: Vector2): (Vector3, Vector3)
+	local r = workspace.CurrentCamera:ViewportPointToRay(screen.X, screen.Y)
+	return r.Origin, r.Direction
 end
 
--- Foliage is not queryable (so clicks reach the ground), so after a miss look for the nearest
--- object around the ground point.
-local function pick(screen: Vector2, want: string?): (Model?, string?)
+local function groundUnder(screen: Vector2): RaycastResult?
+	local o, d = rayFrom(screen)
+	return workspace:Raycast(o, d * 3000, terrainParams)
+end
+
+local function pick(screen: Vector2): (Model?, string?)
 	local o, d = rayFrom(screen)
 	pickParams.FilterDescendantsInstances = { workspace.CurrentCamera, player.Character }
-	local hit = workspace:Raycast(o, d, pickParams)
-	if not hit then
-		return nil, nil
+	local hit = workspace:Raycast(o, d * 3000, pickParams)
+	if hit then
+		local m, kind = ownerOf(hit.Instance)
+		if m then
+			return m, kind
+		end
 	end
-	local m, kind = ownerOf(hit.Instance)
-	if m and (want == nil or want == kind) then
-		return m, kind
-	end
-	local best, bestKind, bestD = nil, nil, math.huge
-	if want ~= "natural" then
-		for _, c in Placed:GetChildren() do
-			if c:IsA("Model") then
-				local dd = flatDist(c:GetPivot().Position, hit.Position)
-				if dd < bestD and dd < 6 then
-					best, bestKind, bestD = c, "placed", dd
-				end
+	local limit = if hit then (hit.Position - o).Magnitude + 2 else 3000
+	-- only objects standing within 30 studs of the ray's path over the ground are tested
+	local e = o + d * math.min(limit, 1500)
+	local ax, az, vx, vz = o.X, o.Z, e.X - o.X, e.Z - o.Z
+	local len2 = math.max(vx * vx + vz * vz, 1e-3)
+	local best, bestKind, bestT = nil, nil, limit
+	local function test(m: Model, kind: string)
+		local p = m:GetPivot().Position
+		local t = math.clamp(((p.X - ax) * vx + (p.Z - az) * vz) / len2, 0, 1)
+		local dx, dz = ax + t * vx - p.X, az + t * vz - p.Z
+		if dx * dx + dz * dz > 900 then
+			return
+		end
+		local cf, size = boxOf(m)
+		if cf then
+			local t = rayBox(o, d, cf, size)
+			if t and t < bestT then
+				best, bestKind, bestT = m, kind, t
 			end
 		end
 	end
-	if want ~= "placed" then
-		for _, c in S.naturals do
-			if c.Parent then
-				local dd = flatDist(c:GetPivot().Position, hit.Position)
-				if dd < bestD and dd < 5 then
-					best, bestKind, bestD = c, "natural", dd
-				end
-			end
+	for _, c in Placed:GetChildren() do
+		if c:IsA("Model") then
+			test(c, "placed")
+		end
+	end
+	for _, c in S.naturals do
+		if c.Parent then
+			test(c, "natural")
 		end
 	end
 	return best, bestKind
 end
 
-local function setHover(m: Model?, colour: Color3?)
-	S.hover = m
-	hoverHL.Adornee = m
-	hoverHL.Enabled = m ~= nil
-	if colour then
-		hoverHL.FillColor, hoverHL.OutlineColor = colour, colour
+---------------------------------------------------------------------------------------------
+-- Preview ("ghost")
+---------------------------------------------------------------------------------------------
+local function clearGhost()
+	if S.ghost then
+		S.ghost:Destroy()
 	end
+	S.ghost, S.ghostHL = nil, nil
+	ring.Transparency = 1
 end
 
----------------------------------------------------------------------------------------------
--- Modes
----------------------------------------------------------------------------------------------
-local function stopCarrying()
-	if S.carrying then
-		S.carrying = nil
-	end
+local function rebuildGhost()
 	clearGhost()
+	local source = S.carrying or (S.group and S.group.variants[S.variant])
+	if not source then
+		return
+	end
+	local g = source:Clone()
+	for _, d in g:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.Anchored, d.CanCollide, d.CanQuery, d.CanTouch, d.CastShadow = true, false, false, false, false
+		elseif d:IsA("LuaSourceContainer") or d:IsA("Highlight") then
+			d:Destroy()
+		end
+	end
+	if not S.carrying and S.scale ~= 1 then
+		g:ScaleTo(g:GetScale() * S.scale)
+	end
+	S.ghostHL = make("Highlight", {
+		FillTransparency = 0.85, OutlineTransparency = 0.1, DepthMode = Enum.HighlightDepthMode.Occluded,
+	}, g)
+	g:PivotTo(CFrame.new(0, -500, 0))
+	g.Parent = workspace.CurrentCamera
+	S.ghost = g
 end
 
-local function selectItem(id: string?)
-	log("select", id)
-	S.item = id
-	ui:SetSelected(id)
-	rollRandom()
-	local t = findItem(id)
-	if t and S.mode == "place" and S.on then
-		makeGhost(t, S.scale)
+local function ghostRadius(): number
+	local g = S.ghost
+	if not g then
+		return 0
+	end
+	local f = g:GetAttribute("Footprint")
+	if f then
+		return f * 0.3 * (if S.carrying then 1 else S.scale)
+	end
+	local _, size = g:GetBoundingBox()
+	return math.max(size.X, size.Z) * 0.3
+end
+
+local function hideGhost()
+	if S.ghost then
+		S.ghost:PivotTo(CFrame.new(0, -500, 0))
+	end
+	ring.Transparency = 1
+end
+
+---------------------------------------------------------------------------------------------
+-- Screen state: bars and hints
+---------------------------------------------------------------------------------------------
+local function hints()
+	if ui.touch then
+		if S.state == "place" then
+			return { { "Ketuk lahan", "pilih tempat" }, { "Tombol putar", "atur arah" }, { "✓", "pasang" } }
+		elseif S.state == "selected" then
+			return { { "Ketuk lahan kosong", "tutup" } }
+		end
+		return { { "Ketuk benda", "pilih" }, { "Dua jari", "geser, putar, zoom" } }
+	end
+	if S.state == "place" then
+		if S.dragCarry then
+			return { { "Lepas", "taruh di sini" }, { "R", "putar" }, { "Klik kanan", "batal" } }
+		end
+		local h = { { "Klik", "pasang" }, { "Tahan + geser", "atur arah" }, { "R", "putar" } }
+		if S.group and #S.group.variants > 1 then
+			table.insert(h, { "T", "bentuk lain" })
+		end
+		table.insert(h, { "Klik kanan", "batal" })
+		return h
+	elseif S.state == "selected" then
+		local h = { { "Seret", "pindahkan" }, { "R", "putar" } }
+		if S.selectedKind == "placed" then
+			table.insert(h, { "Del", "hapus" })
+		end
+		table.insert(h, { "Klik kanan", "tutup" })
+		return h
+	end
+	return { { "Klik", "pilih benda" }, { "Seret benda", "pindahkan" }, { "WASD", "geser kamera" }, { "Q E", "putar kamera" }, { "Roda", "zoom" } }
+end
+
+local function refresh()
+	if not S.on then
+		return
+	end
+	if S.state == "place" then
+		ui:SetPlacing({
+			title = if S.carrying then "Memindah: " .. nameOf(S.carrying, S.carryKind) else "Menaruh: " .. S.group.name,
+			variants = if S.carrying then 1 else #S.group.variants,
+			pending = ui.touch and S.pending ~= nil,
+		})
+		ui:ShowSelection(nil)
+	elseif S.state == "selected" then
+		ui:SetPlacing(nil)
+		ui:ShowSelection({ name = nameOf(S.selected, S.selectedKind), natural = S.selectedKind == "natural" })
 	else
-		clearGhost()
+		ui:SetPlacing(nil)
+		ui:ShowSelection(nil)
 	end
+	ui:SetActiveGroup(if S.state == "place" and S.group then S.group.key else nil)
+	ui:SetHints(hints())
 end
 
-local function setCategory(cat: string)
-	S.category = cat
-	local list = itemsOf(cat)
-	ui:ShowItems(cat, list, nil)
-	local keep = S.item and findItem(S.item)
-	if keep and keep:GetAttribute("Category") == cat then
-		selectItem(S.item)
-	else
-		selectItem(if list[1] then list[1]:GetAttribute("ItemId") else nil)
-	end
+---------------------------------------------------------------------------------------------
+-- State changes
+---------------------------------------------------------------------------------------------
+local function resetPlacing()
+	clearGhost()
+	S.group, S.carrying, S.carryKind, S.dragCarry = nil, nil, nil, false
+	S.aim, S.press, S.pending, S.rotHold = nil, nil, nil, nil
 end
 
-local function setMode(mode: string)
-	stopCarrying()
-	setHover(nil)
-	S.mode = mode
-	ui:SetMode(mode)
-	if mode == "place" then
-		selectItem(S.item)
-	end
+local function clearSelection()
+	S.selected, S.selectedKind = nil, nil
+	selHL.Adornee, selHL.Enabled = nil, false
 end
 
-local function updateCount()
-	ui:SetCount(#Placed:GetChildren(), Config.MaxObjects)
+local function setIdle()
+	resetPlacing()
+	clearSelection()
+	S.state = "idle"
+	log("idle")
+	refresh()
+end
+
+local function select(m: Model, kind: string)
+	local ok, why = Rules.CheckPoint(m:GetPivot().Position)
+	if not ok then
+		ui:Toast(why or "Tidak bisa diubah", "warn")
+		return
+	end
+	resetPlacing()
+	S.state, S.selected, S.selectedKind = "selected", m, kind
+	selHL.FillColor, selHL.OutlineColor = P.accent, P.accent
+	selHL.Adornee, selHL.Enabled = m, true
+	log("select", m:GetFullName())
+	refresh()
+end
+
+local function startPlacing(group)
+	resetPlacing()
+	clearSelection()
+	S.state, S.group = "place", group
+	S.variant, S.scale = math.random(#group.variants), jitter()
+	rebuildGhost()
+	log("place", group.key)
+	refresh()
+end
+
+local function startCarry(m: Model, kind: string, drag: boolean)
+	local ok, why = Rules.CheckPoint(m:GetPivot().Position)
+	if not ok then
+		ui:Toast(why or "Tidak bisa dipindah", "warn")
+		return
+	end
+	resetPlacing()
+	clearSelection()
+	S.state, S.carrying, S.carryKind, S.dragCarry = "place", m, kind, drag
+	local _, y = m:GetPivot():ToEulerAnglesYXZ()
+	S.yaw = y
+	selHL.FillColor, selHL.OutlineColor = P.warn, P.warn
+	selHL.Adornee, selHL.Enabled = m, true -- where it stands now
+	rebuildGhost()
+	log("carry", m:GetFullName(), drag)
+	refresh()
+end
+
+local function cancel()
+	if S.state == "place" then
+		local m, kind = S.carrying, S.carryKind
+		if m and m.Parent then
+			select(m, kind)
+		else
+			setIdle()
+		end
+	elseif S.state == "selected" then
+		setIdle()
+	end
 end
 
 local function request(...): (boolean, string?)
@@ -343,102 +515,157 @@ local function request(...): (boolean, string?)
 	return res == true, msg
 end
 
----------------------------------------------------------------------------------------------
--- Clicks and taps
----------------------------------------------------------------------------------------------
-local function groundUnder(screen: Vector2): RaycastResult?
-	local o, d = rayFrom(screen)
-	return workspace:Raycast(o, d, terrainParams)
-end
-
-local function activate(screen: Vector2)
-	if not S.on then
+local function commit(pos: Vector3)
+	local ok0, why0 = Rules.CheckFootprint(pos, ghostRadius())
+	if not ok0 then
+		ui:Toast(why0 or "Tidak bisa di sini")
+		if S.dragCarry then
+			cancel()
+		end
 		return
 	end
-	S.pointer = screen
-	log("activate", S.mode, screen)
-	if S.mode == "place" then
-		local hit = groundUnder(screen)
-		if not hit or not S.item then
-			return
-		end
-		local ok, why = request("place", S.item, hit.Position.X, hit.Position.Z, S.yaw, S.scale)
+	if S.carrying then
+		local m, kind = S.carrying, S.carryKind
+		local ok, why = request("move", m, pos.X, pos.Z, S.yaw)
 		if ok then
-			rollRandom()
-			if S.ghost then
-				local t = findItem(S.item)
-				if t then
-					makeGhost(t, S.scale)
-				end
+			select(m, kind)
+		else
+			if why then
+				ui:Toast(why)
 			end
+			if S.dragCarry then
+				cancel()
+			end
+		end
+	elseif S.group then
+		local item = S.group.variants[S.variant]
+		local ok, why = request("place", item.Name, pos.X, pos.Z, S.yaw, S.scale)
+		if ok then
+			-- ready for the next one: same direction, a new shape and size
+			S.variant, S.scale, S.pending = math.random(#S.group.variants), jitter(), nil
+			rebuildGhost()
+			refresh()
 		elseif why then
 			ui:Toast(why)
 		end
-	elseif S.mode == "move" then
-		if S.carrying then
-			local hit = groundUnder(screen)
-			if not hit then
-				return
-			end
-			local target = S.carrying
-			local ok, why = request("move", target, hit.Position.X, hit.Position.Z, S.yaw)
-			if ok then
-				stopCarrying()
-			elseif why then
-				ui:Toast(why)
-			end
-		else
-			local m = pick(screen, nil)
-			if m then
-				local ok, why = Rules.CheckPoint(m:GetPivot().Position)
-				if not ok then
-					ui:Toast(why or "Tidak bisa dipindah")
-					return
-				end
-				S.carrying = m
-				local _, y = m:GetPivot():ToEulerAnglesYXZ()
-				S.yaw = y
-				makeGhost(m, 1)
-				setHover(m, Config.UI.warn)
-			end
+	end
+end
+
+local function turnSelected(dir: number)
+	local m = S.selected
+	if not m then
+		return
+	end
+	local p = m:GetPivot()
+	local _, y = p:ToEulerAnglesYXZ()
+	local ok, why = request("move", m, p.Position.X, p.Position.Z, y - dir * math.rad(ROT.step))
+	if not ok and why then
+		ui:Toast(why)
+	end
+end
+
+local function removeSelected(allowFell: boolean)
+	local m, kind = S.selected, S.selectedKind
+	if not m then
+		return
+	end
+	if kind == "natural" then
+		if not allowFell then
+			ui:Toast("Tumbuhan alami ditebang lewat tombol Tebang", "warn")
+			return
 		end
-	elseif S.mode == "delete" then
-		local m, kind = pick(screen, nil)
-		if m and kind == "placed" then
-			local ok, why = request("delete", m)
-			if ok then
-				setHover(nil)
-				ui:Toast("Dihapus", "ok")
-			elseif why then
-				ui:Toast(why)
+		local ok, why = request("fell", m)
+		if ok then
+			local i = table.find(S.naturals, m)
+			if i then
+				table.remove(S.naturals, i)
 			end
-		elseif m then
-			ui:Toast("Pohon dan tanaman alami tidak dihapus. Pakai Tebang (4)", "warn")
+			setIdle()
+			ui:Toast("Ditebang", "ok")
+		elseif why then
+			ui:Toast(why)
 		end
-	elseif S.mode == "fell" then
-		local m = pick(screen, "natural")
-		if m then
-			local ok, why = request("fell", m)
-			if ok then
-				setHover(nil)
-				ui:Toast("Ditebang", "ok")
-				local i = table.find(S.naturals, m)
-				if i then
-					table.remove(S.naturals, i)
-				end
-			elseif why then
-				ui:Toast(why)
-			end
+	else
+		local ok, why = request("delete", m)
+		if ok then
+			setIdle()
+			ui:Toast("Dihapus", "ok")
+		elseif why then
+			ui:Toast(why)
 		end
 	end
 end
 
+-- Rotation: a tap turns one step, holding turns smoothly (placing only; a placed object turns
+-- one step per tap because every turn is a server request).
+local function rotDown(dir: number)
+	if S.state == "place" then
+		S.rotHold = { dir = dir, t0 = os.clock() }
+	elseif S.state == "selected" then
+		turnSelected(dir)
+	end
+end
+
+local function rotUp(dir: number)
+	local h = S.rotHold
+	if h and h.dir == dir then
+		if os.clock() - h.t0 < ROT.holdDelay then
+			S.yaw -= dir * math.rad(ROT.step)
+		end
+		S.rotHold = nil
+	end
+end
+
+local function nextVariant()
+	if S.state == "place" and S.group and #S.group.variants > 1 then
+		S.variant = S.variant % #S.group.variants + 1
+		rebuildGhost()
+	end
+end
+
+---------------------------------------------------------------------------------------------
+-- Mouse and touch
+---------------------------------------------------------------------------------------------
 UIS.InputBegan:Connect(function(input, gp)
-	if gp or not S.on then
+	if gp or not S.on or input.UserInputType ~= Enum.UserInputType.MouseButton1 then
 		return
 	end
-	if input.UserInputType == Enum.UserInputType.MouseButton1 then
-		activate(UIS:GetMouseLocation())
+	local mouse = UIS:GetMouseLocation()
+	if S.state == "place" then
+		local hit = groundUnder(mouse)
+		if hit then
+			S.aim = { anchor = hit.Position, screen = mouse, turning = false }
+		end
+	else
+		local m, kind = pick(mouse)
+		if m then
+			S.press = { m = m, kind = kind, screen = mouse }
+		elseif S.state == "selected" then
+			setIdle()
+		end
+	end
+end)
+
+UIS.InputEnded:Connect(function(input)
+	if not S.on or input.UserInputType ~= Enum.UserInputType.MouseButton1 then
+		return
+	end
+	if S.aim then
+		local a = S.aim
+		S.aim = nil
+		commit(a.anchor)
+	elseif S.press then
+		local p = S.press
+		S.press = nil
+		select(p.m, p.kind)
+	elseif S.state == "place" and S.dragCarry then
+		local mouse = UIS:GetMouseLocation()
+		local hit = not ui:IsOverPanel(mouse) and groundUnder(mouse)
+		if hit then
+			commit(hit.Position)
+		else
+			cancel()
+		end
 	end
 end)
 
@@ -446,67 +673,146 @@ UIS.TouchTapInWorld:Connect(function(pos, gp)
 	if gp or not S.on then
 		return
 	end
-	local inset = game:GetService("GuiService"):GetGuiInset()
-	activate(pos + Vector2.new(0, inset.Y))
+	local screen = pos + Vector2.new(0, GuiService:GetGuiInset().Y)
+	if S.state == "place" then
+		local hit = groundUnder(screen)
+		if hit then
+			S.pending = hit.Position
+			refresh()
+		end
+	else
+		local m, kind = pick(screen)
+		if m then
+			select(m, kind)
+		else
+			setIdle()
+		end
+	end
 end)
 
+cam.OnRightClick = function()
+	if S.on then
+		cancel()
+	end
+end
+
 ---------------------------------------------------------------------------------------------
--- Per frame: preview and hover
+-- Every frame: camera input, previews, hover, the floating menu
 ---------------------------------------------------------------------------------------------
 local lastFocus = Vector3.zero
 local lastFocusSent = 0
 
-RunService:BindToRenderStep("WRP_BuildPreview", Enum.RenderPriority.Camera.Value + 2, function()
+RunService:BindToRenderStep("WRP_BuildPreview", Enum.RenderPriority.Camera.Value + 2, function(dt)
 	if not S.on then
 		return
 	end
-	cam.pan = panAction:GetState()
-	cam.orbit = orbitAction:GetState()
+	if typing() then
+		cam.pan, cam.orbit = Vector2.zero, 0
+	else
+		cam.pan, cam.orbit = panAction:GetState(), orbitAction:GetState()
+	end
 	local now = os.clock()
 	local f = cam:GetFocus()
 	if f and now - lastFocusSent > 0.4 and (f - lastFocus).Magnitude > 24 then
 		lastFocus, lastFocusSent = f, now
 		Focus:FireServer(f)
 	end
-
-	local touch = UIS.PreferredInput == Enum.PreferredInput.Touch
-	local screen = if touch then S.pointer else UIS:GetMouseLocation()
-	if not screen then
-		return
+	if S.rotHold and now - S.rotHold.t0 >= ROT.holdDelay then
+		S.yaw -= S.rotHold.dir * math.rad(ROT.spinSpeed) * dt
 	end
 
-	if S.ghost then
-		local hit = groundUnder(screen)
-		if not hit then
-			S.ghost:PivotTo(CFrame.new(0, -500, 0))
-			ring.Transparency = 1
+	local touch = ui.touch
+	local mouse = if touch then nil else UIS:GetMouseLocation()
+	local over = mouse ~= nil and ui:IsOverPanel(mouse)
+
+	-- the menu follows its object
+	if S.state == "selected" then
+		local m = S.selected
+		if not m or not m.Parent then
+			setIdle()
+		else
+			local _, size = boxOf(m)
+			local top = m:GetPivot().Position + Vector3.new(0, if size then math.min(size.Y, 10) else 4, 0)
+			local v = workspace.CurrentCamera:WorldToViewportPoint(top)
+			ui:PlaceSelection(Vector2.new(v.X, v.Y))
+		end
+	end
+
+	-- a press on an object that moves becomes a drag
+	if S.press and mouse and (mouse - S.press.screen).Magnitude > 10 then
+		local p = S.press
+		S.press = nil
+		startCarry(p.m, p.kind, true)
+	end
+
+	if S.state == "place" and S.ghost then
+		local pos: Vector3?
+		if S.aim then
+			pos = S.aim.anchor
+			if mouse and (mouse - S.aim.screen).Magnitude > 10 then
+				S.aim.turning = true
+			end
+			if S.aim.turning and mouse then
+				local g = groundUnder(mouse)
+				if g then
+					local v = g.Position - pos
+					if v.X * v.X + v.Z * v.Z > 0.25 then
+						local y = math.atan2(-v.X, -v.Z)
+						if UIS:IsKeyDown(Enum.KeyCode.LeftShift) or UIS:IsKeyDown(Enum.KeyCode.RightShift) then
+							local s = math.rad(ROT.snap)
+							y = math.floor(y / s + 0.5) * s
+						end
+						S.yaw = y
+					end
+				end
+			end
+		elseif touch then
+			pos = S.pending
+		elseif mouse and not over then
+			local g = groundUnder(mouse)
+			pos = g and g.Position
+		end
+		if not pos then
+			hideGhost()
 			ui:SetTag(nil)
 			return
 		end
-		local pos = hit.Position
 		S.ghost:PivotTo(CFrame.new(pos) * CFrame.Angles(0, S.yaw, 0))
 		local r = ghostRadius()
 		local ok, why = Rules.CheckFootprint(pos, r)
-		setGhostColour(ok)
-		ring.Size = Vector3.new(0.15, math.clamp(r, 1, 8) * 2, math.clamp(r, 1, 8) * 2)
-		ring.CFrame = CFrame.new(pos + Vector3.new(0, 0.15, 0)) * CFrame.Angles(0, 0, math.rad(90))
+		local c = if ok then P.ok else P.bad
+		if S.ghostHL then
+			S.ghostHL.FillColor, S.ghostHL.OutlineColor = c, c
+		end
+		local d = math.clamp(r, 1, 8) * 2
+		ring.Color, ring.Size = c, Vector3.new(0.15, d, d)
+		ring.CFrame = CFrame.new(pos + Vector3.new(0, 0.2, 0)) * CFrame.Angles(0, 0, math.rad(90))
 		ring.Transparency = 0.45
-		ui:SetTag(if ok then nil else why, screen, "bad")
+		if mouse then
+			if not ok then
+				ui:SetTag(why, mouse, "bad")
+			elseif S.aim and S.aim.turning then
+				ui:SetTag(("Arah %d°"):format(math.floor(-math.deg(S.yaw) % 360 + 0.5) % 360), mouse, "ok")
+			else
+				ui:SetTag(nil)
+			end
+		end
 		return
 	end
 
-	if S.mode == "move" or S.mode == "delete" or S.mode == "fell" then
-		local want = if S.mode == "delete" then "placed" elseif S.mode == "fell" then "natural" else nil
-		local m = pick(screen, want)
-		if m then
-			local colour = if S.mode == "move" then Config.UI.warn else Config.UI.bad
-			setHover(m, colour)
-			local label = if S.mode == "move" then "Klik untuk memindah" elseif S.mode == "delete" then "Klik untuk menghapus" else "Klik untuk menebang"
-			ui:SetTag(if touch then nil else label, screen, if S.mode == "move" then "warn" else "bad")
+	-- hover: outline the object under the pointer and name it
+	if mouse and not over and not S.press then
+		local m, kind = pick(mouse)
+		if m and m ~= S.selected then
+			hoverHL.Adornee, hoverHL.Enabled = m, true
+			ui:SetTag(nameOf(m, kind), mouse, "info")
 		else
-			setHover(nil)
+			hoverHL.Adornee, hoverHL.Enabled = nil, false
 			ui:SetTag(nil)
 		end
+	else
+		hoverHL.Adornee, hoverHL.Enabled = nil, false
+		ui:SetTag(nil)
 	end
 end)
 
@@ -518,6 +824,10 @@ local function controls(): any
 		return require(player:WaitForChild("PlayerScripts"):WaitForChild("PlayerModule", 5))
 	end)
 	return if ok and pm then pm:GetControls() else nil
+end
+
+local function updateCount()
+	ui:SetCount(#Placed:GetChildren(), Config.MaxObjects)
 end
 
 local function enter()
@@ -534,29 +844,35 @@ local function enter()
 	if c then
 		c:Disable()
 	end
+	-- start a little inside the land, looking towards its middle (the spawn is at the entrance)
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 	local focus = if root then root.Position else Vector3.new(-700, 16, 530)
-	local look = workspace.CurrentCamera.CFrame.LookVector
-	cam:Enter(focus, math.atan2(-look.X, -look.Z))
+	local mid = Vector3.new((Z.x0 + Z.x1) / 2, focus.Y, (Z.z0 + Z.z1) / 2)
+	local toMid = mid - focus
+	local yaw = 0
+	if toMid.Magnitude > 1 then
+		focus += toMid.Unit * math.min(70, toMid.Magnitude)
+		yaw = math.atan2(-toMid.X, -toMid.Z)
+	end
+	cam:Enter(focus, yaw)
 	ctx.Enabled = true
 	refreshNaturals()
 	ui:SetBuildMode(true)
 	updateCount()
-	setCategory(S.category)
-	setMode(S.mode)
+	ui:SetCategory(S.category, Groups[S.category], nil)
+	setIdle()
 	Focus:FireServer(focus)
 	lastFocus, lastFocusSent = focus, os.clock()
-	log("enter done, item =", S.item, "ghost =", S.ghost and S.ghost.Name)
 end
 
 local function leave()
 	if not S.on then
 		return
 	end
+	setIdle()
 	S.on = false
 	log("leave")
-	stopCarrying()
-	setHover(nil)
+	hoverHL.Enabled = false
 	ui:SetTag(nil)
 	ctx.Enabled = false
 	cam:Exit()
@@ -566,11 +882,12 @@ local function leave()
 		c:Enable()
 	end
 	Focus:FireServer()
-	log("leave done")
 end
 
 local function toggle()
-	log("toggle, on =", S.on)
+	if typing() then
+		return
+	end
 	if S.on then
 		leave()
 	else
@@ -580,34 +897,64 @@ end
 
 toggleAction.Pressed:Connect(toggle)
 rotateAction.Pressed:Connect(function()
-	S.yaw += math.rad(15)
+	if not typing() then
+		rotDown(1)
+	end
+end)
+rotateAction.Released:Connect(function()
+	rotUp(1)
+end)
+variantAction.Pressed:Connect(function()
+	if not typing() then
+		nextVariant()
+	end
 end)
 cancelAction.Pressed:Connect(function()
-	if S.carrying then
-		stopCarrying()
-		setHover(nil)
-	elseif S.mode ~= "place" then
-		setMode("place")
+	if not typing() then
+		cancel()
 	end
 end)
-for mode, a in modeActions do
-	a.Pressed:Connect(function()
-		setMode(mode)
-	end)
-end
+removeAction.Pressed:Connect(function()
+	if not typing() and S.state == "selected" then
+		removeSelected(false)
+	end
+end)
 
 ui:On("toggle", toggle)
-ui:On("mode", setMode)
-ui:On("category", setCategory)
-ui:On("item", selectItem)
-ui:On("random", function()
-	S.random = not S.random
-	ui:SetRandom(S.random)
-	if not S.random then
-		S.yaw = 0
-	end
-	selectItem(S.item)
+ui:On("category", function(id)
+	S.category = id
+	ui:SetCategory(id, Groups[id], if S.state == "place" and S.group then S.group.key else nil)
 end)
+ui:On("group", function(key)
+	if S.state == "place" and S.group and S.group.key == key then
+		setIdle() -- the same card again: stop placing
+	else
+		local g = findGroup(key)
+		if g then
+			startPlacing(g)
+		end
+	end
+end)
+ui:On("rotDown", rotDown)
+ui:On("rotUp", rotUp)
+ui:On("variant", nextVariant)
+ui:On("confirm", function()
+	if S.pending then
+		commit(S.pending)
+	end
+end)
+ui:On("cancel", cancel)
+ui:On("selMove", function()
+	if S.selected then
+		startCarry(S.selected, S.selectedKind, false)
+	end
+end)
+ui:On("selRotate", turnSelected)
+ui:On("selRemove", function()
+	removeSelected(true)
+end)
+ui:On("selClose", setIdle)
+ui:On("inputChanged", refresh)
 
 Placed.ChildAdded:Connect(updateCount)
 Placed.ChildRemoved:Connect(updateCount)

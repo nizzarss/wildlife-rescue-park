@@ -1,7 +1,8 @@
--- WRP Builder prototype 0.1 — build camera (child module of StarterPlayerScripts.WRP_BuildClient)
+-- WRP Builder prototype 0.2 — build camera (child module of StarterPlayerScripts.WRP_BuildClient)
 -- Free camera over the land, like a park builder: pan, orbit, zoom, follows the ground.
 --   keyboard: WASD / arrows pan, Q/E orbit (read from InputActions by the client script)
---   mouse: wheel zoom, right-drag orbit and tilt, middle-drag pan
+--   mouse: wheel zoom, right-drag orbit and tilt, middle-drag pan; a short right click (no drag)
+--          calls `OnRightClick` instead, which the client uses as "cancel"
 --   touch: pinch zoom, two-finger rotate, two-finger drag pan
 -- Status: PROPOSED (2026-12-14).
 
@@ -28,6 +29,7 @@ function Cam.new(config, bounds)
 	self.orbit = 0
 	self.params = terrainParams()
 	self.conns = {}
+	self.OnRightClick = nil :: (() -> ())?
 	return self
 end
 
@@ -47,9 +49,11 @@ function Cam:Enter(focus: Vector3, yaw: number)
 	camera.CameraType = Enum.CameraType.Scriptable
 
 	local dragOrbit, dragPan = false, false
+	local rightStart, rightMoved = 0, 0
 	table.insert(self.conns, UIS.InputBegan:Connect(function(input, gp)
 		if input.UserInputType == Enum.UserInputType.MouseButton2 and not gp then
 			dragOrbit = true
+			rightStart, rightMoved = os.clock(), 0
 			UIS.MouseBehavior = Enum.MouseBehavior.LockCurrentPosition
 		elseif input.UserInputType == Enum.UserInputType.MouseButton3 and not gp then
 			dragPan = true
@@ -57,6 +61,9 @@ function Cam:Enter(focus: Vector3, yaw: number)
 	end))
 	table.insert(self.conns, UIS.InputEnded:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.MouseButton2 then
+			if dragOrbit and os.clock() - rightStart < 0.35 and rightMoved < 6 and self.OnRightClick then
+				self.OnRightClick()
+			end
 			dragOrbit = false
 			UIS.MouseBehavior = Enum.MouseBehavior.Default
 		elseif input.UserInputType == Enum.UserInputType.MouseButton3 then
@@ -68,6 +75,7 @@ function Cam:Enter(focus: Vector3, yaw: number)
 			self.tDist = math.clamp(self.tDist * (1 - c.zoomStep * input.Position.Z), c.minDist, c.maxDist)
 		elseif input.UserInputType == Enum.UserInputType.MouseMovement then
 			if dragOrbit then
+				rightMoved += input.Delta.Magnitude
 				self.tYaw -= math.rad(input.Delta.X * c.dragOrbit)
 				self.tPitch = math.clamp(self.tPitch + math.rad(input.Delta.Y * c.dragOrbit), math.rad(c.minPitch), math.rad(c.maxPitch))
 			elseif dragPan then
